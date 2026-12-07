@@ -71,8 +71,79 @@ class AppDatabase extends _$AppDatabase {
       await customStatement('PRAGMA foreign_keys = ON');
       await customStatement('PRAGMA journal_mode = WAL');
       await customStatement('PRAGMA synchronous = FULL');
+      await seedDefaults();
     },
   );
+
+  /// Inserts starter party, tax rates, and default settings if missing.
+  Future<void> seedDefaults() async {
+    final List<PartyRow> walkIns = await (select(
+      parties,
+    )..where(($PartiesTable t) => t.isWalkin.equals(1))).get();
+    if (walkIns.isEmpty) {
+      await into(parties).insert(
+        PartiesCompanion.insert(
+          type: 'customer',
+          name: 'Walk-in Customer',
+          phone: '',
+          address: '',
+          stateCode: '',
+          gstin: '',
+          isWalkin: const Value<int>(1),
+        ),
+      );
+    }
+
+    final List<TaxRateRow> existingRates = await select(taxRates).get();
+    if (existingRates.isEmpty) {
+      await batch((Batch b) {
+        b.insertAll(taxRates, <TaxRatesCompanion>[
+          TaxRatesCompanion.insert(name: 'GST 0%', percentX100: 0),
+          TaxRatesCompanion.insert(name: 'GST 5%', percentX100: 500),
+          TaxRatesCompanion.insert(name: 'GST 18%', percentX100: 1800),
+        ]);
+      });
+    }
+
+    const Map<String, String> defaultSettings = <String, String>{
+      'prices_include_tax': '0',
+      'allow_negative_stock': '0',
+      'discount_mode': 'percent',
+      'round_off': '1',
+      'purchase_by_user': '0',
+      'language': 'en',
+      'idle_lock_minutes': '0',
+      'receipt_width_mm': '80',
+      'sales_prefix': 'INV',
+      'purchase_prefix': 'PUR',
+      'default_invoice_printer': '',
+      'default_receipt_printer': '',
+      'default_label_printer': '',
+      'backup_folder': '',
+      'invoice_language': 'en',
+      'print_after_save_type': 'a4',
+      'label_columns': '3',
+      'label_rows': '8',
+      'label_width_mm': '70',
+      'label_height_mm': '37',
+      'label_margin_top_mm': '4.5',
+      'label_margin_left_mm': '0',
+      'label_gap_x_mm': '0',
+      'label_gap_y_mm': '0',
+      'support_name': '',
+      'support_phone': '',
+    };
+
+    await batch((Batch b) {
+      for (final MapEntry<String, String> entry in defaultSettings.entries) {
+        b.insert(
+          settings,
+          SettingsCompanion.insert(key: entry.key, value: entry.value),
+          mode: InsertMode.insertOrIgnore,
+        );
+      }
+    });
+  }
 
   Future<void> _createIndexes() async {
     await customStatement(
