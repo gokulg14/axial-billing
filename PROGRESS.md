@@ -8,10 +8,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-07
 - M1 S4 languages and l10n (`app_en.arb`, `app_ml.arb`, generated `app_localizations*.dart`, `localeProvider`, Malayalam font switching) (commit 56b7fa1)
 - M1 S5 14 Drift tables (`*Row` data classes), 7 indexes, `AppDatabase`, `axialDataDir()`, `openAxialConnection()`, `appDatabaseProvider`, `database.g.dart` (commit fa1a1e7)
 - M1 S6 database default seeds (`seedDefaults()` in `beforeOpen` + `database_seed_test.dart`) (commit edf4e4b)
-- M1 S7 `Role`, `AppException`, `localizedMessage`, money/qty/date helpers, and `CsvWriter`; `flutter analyze` and `flutter test` (24 tests) passed
+- M1 S7 `Role`, `AppException`, `localizedMessage`, money/qty/date helpers, and `CsvWriter` (commit d01ea7b)
+- M1 S8 `AppLogger` (with 2 MB / 3-file rotation), `AuditService`, `acquireSingleInstanceLock`, and `main.dart` global error/lock handling; `flutter analyze` and `flutter test` (29 tests) passed
 
 ## Current
-- M1 S8 logging, audit service, and single-instance lock, in progress
+- M1 S9 app shell and router, in progress
 
 ## Deviations from the documents
 - Flutter 3.47.9 checked out in the existing SDK folder (`C:\Gokul\src\flutter_windows_3.10.6-stable\flutter`) instead of cloning to `C:\dev\flutter`, so the existing `PATH` points to 3.47.9.
