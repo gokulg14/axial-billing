@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'core/l10n/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
+import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
 /// Root widget for AXIAL Billing.
@@ -12,8 +14,9 @@ class AxialApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final Locale locale = ref.watch(localeProvider);
+    final GoRouter router = ref.watch(appRouterProvider);
 
-    return MaterialApp(
+    return MaterialApp.router(
       onGenerateTitle: (BuildContext context) =>
           AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
@@ -21,11 +24,7 @@ class AxialApp extends ConsumerWidget {
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: Builder(
-        builder: (BuildContext context) => Scaffold(
-          body: Center(child: Text(AppLocalizations.of(context).appName)),
-        ),
-      ),
+      routerConfig: router,
     );
   }
 }

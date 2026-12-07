@@ -1,0 +1,161 @@
+part of 'app_shell.dart';
+
+class _Sidebar extends StatelessWidget {
+  const _Sidebar({
+    required this.collapsed,
+    required this.items,
+    required this.currentPath,
+    required this.l10n,
+    required this.onToggleCollapse,
+    required this.onSelectRoute,
+  });
+
+  final bool collapsed;
+  final List<_NavItem> items;
+  final String currentPath;
+  final AppLocalizations l10n;
+  final VoidCallback onToggleCollapse;
+  final ValueChanged<String> onSelectRoute;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    final double width = collapsed ? 72 : 220;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      width: width,
+      color: colors.surfaceContainerLow,
+      child: Column(
+        children: <Widget>[
+          SizedBox(
+            height: 48,
+            child: Row(
+              mainAxisAlignment: collapsed
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.end,
+              children: <Widget>[
+                IconButton(
+                  tooltip: collapsed ? l10n.appName : l10n.cancel,
+                  onPressed: onToggleCollapse,
+                  icon: Icon(collapsed ? Icons.menu_open : Icons.menu),
+                ),
+                if (!collapsed) const SizedBox(width: 8),
+              ],
+            ),
+          ),
+          Divider(height: 1, thickness: 1, color: colors.outlineVariant),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+              itemCount: items.length,
+              itemBuilder: (BuildContext context, int index) {
+                final _NavItem item = items[index];
+                final bool selected =
+                    currentPath == item.route ||
+                    currentPath.startsWith('${item.route}/');
+                final String label = item.label(l10n);
+
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Tooltip(
+                    message: label,
+                    child: Material(
+                      color: selected
+                          ? colors.primaryContainer
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () => onSelectRoute(item.route),
+                        child: SizedBox(
+                          height: 40,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Row(
+                              mainAxisAlignment: collapsed
+                                  ? MainAxisAlignment.center
+                                  : MainAxisAlignment.start,
+                              children: <Widget>[
+                                Icon(
+                                  item.icon,
+                                  size: 20,
+                                  color: selected
+                                      ? colors.onPrimaryContainer
+                                      : colors.onSurfaceVariant,
+                                ),
+                                if (!collapsed) ...<Widget>[
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      label,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontWeight: selected
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
+                                        color: selected
+                                            ? colors.onPrimaryContainer
+                                            : colors.onSurface,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.appName,
+    required this.locale,
+    required this.l10n,
+    required this.onLocaleChanged,
+  });
+
+  final String appName;
+  final Locale locale;
+  final AppLocalizations l10n;
+  final ValueChanged<Locale> onLocaleChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: <Widget>[
+          Text(appName, style: textTheme.titleLarge),
+          const Spacer(),
+          SegmentedButton<String>(
+            segments: <ButtonSegment<String>>[
+              ButtonSegment<String>(value: 'en', label: Text(l10n.english)),
+              ButtonSegment<String>(value: 'ml', label: Text(l10n.malayalam)),
+            ],
+            selected: <String>{locale.languageCode},
+            onSelectionChanged: (Set<String> selected) {
+              if (selected.isNotEmpty) {
+                onLocaleChanged(Locale(selected.first));
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
