@@ -1,3 +1,125 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+  "appName": "AXIAL",
+  "appTitle": "AXIAL Billing",
+  "login": "Login",
+  "username": "Username",
+  "password": "Password",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "search": "Search",
+  "yes": "Yes",
+  "no": "No",
+  "dashboard": "Dashboard",
+  "sales": "Sales",
+  "newSale": "New Sale",
+  "purchases": "Purchases",
+  "newPurchase": "New Purchase",
+  "items": "Items",
+  "parties": "Parties",
+  "reports": "Reports",
+  "settings": "Settings",
+  "users": "Users",
+  "backup": "Backup",
+  "ownerTools": "Owner Tools",
+  "today": "Today",
+  "thisMonth": "This Month",
+  "total": "Total",
+  "date": "Date",
+  "name": "Name",
+  "phone": "Phone",
+  "address": "Address",
+  "error": "Error",
+  "confirm": "Confirm",
+  "language": "Language",
+  "english": "English",
+  "malayalam": "Malayalam",
+  "errInvalidLogin": "Invalid username or password.",
+  "errUserDisabled": "This account is disabled.",
+  "errNotAllowed": "You are not allowed to do this.",
+  "errRequired": "{field} is required.",
+  "@errRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "errPasswordShort": "Password must be at least 6 characters.",
+  "errPasswordMismatch": "The passwords do not match.",
+  "errInvalidGstin": "GSTIN is not valid for the selected state.",
+  "errInvalidHsn": "HSN must have 4, 6 or 8 digits.",
+  "errDuplicateBarcode": "This barcode is already used by {item}.",
+  "@errDuplicateBarcode": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotEnoughStock": "Not enough stock for {item}.",
+  "@errNotEnoughStock": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoLines": "Add at least one item.",
+  "errQtyZero": "Quantity must be more than zero.",
+  "errDiscountTooHigh": "Discount cannot be more than the line amount.",
+  "errCompanySetup": "Complete the company setup first.",
+  "errFutureDate": "The date cannot be in the future.",
+  "errBackdate": "You cannot use a date this old.",
+  "errClockWrong": "The computer date looks wrong. Please check it.",
+  "errInvoiceCancelled": "This document is already cancelled.",
+  "errCancelStockSold": "Cannot cancel: stock of {item} has already been sold.",
+  "@errCancelStockSold": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "errBackupFailed": "Backup failed: {reason}",
+  "@errBackupFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "errRestoreInvalid": "This file is not a valid AXIAL backup.",
+  "errRestoreNewer": "This backup is from a newer version of the app.",
+  "errPrintFailed": "Printing failed: {reason}",
+  "@errPrintFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "errPrinterMissing": "Printer {name} was not found. Choose another printer.",
+  "@errPrinterMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errBarcodeNotFound": "Barcode not found.",
+  "errAlreadyRunning": "AXIAL is already running on this computer.",
+  "errUnexpected": "Something went wrong. Nothing was saved. Please try again.",
+  "infoSaved": "Saved.",
+  "infoBackupDone": "Backup saved: {file}",
+  "@infoBackupDone": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -97,6 +97,402 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('ml'),
   ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'AXIAL'**
+  String get appName;
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AXIAL Billing'**
+  String get appTitle;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get sales;
+
+  /// No description provided for @newSale.
+  ///
+  /// In en, this message translates to:
+  /// **'New Sale'**
+  String get newSale;
+
+  /// No description provided for @purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchases;
+
+  /// No description provided for @newPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'New Purchase'**
+  String get newPurchase;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @parties.
+  ///
+  /// In en, this message translates to:
+  /// **'Parties'**
+  String get parties;
+
+  /// No description provided for @reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get users;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @ownerTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Tools'**
+  String get ownerTools;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @malayalam.
+  ///
+  /// In en, this message translates to:
+  /// **'Malayalam'**
+  String get malayalam;
+
+  /// No description provided for @errInvalidLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid username or password.'**
+  String get errInvalidLogin;
+
+  /// No description provided for @errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled.'**
+  String get errUserDisabled;
+
+  /// No description provided for @errNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to do this.'**
+  String get errNotAllowed;
+
+  /// No description provided for @errRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is required.'**
+  String errRequired(String field);
+
+  /// No description provided for @errPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get errPasswordShort;
+
+  /// No description provided for @errPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get errPasswordMismatch;
+
+  /// No description provided for @errInvalidGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN is not valid for the selected state.'**
+  String get errInvalidGstin;
+
+  /// No description provided for @errInvalidHsn.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN must have 4, 6 or 8 digits.'**
+  String get errInvalidHsn;
+
+  /// No description provided for @errDuplicateBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'This barcode is already used by {item}.'**
+  String errDuplicateBarcode(String item);
+
+  /// No description provided for @errNotEnoughStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock for {item}.'**
+  String errNotEnoughStock(String item);
+
+  /// No description provided for @errNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item.'**
+  String get errNoLines;
+
+  /// No description provided for @errQtyZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be more than zero.'**
+  String get errQtyZero;
+
+  /// No description provided for @errDiscountTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount cannot be more than the line amount.'**
+  String get errDiscountTooHigh;
+
+  /// No description provided for @errCompanySetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the company setup first.'**
+  String get errCompanySetup;
+
+  /// No description provided for @errFutureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the future.'**
+  String get errFutureDate;
+
+  /// No description provided for @errBackdate.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot use a date this old.'**
+  String get errBackdate;
+
+  /// No description provided for @errClockWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer date looks wrong. Please check it.'**
+  String get errClockWrong;
+
+  /// No description provided for @errInvoiceCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This document is already cancelled.'**
+  String get errInvoiceCancelled;
+
+  /// No description provided for @errCancelStockSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot cancel: stock of {item} has already been sold.'**
+  String errCancelStockSold(String item);
+
+  /// No description provided for @errBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup failed: {reason}'**
+  String errBackupFailed(String reason);
+
+  /// No description provided for @errRestoreInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid AXIAL backup.'**
+  String get errRestoreInvalid;
+
+  /// No description provided for @errRestoreNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of the app.'**
+  String get errRestoreNewer;
+
+  /// No description provided for @errPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing failed: {reason}'**
+  String errPrintFailed(String reason);
+
+  /// No description provided for @errPrinterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer {name} was not found. Choose another printer.'**
+  String errPrinterMissing(String name);
+
+  /// No description provided for @errBarcodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode not found.'**
+  String get errBarcodeNotFound;
+
+  /// No description provided for @errAlreadyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'AXIAL is already running on this computer.'**
+  String get errAlreadyRunning;
+
+  /// No description provided for @errUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Nothing was saved. Please try again.'**
+  String get errUnexpected;
+
+  /// No description provided for @infoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get infoSaved;
+
+  /// No description provided for @infoBackupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved: {file}'**
+  String infoBackupDone(String file);
 }
 
 class _AppLocalizationsDelegate

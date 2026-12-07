@@ -27,7 +27,15 @@ final class AppTheme {
   );
 
   /// Light theme used across the prototype.
-  static ThemeData light() {
+  static ThemeData light({Locale? locale}) {
+    final bool isMalayalam = locale?.languageCode == 'ml';
+    final String activeFont = isMalayalam
+        ? 'NotoSansMalayalam'
+        : primaryFontFamily;
+    final List<String> activeFallback = isMalayalam
+        ? const <String>[primaryFontFamily]
+        : fallbackFontFamilies;
+
     final ColorScheme colorScheme = ColorScheme.fromSeed(
       seedColor: AppColors.seed,
       error: AppColors.error,
@@ -59,8 +67,8 @@ final class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       visualDensity: VisualDensity.compact,
-      fontFamily: primaryFontFamily,
-      fontFamilyFallback: fallbackFontFamilies,
+      fontFamily: activeFont,
+      fontFamilyFallback: activeFallback,
       textTheme: const TextTheme(
         bodyLarge: TextStyle(fontSize: 14),
         bodyMedium: TextStyle(fontSize: 14),

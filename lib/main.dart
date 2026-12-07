@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'app.dart';
@@ -13,5 +14,5 @@ Future<void> main() async {
       await windowManager.show();
     },
   );
-  runApp(const AxialApp());
+  runApp(const ProviderScope(child: AxialApp()));
 }
