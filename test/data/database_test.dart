@@ -121,32 +121,40 @@ void main() {
     );
   });
 
-  test('file-backed database enables WAL mode and synchronous FULL', () async {
-    final Directory tempDir = await Directory.systemTemp.createTemp(
-      'axial_db_test_',
-    );
-    addTearDown(() async {
-      if (await tempDir.exists()) {
-        await tempDir.delete(recursive: true);
+  test(
+    'file-backed database enables WAL mode, foreign_keys, and synchronous FULL',
+    () async {
+      final Directory tempDir = await Directory.systemTemp.createTemp(
+        'axial_db_test_',
+      );
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      final AppDatabase fileDb = AppDatabase(
+        NativeDatabase(File(p.join(tempDir.path, 'test.db'))),
+      );
+      try {
+        final QueryRow walRow = await fileDb
+            .customSelect('PRAGMA journal_mode')
+            .getSingle();
+        expect(walRow.read<String>('journal_mode').toLowerCase(), 'wal');
+
+        final QueryRow fkRow = await fileDb
+            .customSelect('PRAGMA foreign_keys')
+            .getSingle();
+        expect(fkRow.read<int>('foreign_keys'), 1);
+
+        final QueryRow syncRow = await fileDb
+            .customSelect('PRAGMA synchronous')
+            .getSingle();
+        // SQLite synchronous=FULL is integer 2.
+        expect(syncRow.read<int>('synchronous'), 2);
+      } finally {
+        await fileDb.close();
       }
-    });
-
-    final AppDatabase fileDb = AppDatabase(
-      NativeDatabase(File(p.join(tempDir.path, 'test.db'))),
-    );
-    try {
-      final QueryRow walRow = await fileDb
-          .customSelect('PRAGMA journal_mode')
-          .getSingle();
-      expect(walRow.read<String>('journal_mode').toLowerCase(), 'wal');
-
-      final QueryRow syncRow = await fileDb
-          .customSelect('PRAGMA synchronous')
-          .getSingle();
-      // SQLite synchronous=FULL is integer 2.
-      expect(syncRow.read<int>('synchronous'), 2);
-    } finally {
-      await fileDb.close();
-    }
-  });
+    },
+  );
 }

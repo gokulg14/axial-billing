@@ -1,5 +1,5 @@
 # PROGRESS
-Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-07
+Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-09
 
 ## Done
 - M1 S1 project created (commit 7bd3871; Visual Studio Community 2026 verified via `flutter doctor -v`; `flutter run -d windows` confirmed by developer)
@@ -10,12 +10,20 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-07
 - M1 S6 database default seeds (`seedDefaults()` in `beforeOpen` + `database_seed_test.dart`) (commit edf4e4b)
 - M1 S7 `Role`, `AppException`, `localizedMessage`, money/qty/date helpers, and `CsvWriter` (commit d01ea7b)
 - M1 S8 `AppLogger` (with 2 MB / 3-file rotation), `AuditService`, `acquireSingleInstanceLock`, and `main.dart` global error/lock handling (commit ea3eab5)
-- M1 S9 `AppShell`, `appRouterProvider`, `devRoleProvider`, placeholder routes, and widget tests; `flutter analyze` (0 issues) and `flutter test` (33 tests) passed
+- M1 S9 `AppShell`, `appRouterProvider`, `devRoleProvider`, placeholder routes, and widget tests (commit 7d9c83d)
+- M1 verification cleanup (`chore(m1): verification`, tagged `m1-done`)
 
 ## Current
-- M1 Foundation complete; ready for manual check and M2
+- M1 Foundation complete (`m1-done`); ready for M2
 
-## Resolved Package Versions
+## Facts for later modules
+- `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
+- `flutter_riverpod` 3.5.0 does not export `Override` from the root import (`package:flutter_riverpod/flutter_riverpod.dart`); never write `List<Override>` types, let type inference work.
+- Visual Studio Community 2026 (18.12.1) with Windows 10 SDK `10.0.26100.0` is in use.
+- `lib/widgets/app_shell.dart` has a part file, `lib/widgets/app_shell_bars.dart`.
+- Drift row classes end in `Row`: `UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`.
+
+### Resolved Package Versions
 
 | Package | Resolved version | Date |
 |---|---|---|
@@ -42,7 +50,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-07
 - Flutter 3.47.9 checked out in the existing SDK folder (`C:\Gokul\src\flutter_windows_3.10.6-stable\flutter`) instead of cloning to `C:\dev\flutter`, so the existing `PATH` points to 3.47.9.
 - Visual Studio Community 2026 (18.12.1) with Windows 10 SDK `10.0.26100.0` is used instead of Visual Studio 2022.
 - `flutter pub get` automatically added `build/**` and `windows/**` to `exclude:` in `analysis_options.yaml`.
-- Drift data classes use explicit `@DataClassName` names ending in `Row` (`UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`), so later modules may return `*Row` classes where earlier documents say `Item`, `Party`, or `Invoice`.
+- Drift data classes use explicit `@DataClassName` names ending in `Row` (listed above), so later modules may return `*Row` classes where earlier documents say `Item`, `Party`, or `Invoice`.
 - `AppShell` helper widgets (`_Sidebar`, `_TopBar`) live in `lib/widgets/app_shell_bars.dart` as a `part` of `lib/widgets/app_shell.dart` to keep every file under 300 lines.
 
 ## Known issues
