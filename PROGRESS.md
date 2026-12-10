@@ -3,10 +3,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 
 ## Done
 - M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
-- M2 S1 `Permission`, `RolePermissions.can`, `AppUser`, `Session`, and full permission matrix tests; `flutter analyze` (0 issues) and `flutter test` (35 tests) passed
+- M2 S1 `Permission`, `RolePermissions.can`, `AppUser`, `Session`, and full permission matrix tests (commit aab43a8)
+- M2 S2 `PasswordHasher` (PBKDF2-HMAC-SHA256, 16-byte salt, `defaultIterations = 50000` after benchmarking 100k = 1961 ms, 60k = 1081 ms, 50k = 867 ms); `flutter analyze` and `flutter test` (38 tests) passed
 
 ## Current
-- M2 S2 `PasswordHasher`, in progress
+- M2 S3 `UserRepository` and `AuthService`, in progress
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -44,6 +45,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 - `flutter pub get` automatically added `build/**` and `windows/**` to `exclude:` in `analysis_options.yaml`.
 - Drift data classes use explicit `@DataClassName` names ending in `Row` (listed above), so later modules may return `*Row` classes where earlier documents say `Item`, `Party`, or `Invoice`.
 - `AppShell` helper widgets (`_Sidebar`, `_TopBar`) live in `lib/widgets/app_shell_bars.dart` as a `part` of `lib/widgets/app_shell.dart` to keep every file under 300 lines.
+- `PasswordHasher.defaultIterations` lowered from `100000` (1961 ms on this PC) to `50000` (867 ms) so logins stay under 1 second per M2/Decision 4.
 
 ## Known issues
 - none yet
