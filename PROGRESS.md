@@ -1,20 +1,12 @@
 # PROGRESS
-Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-09
+Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 
 ## Done
-- M1 S1 project created (commit 7bd3871; Visual Studio Community 2026 verified via `flutter doctor -v`; `flutter run -d windows` confirmed by developer)
-- M1 S2 packages, config files (`pubspec.yaml`, `analysis_options.yaml`, `l10n.yaml`), and folder skeleton added (commit 48893c3)
-- M1 S3 theme (`AppTheme.light()`, `AppColors`) and `window_manager` setup in `main.dart`, plus `fonts:` in `pubspec.yaml` (commit aeff4e9)
-- M1 S4 languages and l10n (`app_en.arb`, `app_ml.arb`, generated `app_localizations*.dart`, `localeProvider`, Malayalam font switching) (commit 56b7fa1)
-- M1 S5 14 Drift tables (`*Row` data classes), 7 indexes, `AppDatabase`, `axialDataDir()`, `openAxialConnection()`, `appDatabaseProvider`, `database.g.dart` (commit fa1a1e7)
-- M1 S6 database default seeds (`seedDefaults()` in `beforeOpen` + `database_seed_test.dart`) (commit edf4e4b)
-- M1 S7 `Role`, `AppException`, `localizedMessage`, money/qty/date helpers, and `CsvWriter` (commit d01ea7b)
-- M1 S8 `AppLogger` (with 2 MB / 3-file rotation), `AuditService`, `acquireSingleInstanceLock`, and `main.dart` global error/lock handling (commit ea3eab5)
-- M1 S9 `AppShell`, `appRouterProvider`, `devRoleProvider`, placeholder routes, and widget tests (commit 7d9c83d)
-- M1 verification cleanup (`chore(m1): verification`, tagged `m1-done`)
+- M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
+- M2 S1 `Permission`, `RolePermissions.can`, `AppUser`, `Session`, and full permission matrix tests; `flutter analyze` (0 issues) and `flutter test` (35 tests) passed
 
 ## Current
-- M1 Foundation complete (`m1-done`); ready for M2
+- M2 S2 `PasswordHasher`, in progress
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
