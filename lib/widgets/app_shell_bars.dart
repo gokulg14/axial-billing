@@ -121,15 +121,19 @@ class _Sidebar extends StatelessWidget {
 class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.appName,
+    required this.userName,
     required this.locale,
     required this.l10n,
     required this.onLocaleChanged,
+    required this.onLogout,
   });
 
   final String appName;
+  final String? userName;
   final Locale locale;
   final AppLocalizations l10n;
   final ValueChanged<Locale> onLocaleChanged;
+  final VoidCallback onLogout;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +146,10 @@ class _TopBar extends StatelessWidget {
         children: <Widget>[
           Text(appName, style: textTheme.titleLarge),
           const Spacer(),
+          if (userName != null) ...<Widget>[
+            Text(userName!, style: textTheme.bodyMedium),
+            const SizedBox(width: 12),
+          ],
           SegmentedButton<String>(
             segments: <ButtonSegment<String>>[
               ButtonSegment<String>(value: 'en', label: Text(l10n.english)),
@@ -154,6 +162,14 @@ class _TopBar extends StatelessWidget {
               }
             },
           ),
+          if (userName != null) ...<Widget>[
+            const SizedBox(width: 12),
+            TextButton.icon(
+              onPressed: onLogout,
+              icon: const Icon(Icons.logout, size: 18),
+              label: Text(l10n.logout),
+            ),
+          ],
         ],
       ),
     );

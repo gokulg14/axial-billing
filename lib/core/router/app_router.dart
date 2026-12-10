@@ -2,18 +2,86 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/change_password_screen.dart';
+import '../../features/auth/first_run_screen.dart';
+import '../../features/auth/login_screen.dart';
 import '../../widgets/app_shell.dart';
 import '../l10n/app_localizations.dart';
+import '../session/app_user.dart';
+import '../session/permission.dart';
+import '../session/session_provider.dart';
 
-/// Application [GoRouter] configured with shell and placeholder routes for M1.
+class _RouterRefreshNotifier extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}
+
+/// Application [GoRouter] with session, forced password, and role route guards.
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
+  final _RouterRefreshNotifier refreshNotifier = _RouterRefreshNotifier();
+  ref.listen<AppUser?>(sessionProvider, (_, _) => refreshNotifier.refresh());
+  ref.listen<AsyncValue<bool>>(
+    authBootstrapProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<AsyncValue<bool>>(
+    purchaseByUserProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.onDispose(refreshNotifier.dispose);
+
   return GoRouter(
-    initialLocation: '/dashboard',
+    initialLocation: '/login',
+    refreshListenable: refreshNotifier,
+    redirect: (BuildContext context, GoRouterState state) {
+      final AsyncValue<bool> bootstrap = ref.read(authBootstrapProvider);
+      if (bootstrap.isLoading) {
+        return null;
+      }
+
+      final bool hasAdmin = bootstrap.value ?? false;
+      final String path = state.uri.path;
+
+      if (!hasAdmin) {
+        return path == '/first-run' ? null : '/first-run';
+      }
+
+      final AppUser? user = ref.read(sessionProvider);
+      if (user == null) {
+        return path == '/login' ? null : '/login';
+      }
+
+      if (user.mustChangePassword) {
+        return path == '/change-password' ? null : '/change-password';
+      }
+
+      if (path == '/login' ||
+          path == '/first-run' ||
+          path == '/change-password') {
+        return '/dashboard';
+      }
+
+      final bool purchaseByUser =
+          ref.read(purchaseByUserProvider).value ?? false;
+      if (!_isRouteAllowed(user, path, purchaseByUser)) {
+        return '/not-allowed';
+      }
+      return null;
+    },
     routes: <RouteBase>[
+      GoRoute(
+        path: '/first-run',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FirstRunScreen(),
+      ),
       GoRoute(
         path: '/login',
         builder: (BuildContext context, GoRouterState state) =>
-            _PlaceholderPage(title: (AppLocalizations l10n) => l10n.login),
+            const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/change-password',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ChangePasswordScreen(),
       ),
       ShellRoute(
         builder: (BuildContext context, GoRouterState state, Widget child) =>
@@ -95,11 +163,41 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
                   title: (AppLocalizations l10n) => l10n.ownerTools,
                 ),
           ),
+          GoRoute(
+            path: '/not-allowed',
+            builder: (BuildContext context, GoRouterState state) =>
+                const _NotAllowedPage(),
+          ),
         ],
       ),
     ],
   );
 });
+
+bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
+  if (path == '/purchases') {
+    return user.role.can(Permission.viewPurchaseRegister);
+  }
+  if (path == '/purchases/new') {
+    return user.role.can(
+      Permission.createPurchase,
+      purchaseByUser: purchaseByUser,
+    );
+  }
+  if (path == '/settings') {
+    return user.role.can(Permission.editSettings);
+  }
+  if (path == '/users') {
+    return user.role.can(Permission.manageUsers);
+  }
+  if (path == '/backup') {
+    return user.role.can(Permission.backupRestore);
+  }
+  if (path == '/owner') {
+    return user.role.can(Permission.ownerTools);
+  }
+  return true;
+}
 
 class _PlaceholderPage extends StatelessWidget {
   const _PlaceholderPage({required this.title});
@@ -112,6 +210,33 @@ class _PlaceholderPage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Text(title(l10n), style: Theme.of(context).textTheme.titleLarge),
+      ),
+    );
+  }
+}
+
+class _NotAllowedPage extends StatelessWidget {
+  const _NotAllowedPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(l10n.notAllowedTitle, style: textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(l10n.notAllowedMessage, style: textTheme.bodyMedium),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => context.go('/dashboard'),
+              child: Text(l10n.backToDashboard),
+            ),
+          ],
+        ),
       ),
     );
   }

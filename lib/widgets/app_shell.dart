@@ -4,32 +4,39 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/app_localizations.dart';
 import '../core/l10n/locale_provider.dart';
+import '../core/session/app_user.dart';
+import '../core/session/permission.dart';
 import '../core/session/role.dart';
+import '../core/session/session_provider.dart';
+import '../data/database.dart';
+import '../data/providers.dart';
 
 part 'app_shell_bars.dart';
 
-const String _devRoleDefine = String.fromEnvironment(
-  'DEV_ROLE',
-  defaultValue: 'admin',
-);
-
-/// Temporary role provider for M1 (replaced by real Session in M2).
-final Provider<Role> devRoleProvider = Provider<Role>(
-  (Ref ref) => Role.fromName(_devRoleDefine),
-);
+/// Reads whether `purchase_by_user` is enabled (`'1'`) from local settings.
+final FutureProvider<bool> purchaseByUserProvider = FutureProvider<bool>((
+  Ref ref,
+) async {
+  final AppDatabase db = ref.watch(appDatabaseProvider);
+  final SettingRow? row =
+      await (db.select(db.settings)
+            ..where(($SettingsTable s) => s.key.equals('purchase_by_user')))
+          .getSingleOrNull();
+  return row?.value == '1';
+});
 
 class _NavItem {
   const _NavItem({
     required this.route,
     required this.icon,
     required this.label,
-    this.hiddenForUser = false,
+    required this.isVisible,
   });
 
   final String route;
   final IconData icon;
   final String Function(AppLocalizations l10n) label;
-  final bool hiddenForUser;
+  final bool Function(Role role, bool purchaseByUser) isVisible;
 }
 
 final List<_NavItem> _navItems = <_NavItem>[
@@ -37,54 +44,67 @@ final List<_NavItem> _navItems = <_NavItem>[
     route: '/dashboard',
     icon: Icons.dashboard_outlined,
     label: (AppLocalizations l10n) => l10n.dashboard,
+    isVisible: (_, _) => true,
   ),
   _NavItem(
     route: '/sales',
     icon: Icons.point_of_sale_outlined,
     label: (AppLocalizations l10n) => l10n.sales,
+    isVisible: (Role role, _) => role.can(Permission.viewSalesRegister),
   ),
   _NavItem(
     route: '/purchases',
     icon: Icons.shopping_cart_outlined,
     label: (AppLocalizations l10n) => l10n.purchases,
-    hiddenForUser: true,
+    isVisible: (Role role, bool purchaseByUser) =>
+        role.can(Permission.viewPurchaseRegister) ||
+        role.can(Permission.createPurchase, purchaseByUser: purchaseByUser),
   ),
   _NavItem(
     route: '/items',
     icon: Icons.inventory_2_outlined,
     label: (AppLocalizations l10n) => l10n.items,
+    isVisible: (Role role, _) => role.can(Permission.viewItems),
   ),
   _NavItem(
     route: '/parties',
     icon: Icons.people_outline,
     label: (AppLocalizations l10n) => l10n.parties,
+    isVisible: (Role role, _) => role.can(Permission.addParty),
   ),
   _NavItem(
     route: '/reports',
     icon: Icons.bar_chart_outlined,
     label: (AppLocalizations l10n) => l10n.reports,
+    isVisible: (Role role, _) => role.can(Permission.viewSalesRegister),
   ),
   _NavItem(
     route: '/settings',
     icon: Icons.settings_outlined,
     label: (AppLocalizations l10n) => l10n.settings,
-    hiddenForUser: true,
+    isVisible: (Role role, _) => role.can(Permission.editSettings),
   ),
   _NavItem(
     route: '/users',
     icon: Icons.manage_accounts_outlined,
     label: (AppLocalizations l10n) => l10n.users,
-    hiddenForUser: true,
+    isVisible: (Role role, _) => role.can(Permission.manageUsers),
   ),
   _NavItem(
     route: '/backup',
     icon: Icons.backup_outlined,
     label: (AppLocalizations l10n) => l10n.backup,
-    hiddenForUser: true,
+    isVisible: (Role role, _) => role.can(Permission.backupRestore),
+  ),
+  _NavItem(
+    route: '/owner',
+    icon: Icons.admin_panel_settings_outlined,
+    label: (AppLocalizations l10n) => l10n.ownerTools,
+    isVisible: (Role role, _) => role.can(Permission.ownerTools),
   ),
 ];
 
-/// Persistent desktop layout with collapsible navigation sidebar and top bar.
+/// Persistent desktop layout with role-filtered sidebar and user top bar.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({required this.child, super.key});
 
@@ -102,11 +122,14 @@ class _AppShellState extends ConsumerState<AppShell> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ColorScheme colors = Theme.of(context).colorScheme;
     final Locale locale = ref.watch(localeProvider);
-    final Role role = ref.watch(devRoleProvider);
+    final AppUser? user = ref.watch(sessionProvider);
+    final Role role = user?.role ?? Role.user;
+    final bool purchaseByUser =
+        ref.watch(purchaseByUserProvider).value ?? false;
     final String currentPath = GoRouterState.of(context).uri.path;
 
     final List<_NavItem> visibleItems = _navItems
-        .where((_NavItem item) => role != Role.user || !item.hiddenForUser)
+        .where((_NavItem item) => item.isVisible(role, purchaseByUser))
         .toList();
 
     return Scaffold(
@@ -128,10 +151,14 @@ class _AppShellState extends ConsumerState<AppShell> {
               children: <Widget>[
                 _TopBar(
                   appName: l10n.appName,
+                  userName: user?.fullName,
                   locale: locale,
                   l10n: l10n,
                   onLocaleChanged: (Locale next) {
                     ref.read(localeProvider.notifier).setLocale(next);
+                  },
+                  onLogout: () async {
+                    await ref.read(sessionProvider.notifier).logout();
                   },
                 ),
                 Divider(height: 1, thickness: 1, color: colors.outlineVariant),

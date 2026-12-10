@@ -75,7 +75,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 500),
+          constraints: const BoxConstraints(maxWidth: 520),
           child: Card(
             margin: const EdgeInsets.all(24),
             child: Padding(
@@ -84,19 +84,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Row(
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 12,
                     children: <Widget>[
-                      Tooltip(
-                        message: l10n.appName,
-                        child: Icon(
-                          Icons.receipt_long,
-                          size: 32,
-                          color: colors.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(l10n.appName, style: textTheme.titleLarge),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Tooltip(
+                            message: l10n.appName,
+                            child: Icon(
+                              Icons.receipt_long,
+                              size: 32,
+                              color: colors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(l10n.appName, style: textTheme.titleLarge),
+                        ],
                       ),
                       SegmentedButton<String>(
                         segments: <ButtonSegment<String>>[

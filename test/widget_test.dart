@@ -1,6 +1,9 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/session/session.dart';
 import 'package:axial_billing/data/database.dart';
 import 'package:axial_billing/data/providers.dart';
+import 'package:axial_billing/services/auth_service.dart';
+import 'package:axial_billing/services/password_hasher.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,13 +19,27 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final AppDatabase db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
+    addTearDown(() async {
+      Session.current = null;
+      await db.close();
+    });
+
+    final ProviderContainer container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        passwordHasherProvider.overrideWithValue(
+          const PasswordHasher(iterations: 10),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container
+        .read(authServiceProvider)
+        .createFirstAdmin('admin1', 'Shop Admin', 'pass1234');
 
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
-        child: const AxialApp(),
-      ),
+      UncontrolledProviderScope(container: container, child: const AxialApp()),
     );
     await tester.pumpAndSettle();
 
