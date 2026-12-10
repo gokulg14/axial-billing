@@ -8,16 +8,19 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 - M2 S3 `UserRepository`, `user_validation.dart`, `AuthService` (login, lockout, logout, change password, first admin, owner seed), and tests (commit d3d2999)
 - M2 S4 `UserService` (list, create, enable/disable, reset password, Admin/Owner limits) and tests (commit bbaf12e)
 - M2 S5 `sessionProvider`, `authBootstrapProvider`, `LoginScreen`, `FirstRunScreen`, `ChangePasswordScreen`, M2 ARB keys, and widget tests (commit 1c4bc72)
-- M2 S6 `appRouterProvider` guards (`/first-run`, `/login`, `/change-password`, `/not-allowed`), role-filtered `AppShell` with top-bar user name & logout, removed `devRoleProvider` / `DEV_ROLE`, and routing/sidebar tests; `flutter analyze` and `flutter test` (54 tests) passed
+- M2 S6 `appRouterProvider` guards (`/first-run`, `/login`, `/change-password`, `/not-allowed`), role-filtered `AppShell` with top-bar user name & logout, removed `devRoleProvider` / `DEV_ROLE`, and routing/sidebar tests (commit 55262a4)
+- M2 S7 `UsersScreen`, `AddUserDialog`, `ResetPasswordDialog`, `usersListProvider`, and widget tests; `flutter analyze` (0 issues) and `flutter test` (56 tests) passed
 
 ## Current
-- M2 S7 `UsersScreen` and M2 completion, in progress
+- M2 Login, Users and Roles complete (`m2-done`); ready for M3
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
 - `flutter_riverpod` 3.5.0 does not export `Override` from the root import (`package:flutter_riverpod/flutter_riverpod.dart`); never write `List<Override>` types, let type inference work.
 - Visual Studio Community 2026 (18.12.1) with Windows 10 SDK `10.0.26100.0` is in use.
 - `lib/widgets/app_shell.dart` has a part file, `lib/widgets/app_shell_bars.dart`.
+- `PasswordHasher.defaultIterations` is `50000` (PBKDF2-HMAC-SHA256) so login stays under 1 second on this PC; tests override `passwordHasherProvider` with `PasswordHasher(iterations: 10)` (or pass `iterations: 100`) for speed.
+- `sessionProvider` (`NotifierProvider<SessionNotifier, AppUser?>`) keeps `Session.current` synchronized and drives `appRouterProvider` redirects together with `authBootstrapProvider` and `purchaseByUserProvider`.
 - Drift row classes end in `Row`: `UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`.
 
 ### Resolved Package Versions
