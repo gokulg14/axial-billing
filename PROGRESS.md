@@ -5,10 +5,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 - M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
 - M2 S1 `Permission`, `RolePermissions.can`, `AppUser`, `Session`, and full permission matrix tests (commit aab43a8)
 - M2 S2 `PasswordHasher` (PBKDF2-HMAC-SHA256, 16-byte salt, `defaultIterations = 50000` after benchmarking 100k = 1961 ms, 60k = 1081 ms, 50k = 867 ms) (commit e1329b0)
-- M2 S3 `UserRepository`, `user_validation.dart`, `AuthService` (login, lockout, logout, change password, first admin, owner seed), and tests; `flutter analyze` and `flutter test` (45 tests) passed
+- M2 S3 `UserRepository`, `user_validation.dart`, `AuthService` (login, lockout, logout, change password, first admin, owner seed), and tests (commit d3d2999)
+- M2 S4 `UserService` (list, create, enable/disable, reset password, Admin/Owner limits) and tests; `flutter analyze` and `flutter test` (49 tests) passed
 
 ## Current
-- M2 S4 `UserService`, in progress
+- M2 S5 auth screens (`Login`, `First Run`, `Change Password`) and `sessionProvider`, in progress
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
