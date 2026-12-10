@@ -252,4 +252,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errNameTooLong => 'Name must be at most 100 characters.';
+
+  @override
+  String get loginSubtitle => 'Sign in to continue';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get firstRunTitle => 'First-Time Setup';
+
+  @override
+  String get firstRunSubtitle => 'Create the administrator account to begin.';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get createAdmin => 'Create Admin Account';
+
+  @override
+  String get changePasswordTitle => 'Change Password';
+
+  @override
+  String get changePasswordRequired =>
+      'You must change your password before continuing.';
+
+  @override
+  String get oldPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get updatePassword => 'Update Password';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get notAllowedTitle => 'Not Allowed';
+
+  @override
+  String get notAllowedMessage =>
+      'You do not have permission to view this page.';
+
+  @override
+  String get backToDashboard => 'Back to Dashboard';
+
+  @override
+  String get addUser => 'Add User';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get disableUser => 'Disable';
+
+  @override
+  String get enableUser => 'Enable';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get lastLogin => 'Last Login';
+
+  @override
+  String get never => 'Never';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String get noUsersFound => 'No users found.';
+
+  @override
+  String get userCreated => 'User created.';
+
+  @override
+  String get passwordResetDone =>
+      'Password reset. User must change it at next login.';
+
+  @override
+  String get userEnabled => 'User enabled.';
+
+  @override
+  String get userDisabled => 'User disabled.';
 }
