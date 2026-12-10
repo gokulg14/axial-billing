@@ -62,6 +62,22 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.infoSaved;
     case 'infoBackupDone':
       return l10n.infoBackupDone(e.params['file'] ?? '');
+    case 'errTooManyLogins':
+      return l10n.errTooManyLogins(e.params['seconds'] ?? '30');
+    case 'errInvalidUsername':
+      return l10n.errInvalidUsername;
+    case 'errDuplicateUsername':
+      return l10n.errDuplicateUsername;
+    case 'errPasswordLong':
+      return l10n.errPasswordLong;
+    case 'errInvalidOldPassword':
+      return l10n.errInvalidOldPassword;
+    case 'errCannotDisableSelf':
+      return l10n.errCannotDisableSelf;
+    case 'errLastAdmin':
+      return l10n.errLastAdmin;
+    case 'errNameTooLong':
+      return l10n.errNameTooLong;
     default:
       return e.message;
   }

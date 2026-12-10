@@ -493,6 +493,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup saved: {file}'**
   String infoBackupDone(String file);
+
+  /// No description provided for @errTooManyLogins.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed login attempts. Try again in {seconds} seconds.'**
+  String errTooManyLogins(String seconds);
+
+  /// No description provided for @errInvalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be 3 to 30 characters (letters, digits, dot, dash, underscore).'**
+  String get errInvalidUsername;
+
+  /// No description provided for @errDuplicateUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is already taken.'**
+  String get errDuplicateUsername;
+
+  /// No description provided for @errPasswordLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at most 64 characters.'**
+  String get errPasswordLong;
+
+  /// No description provided for @errInvalidOldPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is incorrect.'**
+  String get errInvalidOldPassword;
+
+  /// No description provided for @errCannotDisableSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot disable your own account.'**
+  String get errCannotDisableSelf;
+
+  /// No description provided for @errLastAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'The last active admin cannot be disabled.'**
+  String get errLastAdmin;
+
+  /// No description provided for @errNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be at most 100 characters.'**
+  String get errNameTooLong;
 }
 
 class _AppLocalizationsDelegate

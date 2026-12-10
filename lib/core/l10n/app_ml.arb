@@ -66,4 +66,13 @@
   "errUnexpected": "Something went wrong. Nothing was saved. Please try again.",
   "infoSaved": "Saved.",
   "infoBackupDone": "Backup saved: {file}"
+,
+  "errTooManyLogins": "Too many failed login attempts. Try again in {seconds} seconds.",
+  "errInvalidUsername": "Username must be 3 to 30 characters (letters, digits, dot, dash, underscore).",
+  "errDuplicateUsername": "This username is already taken.",
+  "errPasswordLong": "Password must be at most 64 characters.",
+  "errInvalidOldPassword": "Current password is incorrect.",
+  "errCannotDisableSelf": "You cannot disable your own account.",
+  "errLastAdmin": "The last active admin cannot be disabled.",
+  "errNameTooLong": "Name must be at most 100 characters."
 }

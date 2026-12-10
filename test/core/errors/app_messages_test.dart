@@ -41,6 +41,14 @@ void main() {
           'errUnexpected': <String, String>{},
           'infoSaved': <String, String>{},
           'infoBackupDone': <String, String>{'file': 'axial.db'},
+          'errTooManyLogins': <String, String>{'seconds': '30'},
+          'errInvalidUsername': <String, String>{},
+          'errDuplicateUsername': <String, String>{},
+          'errPasswordLong': <String, String>{},
+          'errInvalidOldPassword': <String, String>{},
+          'errCannotDisableSelf': <String, String>{},
+          'errLastAdmin': <String, String>{},
+          'errNameTooLong': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

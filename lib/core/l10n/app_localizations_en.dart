@@ -225,4 +225,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String infoBackupDone(String file) {
     return 'Backup saved: $file';
   }
+
+  @override
+  String errTooManyLogins(String seconds) {
+    return 'Too many failed login attempts. Try again in $seconds seconds.';
+  }
+
+  @override
+  String get errInvalidUsername =>
+      'Username must be 3 to 30 characters (letters, digits, dot, dash, underscore).';
+
+  @override
+  String get errDuplicateUsername => 'This username is already taken.';
+
+  @override
+  String get errPasswordLong => 'Password must be at most 64 characters.';
+
+  @override
+  String get errInvalidOldPassword => 'Current password is incorrect.';
+
+  @override
+  String get errCannotDisableSelf => 'You cannot disable your own account.';
+
+  @override
+  String get errLastAdmin => 'The last active admin cannot be disabled.';
+
+  @override
+  String get errNameTooLong => 'Name must be at most 100 characters.';
 }

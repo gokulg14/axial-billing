@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/session/session.dart';
 import '../data/database.dart';
 import '../data/providers.dart';
 
@@ -49,7 +50,10 @@ class AuditService {
   }
 }
 
-/// Provides the application [AuditService] (session user hook wired in M2).
+/// Provides the application [AuditService] wired to [Session.current].
 final Provider<AuditService> auditServiceProvider = Provider<AuditService>(
-  (Ref ref) => AuditService(ref.watch(appDatabaseProvider)),
+  (Ref ref) => AuditService(
+    ref.watch(appDatabaseProvider),
+    currentUserId: () => Session.current?.id,
+  ),
 );
