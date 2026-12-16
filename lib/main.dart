@@ -43,42 +43,47 @@ Future<void> main() async {
 
       final RandomAccessFile? lock = await acquireSingleInstanceLock(dataDir);
       if (lock == null) {
-        await windowManager.ensureInitialized();
-        await windowManager.waitUntilReadyToShow(
-          const WindowOptions(
-            minimumSize: Size(480, 260),
-            size: Size(480, 260),
-            title: 'AXIAL Billing',
-          ),
-          () async {
-            await windowManager.center();
-            await windowManager.show();
-          },
-        );
         runApp(const _AlreadyRunningApp());
+        _scheduleWindowSetup(maximize: false);
         return;
       }
       _instanceLock = lock;
 
-      await windowManager.ensureInitialized();
-      await windowManager.waitUntilReadyToShow(
-        const WindowOptions(
-          minimumSize: Size(1280, 720),
-          title: 'AXIAL Billing',
-        ),
-        () async {
-          await windowManager.maximize();
-          await windowManager.show();
-        },
-      );
-
       AppLogger.info('app', 'AXIAL started');
       runApp(const ProviderScope(child: AxialApp()));
+      _scheduleWindowSetup(maximize: true);
     },
     (Object error, StackTrace stack) {
       AppLogger.error('zone', 'Unhandled zone error', error, stack);
     },
   );
+}
+
+void _scheduleWindowSetup({required bool maximize}) {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(_configureWindow(maximize: maximize));
+  });
+}
+
+Future<void> _configureWindow({required bool maximize}) async {
+  try {
+    await windowManager.ensureInitialized();
+    if (maximize) {
+      await windowManager.setMinimumSize(const Size(1280, 720));
+    } else {
+      await windowManager.setMinimumSize(const Size(480, 260));
+      await windowManager.setSize(const Size(480, 260));
+      await windowManager.center();
+    }
+    await windowManager.setTitle('AXIAL Billing');
+    await windowManager.show();
+    if (maximize) {
+      await windowManager.maximize();
+    }
+    await windowManager.focus();
+  } catch (e, st) {
+    AppLogger.error('window', 'Failed to configure desktop window', e, st);
+  }
 }
 
 class _AlreadyRunningApp extends StatelessWidget {

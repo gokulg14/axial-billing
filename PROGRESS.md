@@ -1,5 +1,5 @@
 # PROGRESS
-Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
+Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 
 ## Done
 - M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
@@ -10,6 +10,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 - M2 S5 `sessionProvider`, `authBootstrapProvider`, `LoginScreen`, `FirstRunScreen`, `ChangePasswordScreen`, M2 ARB keys, and widget tests (commit 1c4bc72)
 - M2 S6 `appRouterProvider` guards (`/first-run`, `/login`, `/change-password`, `/not-allowed`), role-filtered `AppShell` with top-bar user name & logout, removed `devRoleProvider` / `DEV_ROLE`, and routing/sidebar tests (commit 55262a4)
 - M2 S7 `UsersScreen`, `AddUserDialog`, `ResetPasswordDialog`, `usersListProvider`, and widget tests; `flutter analyze` (0 issues) and `flutter test` (56 tests) passed
+- Fixed blank white Windows startup screen by calling `runApp` before `window_manager` setup (`_scheduleWindowSetup` / `_configureWindow` in `lib/main.dart`) so the HWND is not shown or maximized before Flutter renders its first frame
 
 ## Current
 - M2 Login, Users and Roles complete (`m2-done`); ready for M3
@@ -21,6 +22,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-11
 - `lib/widgets/app_shell.dart` has a part file, `lib/widgets/app_shell_bars.dart`.
 - `PasswordHasher.defaultIterations` is `50000` (PBKDF2-HMAC-SHA256) so login stays under 1 second on this PC; tests override `passwordHasherProvider` with `PasswordHasher(iterations: 10)` (or pass `iterations: 100`) for speed.
 - `sessionProvider` (`NotifierProvider<SessionNotifier, AppUser?>`) keeps `Session.current` synchronized and drives `appRouterProvider` redirects together with `authBootstrapProvider` and `purchaseByUserProvider`.
+- `lib/main.dart` runs `window_manager` setup inside `WidgetsBinding.instance.addPostFrameCallback` after `runApp` (waiting on `windowManager.waitUntilReadyToShow` before `runApp` caused a blank white `FLUTTERVIEW` surface on Windows).
 - Drift row classes end in `Row`: `UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`.
 
 ### Resolved Package Versions
