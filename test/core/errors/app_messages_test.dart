@@ -49,6 +49,14 @@ void main() {
           'errCannotDisableSelf': <String, String>{},
           'errLastAdmin': <String, String>{},
           'errNameTooLong': <String, String>{},
+          'errInvalidState': <String, String>{},
+          'errLogoTooLarge': <String, String>{},
+          'errLogoType': <String, String>{},
+          'errDuplicateTaxRate': <String, String>{},
+          'errLastTaxRate': <String, String>{},
+          'errInvalidPrefix': <String, String>{},
+          'errUnknownSetting': <String, String>{},
+          'errInvalidSettingValue': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

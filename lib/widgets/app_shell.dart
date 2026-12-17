@@ -2,28 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/errors/app_exception.dart';
 import '../core/l10n/app_localizations.dart';
 import '../core/l10n/locale_provider.dart';
+import '../core/logging/app_logger.dart';
 import '../core/session/app_user.dart';
 import '../core/session/permission.dart';
 import '../core/session/role.dart';
 import '../core/session/session_provider.dart';
-import '../data/database.dart';
-import '../data/providers.dart';
+import '../services/settings_service.dart';
 
 part 'app_shell_bars.dart';
 
-/// Reads whether `purchase_by_user` is enabled (`'1'`) from local settings.
-final FutureProvider<bool> purchaseByUserProvider = FutureProvider<bool>((
-  Ref ref,
-) async {
-  final AppDatabase db = ref.watch(appDatabaseProvider);
-  final SettingRow? row =
-      await (db.select(db.settings)
-            ..where(($SettingsTable s) => s.key.equals('purchase_by_user')))
-          .getSingleOrNull();
-  return row?.value == '1';
-});
+/// Streams whether `purchase_by_user` is enabled (`'1'`) from local settings.
+final StreamProvider<bool> purchaseByUserProvider = StreamProvider<bool>(
+  (Ref ref) => ref
+      .watch(settingsServiceProvider)
+      .watchAll()
+      .map((Map<String, String> values) => values['purchase_by_user'] == '1'),
+);
 
 class _NavItem {
   const _NavItem({
@@ -154,8 +151,24 @@ class _AppShellState extends ConsumerState<AppShell> {
                   userName: user?.fullName,
                   locale: locale,
                   l10n: l10n,
-                  onLocaleChanged: (Locale next) {
-                    ref.read(localeProvider.notifier).setLocale(next);
+                  onLocaleChanged: (Locale next) async {
+                    try {
+                      await ref
+                          .read(settingsServiceProvider)
+                          .setLanguage(next.languageCode);
+                      if (mounted) {
+                        ref.read(localeProvider.notifier).setLocale(next);
+                      }
+                    } on AppException catch (e) {
+                      AppLogger.warn('settings', e.message);
+                    } catch (e, st) {
+                      AppLogger.error(
+                        'settings',
+                        'Failed to persist language switch',
+                        e,
+                        st,
+                      );
+                    }
                   },
                   onLogout: () async {
                     await ref.read(sessionProvider.notifier).logout();

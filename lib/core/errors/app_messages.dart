@@ -78,6 +78,22 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errLastAdmin;
     case 'errNameTooLong':
       return l10n.errNameTooLong;
+    case 'errInvalidState':
+      return l10n.errInvalidState;
+    case 'errLogoTooLarge':
+      return l10n.errLogoTooLarge;
+    case 'errLogoType':
+      return l10n.errLogoType;
+    case 'errDuplicateTaxRate':
+      return l10n.errDuplicateTaxRate;
+    case 'errLastTaxRate':
+      return l10n.errLastTaxRate;
+    case 'errInvalidPrefix':
+      return l10n.errInvalidPrefix;
+    case 'errUnknownSetting':
+      return l10n.errUnknownSetting;
+    case 'errInvalidSettingValue':
+      return l10n.errInvalidSettingValue;
     default:
       return e.message;
   }

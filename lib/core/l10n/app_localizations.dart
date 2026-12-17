@@ -757,6 +757,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User disabled.'**
   String get userDisabled;
+
+  /// No description provided for @errInvalidState.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a valid state.'**
+  String get errInvalidState;
+
+  /// No description provided for @errLogoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo file must be 1 MB or smaller.'**
+  String get errLogoTooLarge;
+
+  /// No description provided for @errLogoType.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo must be a PNG or JPG image.'**
+  String get errLogoType;
+
+  /// No description provided for @errDuplicateTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'An active tax rate with this percentage already exists.'**
+  String get errDuplicateTaxRate;
+
+  /// No description provided for @errLastTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'The last active tax rate cannot be disabled.'**
+  String get errLastTaxRate;
+
+  /// No description provided for @errInvalidPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefix must be 1 to 10 characters (A-Z, 0-9, or -).'**
+  String get errInvalidPrefix;
+
+  /// No description provided for @errUnknownSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown setting key.'**
+  String get errUnknownSetting;
+
+  /// No description provided for @errInvalidSettingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value for this setting.'**
+  String get errInvalidSettingValue;
 }
 
 class _AppLocalizationsDelegate

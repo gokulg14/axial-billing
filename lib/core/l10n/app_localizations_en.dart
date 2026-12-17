@@ -363,4 +363,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userDisabled => 'User disabled.';
+
+  @override
+  String get errInvalidState => 'Please select a valid state.';
+
+  @override
+  String get errLogoTooLarge => 'Logo file must be 1 MB or smaller.';
+
+  @override
+  String get errLogoType => 'Logo must be a PNG or JPG image.';
+
+  @override
+  String get errDuplicateTaxRate =>
+      'An active tax rate with this percentage already exists.';
+
+  @override
+  String get errLastTaxRate => 'The last active tax rate cannot be disabled.';
+
+  @override
+  String get errInvalidPrefix =>
+      'Prefix must be 1 to 10 characters (A-Z, 0-9, or -).';
+
+  @override
+  String get errUnknownSetting => 'Unknown setting key.';
+
+  @override
+  String get errInvalidSettingValue => 'Invalid value for this setting.';
 }

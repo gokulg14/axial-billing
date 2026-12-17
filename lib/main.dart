@@ -9,10 +9,12 @@ import 'package:window_manager/window_manager.dart';
 
 import 'app.dart';
 import 'core/l10n/app_localizations.dart';
+import 'core/l10n/locale_provider.dart';
 import 'core/logging/app_logger.dart';
 import 'core/single_instance.dart';
 import 'core/theme/app_theme.dart';
 import 'data/database.dart';
+import 'data/providers.dart';
 
 // Kept open at process scope to hold the single-instance OS file lock until exit.
 // ignore: unused_element
@@ -49,8 +51,22 @@ Future<void> main() async {
       }
       _instanceLock = lock;
 
+      final AppDatabase db = AppDatabase(openAxialConnection());
+      final Locale initialLocale = await loadSavedLocale(db);
+
       AppLogger.info('app', 'AXIAL started');
-      runApp(const ProviderScope(child: AxialApp()));
+      runApp(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWith((Ref ref) {
+              ref.onDispose(db.close);
+              return db;
+            }),
+            initialLocaleProvider.overrideWithValue(initialLocale),
+          ],
+          child: const AxialApp(),
+        ),
+      );
       _scheduleWindowSetup(maximize: true);
     },
     (Object error, StackTrace stack) {

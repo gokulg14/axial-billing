@@ -172,5 +172,13 @@
   "userCreated": "User created.",
   "passwordResetDone": "Password reset. User must change it at next login.",
   "userEnabled": "User enabled.",
-  "userDisabled": "User disabled."
+  "userDisabled": "User disabled.",
+  "errInvalidState": "Please select a valid state.",
+  "errLogoTooLarge": "Logo file must be 1 MB or smaller.",
+  "errLogoType": "Logo must be a PNG or JPG image.",
+  "errDuplicateTaxRate": "An active tax rate with this percentage already exists.",
+  "errLastTaxRate": "The last active tax rate cannot be disabled.",
+  "errInvalidPrefix": "Prefix must be 1 to 10 characters (A-Z, 0-9, or -).",
+  "errUnknownSetting": "Unknown setting key.",
+  "errInvalidSettingValue": "Invalid value for this setting."
 }
