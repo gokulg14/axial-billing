@@ -1,5 +1,5 @@
 # PROGRESS
-Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
+Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 
 ## Done
 - M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
@@ -18,7 +18,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - M3 S5 `NumberSeriesRepository`, `NumberSeriesService` (`next` atomic transaction/savepoint, `peek`, FY switch, current prefix persistence, 4+-digit padding) and tests (commit ce77fbe)
 - M3 S6 `SettingsScreen` with 6 tabs (`CompanyTab`, `TaxRatesTab`, `RulesTab`, `NumberingTab`, `PrintersTab`, `LanguageTab`), `LogoPickerField`, and `/settings` route (commit e5ea928)
 - M3 S7 `SetupWizardScreen` (3 steps reusing Settings widgets, Back/Next/Finish/Finish Later) and `/setup` routing redirect for incomplete company (commit 101f0da)
-- M3 S8 `OwnerToolsScreen` (Branding card), LoginScreen and AppShell sidebar branding via `appBrandingProvider`, and Settings/Owner branding tests
+- M3 S8 `OwnerToolsScreen` (Branding card), LoginScreen and AppShell sidebar branding via `appBrandingProvider`, and Settings/Owner branding tests (commit 4ade45b)
 
 ## Current
 - M3 Settings and Setup complete (`m3-done`); ready for M4
@@ -36,6 +36,12 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - The failed-login lockout counter (`AuthService._attempts`, 5 attempts -> 30s) is kept in memory and resets when the app restarts.
 - `lib/main.dart` runs `window_manager` setup inside `WidgetsBinding.instance.addPostFrameCallback` after `runApp` (waiting on `windowManager.waitUntilReadyToShow` before `runApp` caused a blank white `FLUTTERVIEW` surface on Windows).
 - Drift row classes end in `Row`: `UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`.
+- Services return and accept Drift `*Row` classes (`UserRow`, `CompanyRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `StockMovementRow`, etc.), except `AppUser` in auth/session.
+- No `Transaction` parameters exist anywhere (`db.transaction(...)` creates savepoints when nested).
+- `PasswordHasher.useIsolate` is `true` in production (`Isolate.run`) and `false` in `FakeAsync` widget tests.
+- `lib/main.dart` is the truth for `window_manager`: it configures the window inside `addPostFrameCallback` after `runApp` (the Tech Specs snippet awaiting `waitUntilReadyToShow` before `runApp` produced a blank white window).
+- `SetupWizardScreen` includes a `Finish Later` action so Admin/Owner can leave `/setup` and resume it later.
+- The `language` setting is read before the first frame via `loadSavedLocale(db)` in `lib/main.dart`.
 
 ### Resolved Package Versions
 
