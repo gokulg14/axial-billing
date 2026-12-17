@@ -16,10 +16,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - M3 S3 `CompanyRepository`, `CompanyService` (singleton upsert, state/GSTIN/contact validation, `copyLogo` PNG/JPG <= 1 MB, Owner `saveBranding`), reactive branding/setup providers, and tests (commit 353120f)
 - M3 S4 `TaxRateRepository`, `TaxRateService` (`list`, `add`, `update`, `setActive`, default `GST <n>%` name, active-duplicate check, last-active guard, audit logs) and tests (commit fa00cde)
 - M3 S5 `NumberSeriesRepository`, `NumberSeriesService` (`next` atomic transaction/savepoint, `peek`, FY switch, current prefix persistence, 4+-digit padding) and tests (commit ce77fbe)
-- M3 S6 `SettingsScreen` with 6 tabs (`CompanyTab`, `TaxRatesTab`, `RulesTab`, `NumberingTab`, `PrintersTab`, `LanguageTab`), `LogoPickerField`, and `/settings` route
+- M3 S6 `SettingsScreen` with 6 tabs (`CompanyTab`, `TaxRatesTab`, `RulesTab`, `NumberingTab`, `PrintersTab`, `LanguageTab`), `LogoPickerField`, and `/settings` route (commit e5ea928)
+- M3 S7 `SetupWizardScreen` (3 steps reusing Settings widgets, Back/Next/Finish/Finish Later) and `/setup` routing redirect for incomplete company
 
 ## Current
-- M3 Settings and Setup: S6 done, starting S7
+- M3 Settings and Setup: S7 done, starting S8
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

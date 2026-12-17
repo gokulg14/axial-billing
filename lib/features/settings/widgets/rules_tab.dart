@@ -167,6 +167,7 @@ class RulesTabState extends ConsumerState<RulesTab> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   initialValue: _discountMode,
+                  isExpanded: true,
                   decoration: InputDecoration(
                     labelText: l10n.discountMode,
                     helperText: l10n.discountModeHelp,
@@ -192,6 +193,7 @@ class RulesTabState extends ConsumerState<RulesTab> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   initialValue: _receiptWidthMm,
+                  isExpanded: true,
                   decoration: InputDecoration(
                     labelText: l10n.receiptWidthMm,
                     helperText: l10n.receiptWidthHelp,

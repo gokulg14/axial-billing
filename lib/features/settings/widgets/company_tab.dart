@@ -190,6 +190,7 @@ class CompanyTabState extends ConsumerState<CompanyTab> {
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
                     initialValue: _stateCode,
+                    isExpanded: true,
                     decoration: InputDecoration(labelText: l10n.stateLabel),
                     items: stateItems,
                     onChanged: _saving

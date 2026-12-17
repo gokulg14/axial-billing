@@ -8,6 +8,7 @@ import 'package:axial_billing/core/session/session_provider.dart';
 import 'package:axial_billing/data/database.dart';
 import 'package:axial_billing/data/providers.dart';
 import 'package:axial_billing/services/auth_service.dart';
+import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
 import 'package:axial_billing/widgets/app_shell.dart';
 import 'package:drift/native.dart';
@@ -19,6 +20,7 @@ void main() {
   Future<ProviderContainer> pumpApp(
     WidgetTester tester, {
     bool createAdmin = true,
+    bool seedCompany = true,
     AppUser? loggedInUser,
   }) async {
     tester.view.physicalSize = const Size(1366, 768);
@@ -46,6 +48,35 @@ void main() {
       await container
           .read(authServiceProvider)
           .createFirstAdmin('admin1', 'Shop Admin', 'pass1234');
+    }
+
+    if (seedCompany) {
+      Session.current = const AppUser(
+        id: 1,
+        username: 'admin1',
+        fullName: 'Shop Admin',
+        role: Role.admin,
+        mustChangePassword: false,
+      );
+      await container
+          .read(companyServiceProvider)
+          .save(
+            const CompanyRow(
+              id: 1,
+              name: 'Test Shop',
+              address: 'MG Road, Kochi',
+              phone: '',
+              email: '',
+              gstin: '',
+              stateCode: '32',
+              stateName: 'Kerala',
+              logoPath: null,
+              invoiceFooter: '',
+              appName: 'AXIAL',
+              appLogoPath: null,
+            ),
+          );
+      Session.current = null;
     }
 
     await tester.pumpWidget(

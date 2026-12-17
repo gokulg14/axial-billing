@@ -6,7 +6,9 @@ import '../../features/auth/change_password_screen.dart';
 import '../../features/auth/first_run_screen.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/settings/settings_screen.dart';
+import '../../features/setup/setup_wizard_screen.dart';
 import '../../features/users/users_screen.dart';
+import '../../services/company_service.dart';
 import '../../widgets/app_shell.dart';
 import '../l10n/app_localizations.dart';
 import '../session/app_user.dart';
@@ -27,6 +29,10 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
   );
   ref.listen<AsyncValue<bool>>(
     purchaseByUserProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<AsyncValue<bool>>(
+    setupCompleteProvider,
     (_, _) => refreshNotifier.refresh(),
   );
   ref.onDispose(refreshNotifier.dispose);
@@ -59,6 +65,14 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       if (path == '/login' ||
           path == '/first-run' ||
           path == '/change-password') {
+        final AsyncValue<bool> setupAsync = ref.read(setupCompleteProvider);
+        if (setupAsync.isLoading) {
+          return null;
+        }
+        final bool setupDone = setupAsync.value ?? false;
+        if (!setupDone && user.role.can(Permission.editSettings)) {
+          return '/setup';
+        }
         return '/dashboard';
       }
 
@@ -164,6 +178,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
                 ),
           ),
           GoRoute(
+            path: '/setup',
+            builder: (BuildContext context, GoRouterState state) =>
+                const SetupWizardScreen(),
+          ),
+          GoRoute(
             path: '/not-allowed',
             builder: (BuildContext context, GoRouterState state) =>
                 const _NotAllowedPage(),
@@ -184,7 +203,7 @@ bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
       purchaseByUser: purchaseByUser,
     );
   }
-  if (path == '/settings') {
+  if (path == '/settings' || path == '/setup') {
     return user.role.can(Permission.editSettings);
   }
   if (path == '/users') {
