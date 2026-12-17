@@ -11,10 +11,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - M2 S6 `appRouterProvider` guards (`/first-run`, `/login`, `/change-password`, `/not-allowed`), role-filtered `AppShell` with top-bar user name & logout, removed `devRoleProvider` / `DEV_ROLE`, and routing/sidebar tests (commit 55262a4)
 - M2 S7 `UsersScreen`, `AddUserDialog`, `ResetPasswordDialog`, `usersListProvider`, and widget tests; `flutter analyze` (0 issues) and `flutter test` (56 tests) passed
 - Fixed blank white Windows startup screen by calling `runApp` before `window_manager` setup (`_scheduleWindowSetup` / `_configureWindow` in `lib/main.dart`) so the HWND is not shown or maximized before Flutter renders its first frame (commit b2e3243)
-- M3 S1 `SettingsRepository`, `SettingsService` (whitelist, typed getters, per-key validation, audit log, `setLanguage`), startup locale persistence, M3 ARB error keys, and tests
+- M3 S1 `SettingsRepository`, `SettingsService` (whitelist, typed getters, per-key validation, audit log, `setLanguage`), startup locale persistence, M3 ARB error keys, and tests (commit ed932aa)
+- M3 S2 `kIndianStates`, `isValidGstin`, `normalizeGstin`, and GSTIN/state tests
 
 ## Current
-- M3 Settings and Setup: S1 done, starting S2
+- M3 Settings and Setup: S2 done, starting S3
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
