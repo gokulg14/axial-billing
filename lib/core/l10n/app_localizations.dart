@@ -823,6 +823,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{field} must be at most 500 characters.'**
   String errTextTooLong(String field);
+
+  /// No description provided for @settingsTabCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get settingsTabCompany;
+
+  /// No description provided for @settingsTabTaxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rates'**
+  String get settingsTabTaxRates;
+
+  /// No description provided for @settingsTabRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get settingsTabRules;
+
+  /// No description provided for @settingsTabNumbering.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbering'**
+  String get settingsTabNumbering;
+
+  /// No description provided for @settingsTabPrinters.
+  ///
+  /// In en, this message translates to:
+  /// **'Printers'**
+  String get settingsTabPrinters;
+
+  /// No description provided for @settingsTabLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsTabLanguage;
+
+  /// No description provided for @companyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company name'**
+  String get companyName;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @stateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stateLabel;
+
+  /// No description provided for @gstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN (optional)'**
+  String get gstin;
+
+  /// No description provided for @gstinValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid GSTIN'**
+  String get gstinValid;
+
+  /// No description provided for @gstinInvalidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 15 characters starting with the selected state code.'**
+  String get gstinInvalidHint;
+
+  /// No description provided for @invoiceFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice footer'**
+  String get invoiceFooter;
+
+  /// No description provided for @companyLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Company logo'**
+  String get companyLogo;
+
+  /// No description provided for @chooseLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Logo'**
+  String get chooseLogo;
+
+  /// No description provided for @clearLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearLogo;
+
+  /// No description provided for @noLogoSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No logo selected'**
+  String get noLogoSelected;
+
+  /// No description provided for @addTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tax Rate'**
+  String get addTaxRate;
+
+  /// No description provided for @editTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Tax Rate'**
+  String get editTaxRate;
+
+  /// No description provided for @taxRateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax name (leave blank for GST %)'**
+  String get taxRateName;
+
+  /// No description provided for @taxPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage (%)'**
+  String get taxPercent;
+
+  /// No description provided for @percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get percent;
+
+  /// No description provided for @taxRateAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate added.'**
+  String get taxRateAdded;
+
+  /// No description provided for @taxRateUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate updated.'**
+  String get taxRateUpdated;
+
+  /// No description provided for @taxRateEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate enabled.'**
+  String get taxRateEnabled;
+
+  /// No description provided for @taxRateDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate disabled.'**
+  String get taxRateDisabled;
+
+  /// No description provided for @pricesIncludeTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices include tax'**
+  String get pricesIncludeTax;
+
+  /// No description provided for @pricesIncludeTaxHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered selling prices already include GST.'**
+  String get pricesIncludeTaxHelp;
+
+  /// No description provided for @allowNegativeStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow negative stock'**
+  String get allowNegativeStock;
+
+  /// No description provided for @allowNegativeStockHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow saving a sale even when stock falls below zero.'**
+  String get allowNegativeStockHelp;
+
+  /// No description provided for @discountMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Line discount mode'**
+  String get discountMode;
+
+  /// No description provided for @discountModeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how discounts are typed on each invoice line.'**
+  String get discountModeHelp;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent (%)'**
+  String get discountPercent;
+
+  /// No description provided for @discountAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (Rs)'**
+  String get discountAmount;
+
+  /// No description provided for @roundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Round off invoice total'**
+  String get roundOff;
+
+  /// No description provided for @roundOffHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Round final invoice grand total to the nearest rupee.'**
+  String get roundOffHelp;
+
+  /// No description provided for @purchaseByUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Staff (User) to enter purchases'**
+  String get purchaseByUser;
+
+  /// No description provided for @purchaseByUserHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Let User role accounts open New Purchase.'**
+  String get purchaseByUserHelp;
+
+  /// No description provided for @receiptWidthMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal receipt width'**
+  String get receiptWidthMm;
+
+  /// No description provided for @receiptWidthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper roll width used for thermal receipts.'**
+  String get receiptWidthHelp;
+
+  /// No description provided for @receiptWidth58.
+  ///
+  /// In en, this message translates to:
+  /// **'58 mm'**
+  String get receiptWidth58;
+
+  /// No description provided for @receiptWidth80.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm'**
+  String get receiptWidth80;
+
+  /// No description provided for @idleLockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle lock minutes (0 = off)'**
+  String get idleLockMinutes;
+
+  /// No description provided for @idleLockHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes of inactivity before locking (reserved for Phase 2).'**
+  String get idleLockHelp;
+
+  /// No description provided for @salesPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales prefix'**
+  String get salesPrefix;
+
+  /// No description provided for @purchasePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase prefix'**
+  String get purchasePrefix;
+
+  /// No description provided for @salesNumberPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Next sales number'**
+  String get salesNumberPreview;
+
+  /// No description provided for @purchaseNumberPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Next purchase number'**
+  String get purchaseNumberPreview;
+
+  /// No description provided for @numberingApplyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefix changes apply to the next newly created document.'**
+  String get numberingApplyNote;
+
+  /// No description provided for @invoicePrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Default invoice printer (A4)'**
+  String get invoicePrinter;
+
+  /// No description provided for @receiptPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Default receipt printer (thermal)'**
+  String get receiptPrinter;
+
+  /// No description provided for @labelPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Default barcode label printer'**
+  String get labelPrinter;
+
+  /// No description provided for @printersNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Windows printer names. Printer discovery and direct printing arrive in M8.'**
+  String get printersNote;
+
+  /// No description provided for @languageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the display language for AXIAL screens.'**
+  String get languageDescription;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Store Setup'**
+  String get setupTitle;
+
+  /// No description provided for @setupStepCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Details'**
+  String get setupStepCompany;
+
+  /// No description provided for @setupStepTaxAndRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rates & Rules'**
+  String get setupStepTaxAndRules;
+
+  /// No description provided for @setupStepNumberingAndLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbering & Language'**
+  String get setupStepNumberingAndLang;
+
+  /// No description provided for @setupStepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String setupStepCounter(String current, String total);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @finishLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish Later'**
+  String get finishLater;
+
+  /// No description provided for @brandingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding (Owner Only)'**
+  String get brandingTitle;
+
+  /// No description provided for @brandingAppName.
+  ///
+  /// In en, this message translates to:
+  /// **'Application name'**
+  String get brandingAppName;
+
+  /// No description provided for @brandingAppLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Application logo'**
+  String get brandingAppLogo;
+
+  /// No description provided for @brandingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Displayed on the login screen and top bar across this installation.'**
+  String get brandingNote;
 }
 
 class _AppLocalizationsDelegate

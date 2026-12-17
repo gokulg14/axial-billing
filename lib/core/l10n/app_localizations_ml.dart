@@ -400,4 +400,217 @@ class AppLocalizationsMl extends AppLocalizations {
   String errTextTooLong(String field) {
     return '$field must be at most 500 characters.';
   }
+
+  @override
+  String get settingsTabCompany => 'Company';
+
+  @override
+  String get settingsTabTaxRates => 'Tax Rates';
+
+  @override
+  String get settingsTabRules => 'Rules';
+
+  @override
+  String get settingsTabNumbering => 'Numbering';
+
+  @override
+  String get settingsTabPrinters => 'Printers';
+
+  @override
+  String get settingsTabLanguage => 'Language';
+
+  @override
+  String get companyName => 'Company name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get stateLabel => 'State';
+
+  @override
+  String get gstin => 'GSTIN (optional)';
+
+  @override
+  String get gstinValid => 'Valid GSTIN';
+
+  @override
+  String get gstinInvalidHint =>
+      'Must be 15 characters starting with the selected state code.';
+
+  @override
+  String get invoiceFooter => 'Invoice footer';
+
+  @override
+  String get companyLogo => 'Company logo';
+
+  @override
+  String get chooseLogo => 'Choose Logo';
+
+  @override
+  String get clearLogo => 'Clear';
+
+  @override
+  String get noLogoSelected => 'No logo selected';
+
+  @override
+  String get addTaxRate => 'Add Tax Rate';
+
+  @override
+  String get editTaxRate => 'Edit Tax Rate';
+
+  @override
+  String get taxRateName => 'Tax name (leave blank for GST %)';
+
+  @override
+  String get taxPercent => 'Percentage (%)';
+
+  @override
+  String get percent => 'Percent';
+
+  @override
+  String get taxRateAdded => 'Tax rate added.';
+
+  @override
+  String get taxRateUpdated => 'Tax rate updated.';
+
+  @override
+  String get taxRateEnabled => 'Tax rate enabled.';
+
+  @override
+  String get taxRateDisabled => 'Tax rate disabled.';
+
+  @override
+  String get pricesIncludeTax => 'Prices include tax';
+
+  @override
+  String get pricesIncludeTaxHelp =>
+      'Entered selling prices already include GST.';
+
+  @override
+  String get allowNegativeStock => 'Allow negative stock';
+
+  @override
+  String get allowNegativeStockHelp =>
+      'Allow saving a sale even when stock falls below zero.';
+
+  @override
+  String get discountMode => 'Line discount mode';
+
+  @override
+  String get discountModeHelp =>
+      'Choose how discounts are typed on each invoice line.';
+
+  @override
+  String get discountPercent => 'Percent (%)';
+
+  @override
+  String get discountAmount => 'Amount (Rs)';
+
+  @override
+  String get roundOff => 'Round off invoice total';
+
+  @override
+  String get roundOffHelp =>
+      'Round final invoice grand total to the nearest rupee.';
+
+  @override
+  String get purchaseByUser => 'Allow Staff (User) to enter purchases';
+
+  @override
+  String get purchaseByUserHelp => 'Let User role accounts open New Purchase.';
+
+  @override
+  String get receiptWidthMm => 'Thermal receipt width';
+
+  @override
+  String get receiptWidthHelp => 'Paper roll width used for thermal receipts.';
+
+  @override
+  String get receiptWidth58 => '58 mm';
+
+  @override
+  String get receiptWidth80 => '80 mm';
+
+  @override
+  String get idleLockMinutes => 'Idle lock minutes (0 = off)';
+
+  @override
+  String get idleLockHelp =>
+      'Minutes of inactivity before locking (reserved for Phase 2).';
+
+  @override
+  String get salesPrefix => 'Sales prefix';
+
+  @override
+  String get purchasePrefix => 'Purchase prefix';
+
+  @override
+  String get salesNumberPreview => 'Next sales number';
+
+  @override
+  String get purchaseNumberPreview => 'Next purchase number';
+
+  @override
+  String get numberingApplyNote =>
+      'Prefix changes apply to the next newly created document.';
+
+  @override
+  String get invoicePrinter => 'Default invoice printer (A4)';
+
+  @override
+  String get receiptPrinter => 'Default receipt printer (thermal)';
+
+  @override
+  String get labelPrinter => 'Default barcode label printer';
+
+  @override
+  String get printersNote =>
+      'Enter Windows printer names. Printer discovery and direct printing arrive in M8.';
+
+  @override
+  String get languageDescription =>
+      'Choose the display language for AXIAL screens.';
+
+  @override
+  String get setupTitle => 'Initial Store Setup';
+
+  @override
+  String get setupStepCompany => 'Company Details';
+
+  @override
+  String get setupStepTaxAndRules => 'Tax Rates & Rules';
+
+  @override
+  String get setupStepNumberingAndLang => 'Numbering & Language';
+
+  @override
+  String setupStepCounter(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get finishLater => 'Finish Later';
+
+  @override
+  String get brandingTitle => 'Branding (Owner Only)';
+
+  @override
+  String get brandingAppName => 'Application name';
+
+  @override
+  String get brandingAppLogo => 'Application logo';
+
+  @override
+  String get brandingNote =>
+      'Displayed on the login screen and top bar across this installation.';
 }

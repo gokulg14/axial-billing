@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/change_password_screen.dart';
 import '../../features/auth/first_run_screen.dart';
 import '../../features/auth/login_screen.dart';
+import '../../features/settings/settings_screen.dart';
 import '../../features/users/users_screen.dart';
 import '../../widgets/app_shell.dart';
 import '../l10n/app_localizations.dart';
@@ -143,9 +144,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/settings',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.settings,
-                ),
+                const SettingsScreen(),
           ),
           GoRoute(
             path: '/users',
