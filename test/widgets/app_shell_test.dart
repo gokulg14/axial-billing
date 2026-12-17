@@ -10,6 +10,7 @@ import 'package:axial_billing/data/providers.dart';
 import 'package:axial_billing/services/auth_service.dart';
 import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
+import 'package:axial_billing/services/settings_service.dart';
 import 'package:axial_billing/widgets/app_shell.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -163,6 +164,10 @@ void main() {
       await tester.tap(find.text('Malayalam'));
       await tester.pumpAndSettle();
       expect(container.read(localeProvider), const Locale('ml'));
+      expect(
+        await container.read(settingsServiceProvider).getString('language'),
+        'ml',
+      );
 
       // Admin cannot open /owner.
       container.read(appRouterProvider).go('/owner');

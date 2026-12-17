@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import '../core/session/app_user.dart';
 import '../core/session/permission.dart';
 import '../core/session/role.dart';
 import '../core/session/session_provider.dart';
+import '../services/company_service.dart';
 import '../services/settings_service.dart';
 
 part 'app_shell_bars.dart';
@@ -120,6 +123,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     final ColorScheme colors = Theme.of(context).colorScheme;
     final Locale locale = ref.watch(localeProvider);
     final AppUser? user = ref.watch(sessionProvider);
+    final AppBranding branding = ref.watch(appBrandingProvider);
     final Role role = user?.role ?? Role.user;
     final bool purchaseByUser =
         ref.watch(purchaseByUserProvider).value ?? false;
@@ -134,6 +138,7 @@ class _AppShellState extends ConsumerState<AppShell> {
         children: <Widget>[
           _Sidebar(
             collapsed: _collapsed,
+            branding: branding,
             items: visibleItems,
             currentPath: currentPath,
             l10n: l10n,
@@ -147,7 +152,6 @@ class _AppShellState extends ConsumerState<AppShell> {
             child: Column(
               children: <Widget>[
                 _TopBar(
-                  appName: l10n.appName,
                   userName: user?.fullName,
                   locale: locale,
                   l10n: l10n,

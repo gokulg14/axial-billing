@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +9,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/l10n/locale_provider.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/session/session_provider.dart';
+import '../../services/company_service.dart';
 
 /// Username/password login screen with password visibility toggle and language switch.
 class LoginScreen extends ConsumerStatefulWidget {
@@ -71,6 +74,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final ColorScheme colors = Theme.of(context).colorScheme;
     final TextTheme textTheme = Theme.of(context).textTheme;
     final Locale locale = ref.watch(localeProvider);
+    final AppBranding branding = ref.watch(appBrandingProvider);
+    final String? logoPath = branding.appLogoPath;
+    final bool hasLogo =
+        logoPath != null && logoPath.isNotEmpty && File(logoPath).existsSync();
 
     return Scaffold(
       body: Center(
@@ -94,15 +101,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           Tooltip(
-                            message: l10n.appName,
-                            child: Icon(
-                              Icons.receipt_long,
-                              size: 32,
-                              color: colors.primary,
-                            ),
+                            message: branding.appName,
+                            child: hasLogo
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: Image.file(
+                                      File(logoPath),
+                                      width: 32,
+                                      height: 32,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  )
+                                : Icon(
+                                    Icons.receipt_long,
+                                    size: 32,
+                                    color: colors.primary,
+                                  ),
                           ),
                           const SizedBox(width: 12),
-                          Text(l10n.appName, style: textTheme.titleLarge),
+                          Text(branding.appName, style: textTheme.titleLarge),
                         ],
                       ),
                       SegmentedButton<String>(

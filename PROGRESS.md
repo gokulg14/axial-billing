@@ -17,10 +17,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - M3 S4 `TaxRateRepository`, `TaxRateService` (`list`, `add`, `update`, `setActive`, default `GST <n>%` name, active-duplicate check, last-active guard, audit logs) and tests (commit fa00cde)
 - M3 S5 `NumberSeriesRepository`, `NumberSeriesService` (`next` atomic transaction/savepoint, `peek`, FY switch, current prefix persistence, 4+-digit padding) and tests (commit ce77fbe)
 - M3 S6 `SettingsScreen` with 6 tabs (`CompanyTab`, `TaxRatesTab`, `RulesTab`, `NumberingTab`, `PrintersTab`, `LanguageTab`), `LogoPickerField`, and `/settings` route (commit e5ea928)
-- M3 S7 `SetupWizardScreen` (3 steps reusing Settings widgets, Back/Next/Finish/Finish Later) and `/setup` routing redirect for incomplete company
+- M3 S7 `SetupWizardScreen` (3 steps reusing Settings widgets, Back/Next/Finish/Finish Later) and `/setup` routing redirect for incomplete company (commit 101f0da)
+- M3 S8 `OwnerToolsScreen` (Branding card), LoginScreen and AppShell sidebar branding via `appBrandingProvider`, and Settings/Owner branding tests
 
 ## Current
-- M3 Settings and Setup: S7 done, starting S8
+- M3 Settings and Setup complete (`m3-done`); ready for M4
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -65,7 +66,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - `flutter pub get` automatically added `build/**` and `windows/**` to `exclude:` in `analysis_options.yaml`.
 - Drift data classes use explicit `@DataClassName` names ending in `Row` (listed above), so later modules may return `*Row` classes where earlier documents say `Item`, `Party`, or `Invoice`.
 - `AppShell` helper widgets (`_Sidebar`, `_TopBar`) live in `lib/widgets/app_shell_bars.dart` as a `part` of `lib/widgets/app_shell.dart` to keep every file under 300 lines.
-- `PasswordHasher.defaultIterations` lowered from `100000` (1961 ms on this PC) to `50000` (867 ms) so logins stay under 1 second per M2/Decision 4.
+- `PasswordHasher.defaultIterations` lowered from `100000` (1961 ms on this PC) to `50000` (867 ms) so logins stay under 1 second per M2/Decision 4; `useIsolate` defaults to `true` (`Isolate.run`) in production and is set to `false` in `FakeAsync` widget tests.
+- `SettingsRepository`, `CompanyRepository`, `TaxRateRepository`, and `NumberSeriesRepository` use Drift row classes (`SettingRow`, `CompanyRow`, `TaxRateRow`, `NumberSeriesRow`) rather than separate domain structs for M3.
+- `NumberSeriesService.next(String docType, DateTime date)` takes no `Transaction` parameter (per AI Guide section 1) and uses `_db.transaction` savepoints; `CompanyService.copyLogo(File picked, Directory assetsDir, {required String kind})` takes explicit `assetsDir` and `kind` (`'company'` or `'app'`) for test isolation.
+- Existing M2 widget tests (`test/widgets/app_shell_test.dart`) seed a company row when testing post-setup `AppShell` routes, because M3 routes incomplete-company Admin/Owner logins to `/setup`.
 
 ## Known issues
 - none yet

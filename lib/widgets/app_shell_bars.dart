@@ -3,6 +3,7 @@ part of 'app_shell.dart';
 class _Sidebar extends StatelessWidget {
   const _Sidebar({
     required this.collapsed,
+    required this.branding,
     required this.items,
     required this.currentPath,
     required this.l10n,
@@ -11,6 +12,7 @@ class _Sidebar extends StatelessWidget {
   });
 
   final bool collapsed;
+  final AppBranding branding;
   final List<_NavItem> items;
   final String currentPath;
   final AppLocalizations l10n;
@@ -21,6 +23,9 @@ class _Sidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
     final double width = collapsed ? 72 : 220;
+    final String? logoPath = branding.appLogoPath;
+    final bool hasLogo =
+        logoPath != null && logoPath.isNotEmpty && File(logoPath).existsSync();
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
@@ -30,18 +35,41 @@ class _Sidebar extends StatelessWidget {
         children: <Widget>[
           SizedBox(
             height: 48,
-            child: Row(
-              mainAxisAlignment: collapsed
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.end,
-              children: <Widget>[
-                IconButton(
-                  tooltip: collapsed ? l10n.appName : l10n.cancel,
-                  onPressed: onToggleCollapse,
-                  icon: Icon(collapsed ? Icons.menu_open : Icons.menu),
-                ),
-                if (!collapsed) const SizedBox(width: 8),
-              ],
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: collapsed ? 4 : 12),
+              child: Row(
+                mainAxisAlignment: collapsed
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  if (!collapsed) ...<Widget>[
+                    if (hasLogo) ...<Widget>[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: Image.file(
+                          File(logoPath),
+                          width: 24,
+                          height: 24,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(
+                      child: Text(
+                        branding.appName,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                  ],
+                  IconButton(
+                    tooltip: collapsed ? branding.appName : l10n.cancel,
+                    onPressed: onToggleCollapse,
+                    icon: Icon(collapsed ? Icons.menu_open : Icons.menu),
+                  ),
+                ],
+              ),
             ),
           ),
           Divider(height: 1, thickness: 1, color: colors.outlineVariant),
@@ -120,7 +148,6 @@ class _Sidebar extends StatelessWidget {
 
 class _TopBar extends StatelessWidget {
   const _TopBar({
-    required this.appName,
     required this.userName,
     required this.locale,
     required this.l10n,
@@ -128,7 +155,6 @@ class _TopBar extends StatelessWidget {
     required this.onLogout,
   });
 
-  final String appName;
   final String? userName;
   final Locale locale;
   final AppLocalizations l10n;
@@ -144,7 +170,6 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: <Widget>[
-          Text(appName, style: textTheme.titleLarge),
           const Spacer(),
           if (userName != null) ...<Widget>[
             Text(userName!, style: textTheme.bodyMedium),
