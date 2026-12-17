@@ -1225,6 +1225,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Displayed on the login screen and top bar across this installation.'**
   String get brandingNote;
+
+  /// No description provided for @errDuplicateItemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This item code is already used.'**
+  String get errDuplicateItemCode;
+
+  /// No description provided for @errPriceTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price cannot exceed 1,00,00,000.00.'**
+  String get errPriceTooHigh;
+
+  /// No description provided for @errQtyTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity cannot exceed 9,999,999.999.'**
+  String get errQtyTooHigh;
+
+  /// No description provided for @errNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A note is required.'**
+  String get errNoteRequired;
+
+  /// No description provided for @errWalkInProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in Customer cannot be disabled or renamed.'**
+  String get errWalkInProtected;
+
+  /// No description provided for @errInvalidUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid unit.'**
+  String get errInvalidUnit;
+
+  /// No description provided for @errItemNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found.'**
+  String get errItemNotFound;
+
+  /// No description provided for @errPartyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Party not found.'**
+  String get errPartyNotFound;
+
+  /// No description provided for @errBarcodeTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode must be 1 to 40 characters.'**
+  String get errBarcodeTooLong;
+
+  /// No description provided for @errPriceNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Price cannot be negative.'**
+  String get errPriceNegative;
+
+  /// No description provided for @errInvalidItemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Item code must be at most 30 characters.'**
+  String get errInvalidItemCode;
 }
 
 class _AppLocalizationsDelegate

@@ -267,5 +267,16 @@
   "brandingTitle": "Branding (Owner Only)",
   "brandingAppName": "Application name",
   "brandingAppLogo": "Application logo",
-  "brandingNote": "Displayed on the login screen and top bar across this installation."
+  "brandingNote": "Displayed on the login screen and top bar across this installation.",
+  "errDuplicateItemCode": "This item code is already used.",
+  "errPriceTooHigh": "Price cannot exceed 1,00,00,000.00.",
+  "errQtyTooHigh": "Quantity cannot exceed 9,999,999.999.",
+  "errNoteRequired": "A note is required.",
+  "errWalkInProtected": "Walk-in Customer cannot be disabled or renamed.",
+  "errInvalidUnit": "Select a valid unit.",
+  "errItemNotFound": "Item not found.",
+  "errPartyNotFound": "Party not found.",
+  "errBarcodeTooLong": "Barcode must be 1 to 40 characters.",
+  "errPriceNegative": "Price cannot be negative.",
+  "errInvalidItemCode": "Item code must be at most 30 characters."
 }

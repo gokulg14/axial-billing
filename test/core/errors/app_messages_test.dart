@@ -60,6 +60,17 @@ void main() {
           'errInvalidPhone': <String, String>{},
           'errInvalidEmail': <String, String>{},
           'errTextTooLong': <String, String>{'field': 'Address'},
+          'errDuplicateItemCode': <String, String>{},
+          'errPriceTooHigh': <String, String>{},
+          'errQtyTooHigh': <String, String>{},
+          'errNoteRequired': <String, String>{},
+          'errWalkInProtected': <String, String>{},
+          'errInvalidUnit': <String, String>{},
+          'errItemNotFound': <String, String>{},
+          'errPartyNotFound': <String, String>{},
+          'errBarcodeTooLong': <String, String>{},
+          'errPriceNegative': <String, String>{},
+          'errInvalidItemCode': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

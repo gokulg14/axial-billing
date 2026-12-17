@@ -100,6 +100,28 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errInvalidEmail;
     case 'errTextTooLong':
       return l10n.errTextTooLong(e.params['field'] ?? '');
+    case 'errDuplicateItemCode':
+      return l10n.errDuplicateItemCode;
+    case 'errPriceTooHigh':
+      return l10n.errPriceTooHigh;
+    case 'errQtyTooHigh':
+      return l10n.errQtyTooHigh;
+    case 'errNoteRequired':
+      return l10n.errNoteRequired;
+    case 'errWalkInProtected':
+      return l10n.errWalkInProtected;
+    case 'errInvalidUnit':
+      return l10n.errInvalidUnit;
+    case 'errItemNotFound':
+      return l10n.errItemNotFound;
+    case 'errPartyNotFound':
+      return l10n.errPartyNotFound;
+    case 'errBarcodeTooLong':
+      return l10n.errBarcodeTooLong;
+    case 'errPriceNegative':
+      return l10n.errPriceNegative;
+    case 'errInvalidItemCode':
+      return l10n.errInvalidItemCode;
     default:
       return e.message;
   }

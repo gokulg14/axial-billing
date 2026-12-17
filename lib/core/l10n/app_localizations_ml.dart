@@ -613,4 +613,38 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get brandingNote =>
       'Displayed on the login screen and top bar across this installation.';
+
+  @override
+  String get errDuplicateItemCode => 'This item code is already used.';
+
+  @override
+  String get errPriceTooHigh => 'Price cannot exceed 1,00,00,000.00.';
+
+  @override
+  String get errQtyTooHigh => 'Quantity cannot exceed 9,999,999.999.';
+
+  @override
+  String get errNoteRequired => 'A note is required.';
+
+  @override
+  String get errWalkInProtected =>
+      'Walk-in Customer cannot be disabled or renamed.';
+
+  @override
+  String get errInvalidUnit => 'Select a valid unit.';
+
+  @override
+  String get errItemNotFound => 'Item not found.';
+
+  @override
+  String get errPartyNotFound => 'Party not found.';
+
+  @override
+  String get errBarcodeTooLong => 'Barcode must be 1 to 40 characters.';
+
+  @override
+  String get errPriceNegative => 'Price cannot be negative.';
+
+  @override
+  String get errInvalidItemCode => 'Item code must be at most 30 characters.';
 }
