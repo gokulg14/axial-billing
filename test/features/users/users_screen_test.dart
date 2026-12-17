@@ -33,7 +33,7 @@ void main() {
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         passwordHasherProvider.overrideWithValue(
-          const PasswordHasher(iterations: 10),
+          const PasswordHasher(iterations: 10, useIsolate: false),
         ),
         ownerInitialPasswordProvider.overrideWithValue('ownerPass1'),
       ],

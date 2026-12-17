@@ -20,8 +20,12 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-16
 - `flutter_riverpod` 3.5.0 does not export `Override` from the root import (`package:flutter_riverpod/flutter_riverpod.dart`); never write `List<Override>` types, let type inference work.
 - Visual Studio Community 2026 (18.12.1) with Windows 10 SDK `10.0.26100.0` is in use.
 - `lib/widgets/app_shell.dart` has a part file, `lib/widgets/app_shell_bars.dart`.
-- `PasswordHasher.defaultIterations` is `50000` (PBKDF2-HMAC-SHA256) so login stays under 1 second on this PC; tests override `passwordHasherProvider` with `PasswordHasher(iterations: 10)` (or pass `iterations: 100`) for speed.
+- `PasswordHasher` is an instance class provided via `passwordHasherProvider` (PBKDF2-HMAC-SHA256, `defaultIterations = 50000`, running `hash` and `verify` inside `Isolate.run` by default); widget tests override `passwordHasherProvider` with `PasswordHasher(iterations: 10, useIsolate: false)` because Flutter `FakeAsync` hangs on `Isolate.run` (unit/service tests use `iterations: 100` with `useIsolate: true`).
 - `sessionProvider` (`NotifierProvider<SessionNotifier, AppUser?>`) keeps `Session.current` synchronized and drives `appRouterProvider` redirects together with `authBootstrapProvider` and `purchaseByUserProvider`.
+- `Role.can` is an extension method (`RolePermissions` in `lib/core/session/permission.dart`): `bool can(Permission p, {bool purchaseByUser = false})`.
+- Extra M2 ARB error/UI keys exist beyond M1 (`errTooManyLogins`, `errInvalidUsername`, `errDuplicateUsername`, `errPasswordLong`, `errInvalidOldPassword`, `errCannotDisableSelf`, `errLastAdmin`, `errNameTooLong`, plus First-Run/Login/Change-Password/Users keys).
+- `Owner Tools` (`/owner`, `Permission.ownerTools`) already has a sidebar entry and route in `AppShell` and `appRouterProvider`.
+- The failed-login lockout counter (`AuthService._attempts`, 5 attempts -> 30s) is kept in memory and resets when the app restarts.
 - `lib/main.dart` runs `window_manager` setup inside `WidgetsBinding.instance.addPostFrameCallback` after `runApp` (waiting on `windowManager.waitUntilReadyToShow` before `runApp` caused a blank white `FLUTTERVIEW` surface on Windows).
 - Drift row classes end in `Row`: `UserRow`, `CompanyRow`, `SettingRow`, `TaxRateRow`, `ItemRow`, `PartyRow`, `NumberSeriesRow`, `SalesInvoiceRow`, `SalesInvoiceItemRow`, `PurchaseInvoiceRow`, `PurchaseInvoiceItemRow`, `StockMovementRow`, `AuditLogRow`, `BackupLogRow`.
 
