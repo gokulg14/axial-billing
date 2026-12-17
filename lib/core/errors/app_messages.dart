@@ -94,6 +94,12 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errUnknownSetting;
     case 'errInvalidSettingValue':
       return l10n.errInvalidSettingValue;
+    case 'errInvalidPhone':
+      return l10n.errInvalidPhone;
+    case 'errInvalidEmail':
+      return l10n.errInvalidEmail;
+    case 'errTextTooLong':
+      return l10n.errTextTooLong(e.params['field'] ?? '');
     default:
       return e.message;
   }

@@ -389,4 +389,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errInvalidSettingValue => 'Invalid value for this setting.';
+
+  @override
+  String get errInvalidPhone => 'Phone must have 10 to 15 digits.';
+
+  @override
+  String get errInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String errTextTooLong(String field) {
+    return '$field must be at most 500 characters.';
+  }
 }

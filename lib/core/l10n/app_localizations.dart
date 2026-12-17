@@ -805,6 +805,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid value for this setting.'**
   String get errInvalidSettingValue;
+
+  /// No description provided for @errInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone must have 10 to 15 digits.'**
+  String get errInvalidPhone;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errTextTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at most 500 characters.'**
+  String errTextTooLong(String field);
 }
 
 class _AppLocalizationsDelegate

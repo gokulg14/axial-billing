@@ -57,6 +57,9 @@ void main() {
           'errInvalidPrefix': <String, String>{},
           'errUnknownSetting': <String, String>{},
           'errInvalidSettingValue': <String, String>{},
+          'errInvalidPhone': <String, String>{},
+          'errInvalidEmail': <String, String>{},
+          'errTextTooLong': <String, String>{'field': 'Address'},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

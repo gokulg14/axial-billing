@@ -118,5 +118,15 @@
   "errLastTaxRate": "The last active tax rate cannot be disabled.",
   "errInvalidPrefix": "Prefix must be 1 to 10 characters (A-Z, 0-9, or -).",
   "errUnknownSetting": "Unknown setting key.",
-  "errInvalidSettingValue": "Invalid value for this setting."
+  "errInvalidSettingValue": "Invalid value for this setting.",
+  "errInvalidPhone": "Phone must have 10 to 15 digits.",
+  "errInvalidEmail": "Enter a valid email address.",
+  "errTextTooLong": "{field} must be at most 500 characters.",
+  "@errTextTooLong": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  }
 }
