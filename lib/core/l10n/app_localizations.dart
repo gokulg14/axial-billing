@@ -1291,6 +1291,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item code must be at most 30 characters.'**
   String get errInvalidItemCode;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get addItem;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get editItem;
+
+  /// No description provided for @saveAndAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Add Another'**
+  String get saveAndAddAnother;
+
+  /// No description provided for @searchItemsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items by name, code, or barcode...'**
+  String get searchItemsHint;
+
+  /// No description provided for @lowStockOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get lowStockOnly;
+
+  /// No description provided for @showInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Show inactive'**
+  String get showInactive;
+
+  /// No description provided for @lowStockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get lowStockBadge;
+
+  /// No description provided for @noItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found.'**
+  String get noItemsFound;
+
+  /// No description provided for @itemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Item code (optional)'**
+  String get itemCode;
+
+  /// No description provided for @barcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode (leave blank for AX...)'**
+  String get barcode;
+
+  /// No description provided for @generate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get generate;
+
+  /// No description provided for @hsnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN code'**
+  String get hsnCode;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @purchasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price'**
+  String get purchasePrice;
+
+  /// No description provided for @sellingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling price'**
+  String get sellingPrice;
+
+  /// No description provided for @mrpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'MRP'**
+  String get mrpLabel;
+
+  /// No description provided for @taxRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate'**
+  String get taxRateLabel;
+
+  /// No description provided for @openingStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening stock'**
+  String get openingStock;
+
+  /// No description provided for @reorderLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder level'**
+  String get reorderLevel;
+
+  /// No description provided for @stockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get stockLabel;
+
+  /// No description provided for @adjustStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust Stock'**
+  String get adjustStock;
+
+  /// No description provided for @stockHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock History'**
+  String get stockHistory;
+
+  /// No description provided for @currentStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Current stock'**
+  String get currentStock;
+
+  /// No description provided for @newStock.
+  ///
+  /// In en, this message translates to:
+  /// **'New stock'**
+  String get newStock;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteLabel;
+
+  /// No description provided for @stockIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get stockIn;
+
+  /// No description provided for @stockOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get stockOut;
+
+  /// No description provided for @balanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balanceLabel;
+
+  /// No description provided for @moveTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get moveTypeLabel;
+
+  /// No description provided for @noMovementsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock movements found.'**
+  String get noMovementsFound;
+
+  /// No description provided for @customersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get customersTab;
+
+  /// No description provided for @suppliersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get suppliersTab;
+
+  /// No description provided for @addParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Party'**
+  String get addParty;
+
+  /// No description provided for @editParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Party'**
+  String get editParty;
+
+  /// No description provided for @partyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Party type'**
+  String get partyType;
+
+  /// No description provided for @partyCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get partyCustomer;
+
+  /// No description provided for @partySupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get partySupplier;
+
+  /// No description provided for @partyBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get partyBoth;
+
+  /// No description provided for @searchPartiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone...'**
+  String get searchPartiesHint;
+
+  /// No description provided for @noPartiesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No parties found.'**
+  String get noPartiesFound;
+
+  /// No description provided for @duplicatePhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Phone Number'**
+  String get duplicatePhoneTitle;
+
+  /// No description provided for @duplicatePhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An active party with this phone number already exists ({names}). Save anyway?'**
+  String duplicatePhoneBody(String names);
+
+  /// No description provided for @saveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Anyway'**
+  String get saveAnyway;
 }
 
 class _AppLocalizationsDelegate

@@ -647,4 +647,135 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get errInvalidItemCode => 'Item code must be at most 30 characters.';
+
+  @override
+  String get addItem => 'Add Item';
+
+  @override
+  String get editItem => 'Edit Item';
+
+  @override
+  String get saveAndAddAnother => 'Save & Add Another';
+
+  @override
+  String get searchItemsHint => 'Search items by name, code, or barcode...';
+
+  @override
+  String get lowStockOnly => 'Low stock';
+
+  @override
+  String get showInactive => 'Show inactive';
+
+  @override
+  String get lowStockBadge => 'Low';
+
+  @override
+  String get noItemsFound => 'No items found.';
+
+  @override
+  String get itemCode => 'Item code (optional)';
+
+  @override
+  String get barcode => 'Barcode (leave blank for AX...)';
+
+  @override
+  String get generate => 'Generate';
+
+  @override
+  String get hsnCode => 'HSN code';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get purchasePrice => 'Purchase price';
+
+  @override
+  String get sellingPrice => 'Selling price';
+
+  @override
+  String get mrpLabel => 'MRP';
+
+  @override
+  String get taxRateLabel => 'Tax rate';
+
+  @override
+  String get openingStock => 'Opening stock';
+
+  @override
+  String get reorderLevel => 'Reorder level';
+
+  @override
+  String get stockLabel => 'Stock';
+
+  @override
+  String get adjustStock => 'Adjust Stock';
+
+  @override
+  String get stockHistory => 'Stock History';
+
+  @override
+  String get currentStock => 'Current stock';
+
+  @override
+  String get newStock => 'New stock';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get stockIn => 'In';
+
+  @override
+  String get stockOut => 'Out';
+
+  @override
+  String get balanceLabel => 'Balance';
+
+  @override
+  String get moveTypeLabel => 'Type';
+
+  @override
+  String get noMovementsFound => 'No stock movements found.';
+
+  @override
+  String get customersTab => 'Customers';
+
+  @override
+  String get suppliersTab => 'Suppliers';
+
+  @override
+  String get addParty => 'Add Party';
+
+  @override
+  String get editParty => 'Edit Party';
+
+  @override
+  String get partyType => 'Party type';
+
+  @override
+  String get partyCustomer => 'Customer';
+
+  @override
+  String get partySupplier => 'Supplier';
+
+  @override
+  String get partyBoth => 'Both';
+
+  @override
+  String get searchPartiesHint => 'Search by name or phone...';
+
+  @override
+  String get noPartiesFound => 'No parties found.';
+
+  @override
+  String get duplicatePhoneTitle => 'Duplicate Phone Number';
+
+  @override
+  String duplicatePhoneBody(String names) {
+    return 'An active party with this phone number already exists ($names). Save anyway?';
+  }
+
+  @override
+  String get saveAnyway => 'Save Anyway';
 }

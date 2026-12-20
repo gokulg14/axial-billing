@@ -23,10 +23,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 - M4 S2 `StockService` (`applyMovement` savepoint/validation/allowNegative, `rebuildStockTotals` Owner audit) and tests (commit 57f8560)
 - M4 S3 `ItemService` (`create`, `update`, `setActive`, `search`, `findByBarcode`, `generateBarcode`, `lowStock`, `adjustStock`, `movements` with running balance) and tests including 10,000-item search (commit 63c54c8)
 - M4 S4 `PartyRepository`, `PartyService` (`create`, `update`, `setActive`, `search`, `findByPhone`, `walkIn`, Walk-in protection, company-state default, phone/GSTIN checks) and tests (commit c44e359)
-- M4 S5 Shared `MoneyField`, `QtyField`, and `SearchField<T>` widgets and widget tests
+- M4 S5 Shared `MoneyField`, `QtyField`, and `SearchField<T>` widgets and widget tests (commit 9c8bad3)
+- M4 S6 `ItemsScreen`, `ItemFormDialog`, `AdjustStockDialog`, `StockHistoryDialog`, `/items` route, and widget tests
 
 ## Current
-- M4 Items, Stock and Parties: S5 done, starting S6
+- M4 Items, Stock and Parties: S6 done, starting S7
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
