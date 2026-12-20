@@ -20,12 +20,19 @@ class ItemRepository {
   }
 
   /// Finds an item by exact [barcode] across active or all items.
-  Future<ItemRow?> findByBarcode(String barcode, {bool activeOnly = true}) {
+  Future<ItemRow?> findByBarcode(
+    String barcode, {
+    bool activeOnly = true,
+    int? excludeId,
+  }) {
     final SimpleSelectStatement<$ItemsTable, ItemRow> query = _db.select(
       _db.items,
     )..where(($ItemsTable t) => t.barcode.equals(barcode));
     if (activeOnly) {
       query.where(($ItemsTable t) => t.isActive.equals(1));
+    }
+    if (excludeId != null) {
+      query.where(($ItemsTable t) => t.id.equals(excludeId).not());
     }
     return query.getSingleOrNull();
   }

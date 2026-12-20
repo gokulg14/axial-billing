@@ -2,10 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/constants/item_models.dart';
+import '../core/constants/item_validation.dart';
 import '../core/errors/app_exception.dart';
 import '../core/logging/app_logger.dart';
 import '../core/session/permission.dart';
 import '../core/session/session.dart';
+import '../core/utils/dates.dart';
 import '../data/database.dart';
 import '../data/providers.dart';
 import '../data/repositories/item_repository.dart';
@@ -14,12 +17,19 @@ import 'audit_service.dart';
 
 /// Updates item stock levels exclusively through immutable `stock_movements` ledger rows.
 class StockService {
-  StockService(this._db, this._items, this._stock, this._audit);
+  StockService(
+    this._db,
+    this._items,
+    this._stock,
+    this._audit, {
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
 
   final AppDatabase _db;
   final ItemRepository _items;
   final StockRepository _stock;
   final AuditService _audit;
+  final DateTime Function() _clock;
 
   /// Records a stock movement and atomically updates `items.stock_qty_milli`.
   /// Joins any active transaction as a savepoint. No permission check here;
@@ -102,6 +112,64 @@ class StockService {
 
     AppLogger.info('stock', 'Rebuilt stock totals updated=$updatedCount');
     return updatedCount;
+  }
+
+  /// Adjusts an item's stock level to [newQtyMilli] with a required [note]. Needs [Permission.editItems].
+  Future<void> adjustStock(int itemId, int newQtyMilli, String note) async {
+    Session.requirePermission(Permission.editItems);
+
+    final String cleanNote = validateRequiredNote(note);
+    validateItemQtyMilli(newQtyMilli, allowZero: true);
+
+    await _db.transaction(() async {
+      final ItemRow? item = await _items.findById(itemId);
+      if (item == null) {
+        throw const AppException('Item not found.', key: 'errItemNotFound');
+      }
+      final int oldQty = item.stockQtyMilli;
+      final int delta = newQtyMilli - oldQty;
+      if (delta != 0) {
+        await applyMovement(
+          itemId: itemId,
+          date: isoDate(_clock()),
+          qtyInMilli: delta > 0 ? delta : 0,
+          qtyOutMilli: delta < 0 ? -delta : 0,
+          refType: 'adjust',
+          refId: itemId,
+          note: cleanNote,
+        );
+      }
+      await _audit.log(
+        'stock_adjusted',
+        'items',
+        itemId,
+        oldJson: jsonEncode(<String, Object?>{'stock_qty_milli': oldQty}),
+        newJson: jsonEncode(<String, Object?>{
+          'stock_qty_milli': newQtyMilli,
+          'note': cleanNote,
+        }),
+      );
+    });
+
+    AppLogger.info(
+      'stock',
+      'Adjusted stock itemId=$itemId newQty=$newQtyMilli',
+    );
+  }
+
+  /// Returns stock movements for [itemId] ordered newest first with running balance. Needs [Permission.viewItems].
+  Future<List<StockMovementEntry>> movements(int itemId) async {
+    Session.requirePermission(Permission.viewItems);
+    final List<StockMovementRow> chronological = await _stock.listChronological(
+      itemId,
+    );
+    int balance = 0;
+    final List<StockMovementEntry> entries = <StockMovementEntry>[];
+    for (final StockMovementRow row in chronological) {
+      balance += row.qtyInMilli - row.qtyOutMilli;
+      entries.add(StockMovementEntry(movement: row, balanceMilli: balance));
+    }
+    return entries.reversed.toList();
   }
 }
 

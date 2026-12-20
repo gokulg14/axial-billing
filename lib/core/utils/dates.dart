@@ -10,6 +10,14 @@ String isoDate(DateTime d) {
   return '$year-$month-$day';
 }
 
+/// Formats [dt] as local ISO timestamp `YYYY-MM-DDTHH:mm:ss` without offset.
+String isoTimestamp(DateTime dt) {
+  final String hh = dt.hour.toString().padLeft(2, '0');
+  final String mm = dt.minute.toString().padLeft(2, '0');
+  final String ss = dt.second.toString().padLeft(2, '0');
+  return '${isoDate(dt)}T$hh:$mm:$ss';
+}
+
 /// Converts an ISO `YYYY-MM-DD` date string to `DD/MM/YYYY` for display.
 String displayDate(String iso) {
   final String trimmed = iso.trim();
