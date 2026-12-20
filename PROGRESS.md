@@ -1,5 +1,5 @@
 # PROGRESS
-Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
+Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 
 ## Done
 - M1 Foundation complete (commits `7bd3871`..`3aac7b3`, tag `m1-done`)
@@ -24,10 +24,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 - M4 S3 `ItemService` (`create`, `update`, `setActive`, `search`, `findByBarcode`, `generateBarcode`, `lowStock`, `adjustStock`, `movements` with running balance) and tests including 10,000-item search (commit 63c54c8)
 - M4 S4 `PartyRepository`, `PartyService` (`create`, `update`, `setActive`, `search`, `findByPhone`, `walkIn`, Walk-in protection, company-state default, phone/GSTIN checks) and tests (commit c44e359)
 - M4 S5 Shared `MoneyField`, `QtyField`, and `SearchField<T>` widgets and widget tests (commit 9c8bad3)
-- M4 S6 `ItemsScreen`, `ItemFormDialog`, `AdjustStockDialog`, `StockHistoryDialog`, `/items` route, and widget tests
+- M4 S6 `ItemsScreen`, `ItemFormDialog`, `AdjustStockDialog`, `StockHistoryDialog`, `/items` route, and widget tests (commit 8572462)
+- M4 S7 `PartiesScreen`, `PartyFormDialog` (Customers/Suppliers tabs, duplicate-phone confirmation, Walk-in protection, User add-only role), `/parties` route, and widget tests
 
 ## Current
-- M4 Items, Stock and Parties: S6 done, starting S7
+- M4 Items, Stock and Parties complete (`m4-done`); ready for M5
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -48,6 +49,9 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 - `lib/main.dart` is the truth for `window_manager`: it configures the window inside `addPostFrameCallback` after `runApp` (the Tech Specs snippet awaiting `waitUntilReadyToShow` before `runApp` produced a blank white window).
 - `SetupWizardScreen` includes a `Finish Later` action so Admin/Owner can leave `/setup` and resume it later.
 - The `language` setting is read before the first frame via `loadSavedLocale(db)` in `lib/main.dart`.
+- `StockMovementEntry` (`lib/core/constants/item_models.dart`) wraps `StockMovementRow` with computed `balanceMilli`; `ItemService.movements(itemId)` and `ItemService.adjustStock(...)` delegate to `StockService`.
+- Shared M4 widgets: `MoneyField` (`lib/widgets/money_field.dart`), `QtyField` (`lib/widgets/qty_field.dart`), and `SearchField<T>` (`lib/widgets/search_field.dart`, scanner-speed auto-detect deferred to M8).
+- 10,000-item search benchmark on in-memory SQLite after warm-up: name `8 ms`, code `8 ms`, barcode `7 ms` (well under `300 ms`).
 
 ### Resolved Package Versions
 
@@ -82,6 +86,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 - `SettingsRepository`, `CompanyRepository`, `TaxRateRepository`, and `NumberSeriesRepository` use Drift row classes (`SettingRow`, `CompanyRow`, `TaxRateRow`, `NumberSeriesRow`) rather than separate domain structs for M3.
 - `NumberSeriesService.next(String docType, DateTime date)` takes no `Transaction` parameter (per AI Guide section 1) and uses `_db.transaction` savepoints; `CompanyService.copyLogo(File picked, Directory assetsDir, {required String kind})` takes explicit `assetsDir` and `kind` (`'company'` or `'app'`) for test isolation.
 - Existing M2 widget tests (`test/widgets/app_shell_test.dart`) seed a company row when testing post-setup `AppShell` routes, because M3 routes incomplete-company Admin/Owner logins to `/setup`.
+- `StockService.applyMovement(...)` takes no `Transaction` parameter (AI Guide section 1); `ItemService.movements(int itemId)` returns `List<StockMovementEntry>` (`movement` + computed `balanceMilli`) instead of bare `StockMovementRow`; `PartyService.findByPhone(String phone, {int? excludeId})` includes an optional `excludeId` and normalizes `+91`/`0` prefixes; `SearchField<T>` defers barcode scanner-speed heuristics to M8.
 
 ## Known issues
 - none yet

@@ -7,6 +7,7 @@ import '../../features/auth/first_run_screen.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/items/items_screen.dart';
 import '../../features/owner/owner_tools_screen.dart';
+import '../../features/parties/parties_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/setup/setup_wizard_screen.dart';
 import '../../features/users/users_screen.dart';
@@ -146,9 +147,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/parties',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.parties,
-                ),
+                const PartiesScreen(),
           ),
           GoRoute(
             path: '/reports',
