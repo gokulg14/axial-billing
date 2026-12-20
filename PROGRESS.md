@@ -19,10 +19,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-17
 - M3 S6 `SettingsScreen` with 6 tabs (`CompanyTab`, `TaxRatesTab`, `RulesTab`, `NumberingTab`, `PrintersTab`, `LanguageTab`), `LogoPickerField`, and `/settings` route (commit e5ea928)
 - M3 S7 `SetupWizardScreen` (3 steps reusing Settings widgets, Back/Next/Finish/Finish Later) and `/setup` routing redirect for incomplete company (commit 101f0da)
 - M3 S8 `OwnerToolsScreen` (Branding card), LoginScreen and AppShell sidebar branding via `appBrandingProvider`, and Settings/Owner branding tests (commit 4ade45b)
-- M4 S1 `kUnits`, `ItemRepository`, `StockRepository`, and M4 ARB error keys
+- M4 S1 `kUnits`, `ItemRepository`, `StockRepository`, and M4 ARB error keys (commit 2a0e2bc)
+- M4 S2 `StockService` (`applyMovement` savepoint/validation/allowNegative, `rebuildStockTotals` Owner audit) and tests
 
 ## Current
-- M4 Items, Stock and Parties: S1 done, starting S2
+- M4 Items, Stock and Parties: S2 done, starting S3
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
