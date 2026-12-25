@@ -37,9 +37,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M5 S7 `SalesListScreen` (`/sales`), `SalesListTable`, `SalesListFilterBar`, `SalesListFooter`, `InvoiceDetailDialog`, `CancelInvoiceDialog`, and widget tests
 - M5 S8 Polish (shortcuts `F2`/`F5`/`Ctrl+N`/`Esc`/`Ctrl+F`/`F3`, focus restoration, 1366x768 en/ml overflow tests, draft route persistence, quick-add customer test, `m5-done`)
 - M6 S1 `PurchaseRepository`, `PurchaseService.preview` and `create` (with `updateItemPrices` net unit cost update and `item_cost_updated` audit), `document_validation.dart`, `purchase_models.dart`/`purchase_validation.dart`/`purchase_preparation.dart`/`purchase_providers.dart`, M6 ARB error keys, and tests
+- M6 S2 `PurchaseService.cancel` (`verifyPurchaseCancelStock` summing duplicate lines, `errCancelStockSold`, `allow_negative_stock` override, stock reversal, notes/audit, and tests)
 
 ## Current
-- M6 S1 complete; starting M6 S2 (`PurchaseService.cancel` with stock check)
+- M6 S2 complete; starting M6 S3 (`PurchaseService.update` with final stock check)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

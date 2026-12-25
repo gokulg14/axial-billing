@@ -667,4 +667,138 @@ void main() {
     );
     expect(confirmed.entryNo, 'PUR/2026-27/0002');
   });
+
+  test('cancel with stock intact reduces stock, keeps number, updates notes/audit; empty reason or already cancelled fails', () async {
+    await seedFixtures();
+    final PurchaseService service = makePurchaseService();
+
+    final PurchaseInvoiceRow created = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'CAN-1',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 5000, rate: 5000),
+        ],
+        updateItemPrices: true,
+        notes: 'Initial note',
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 15000);
+    expect((await itemRepo.findById(itemA.id))!.purchasePrice, 5000);
+
+    await expectLater(
+      service.cancel(created.id, '   '),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errReasonRequired',
+        ),
+      ),
+    );
+
+    await service.cancel(created.id, 'Damaged lot');
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 10000);
+    // Cancel does not revert item prices.
+    expect((await itemRepo.findById(itemA.id))!.purchasePrice, 5000);
+
+    final PurchaseInvoiceRow after = (await purchaseRepo.findById(created.id))!;
+    expect(after.entryNo, 'PUR/2026-27/0001');
+    expect(after.status, 'cancelled');
+    expect(after.cancelledBy, adminUser.id);
+    expect(after.notes, 'Initial note [Cancelled: Damaged lot]');
+
+    final AuditLogRow cancelAudit = (await db.select(db.auditLog).get())
+        .lastWhere((AuditLogRow l) => l.action == 'purchase_cancelled');
+    expect(
+      jsonDecode(cancelAudit.newJson!),
+      containsPair('reason', 'Damaged lot'),
+    );
+
+    await expectLater(
+      service.cancel(created.id, 'Again'),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceCancelled',
+        ),
+      ),
+    );
+  });
+
+  test('cancel after goods sold fails with errCancelStockSold (including summed duplicate lines); allow_negative_stock lets cancel through', () async {
+    await seedFixtures();
+    final PurchaseService service = makePurchaseService();
+
+    // Opening T-A = 10; purchase 5 -> 15; simulate sale of 12 -> 3 remaining.
+    final PurchaseInvoiceRow p1 = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'SOLD-1',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 5000, rate: 5000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    await stockService.applyMovement(
+      itemId: itemA.id,
+      date: '2026-12-17',
+      qtyOutMilli: 12000,
+      refType: 'sale',
+      refId: 99,
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 3000);
+
+    await expectLater(
+      service.cancel(p1.id, 'Try cancel'),
+      throwsA(
+        isA<AppException>()
+            .having((AppException e) => e.key, 'key', 'errCancelStockSold')
+            .having((AppException e) => e.params['item'], 'item', 'T-A'),
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 3000);
+    expect((await purchaseRepo.findById(p1.id))!.status, 'active');
+
+    // Duplicate lines summed: T-B opening 20, purchase 3 + 4 = 27, sell 21 -> 6 remaining (< 7 needed).
+    final PurchaseInvoiceRow dupLines = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'DUP-1',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemB.id, qtyMilli: 3000, rate: 20000),
+          PurchaseLineInput(itemId: itemB.id, qtyMilli: 4000, rate: 20000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    await stockService.applyMovement(
+      itemId: itemB.id,
+      date: '2026-12-17',
+      qtyOutMilli: 21000,
+      refType: 'sale',
+      refId: 100,
+    );
+    await expectLater(
+      service.cancel(dupLines.id, 'Need 7, have 6'),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errCancelStockSold',
+        ),
+      ),
+    );
+
+    // Turning allow_negative_stock on lets cancel through.
+    await settingsService.set('allow_negative_stock', '1');
+    await service.cancel(p1.id, 'Allowed negative');
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, -2000);
+    expect((await purchaseRepo.findById(p1.id))!.status, 'cancelled');
+  });
 }

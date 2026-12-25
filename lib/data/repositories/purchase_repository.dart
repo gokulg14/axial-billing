@@ -62,6 +62,25 @@ class PurchaseRepository {
       _db.purchaseInvoiceItems,
     )..where(($PurchaseInvoiceItemsTable t) => t.id.equals(id))).getSingle();
   }
+
+  /// Marks a purchase as `cancelled`, keeping its entry number and lines intact.
+  Future<void> markCancelled(
+    int id, {
+    required int cancelledBy,
+    required String cancelledAt,
+    required String notes,
+  }) {
+    return (_db.update(
+      _db.purchaseInvoices,
+    )..where(($PurchaseInvoicesTable t) => t.id.equals(id))).write(
+      PurchaseInvoicesCompanion(
+        status: const Value<String>('cancelled'),
+        cancelledBy: Value<int?>(cancelledBy),
+        cancelledAt: Value<String?>(cancelledAt),
+        notes: Value<String>(notes),
+      ),
+    );
+  }
 }
 
 /// Provides the application [PurchaseRepository].

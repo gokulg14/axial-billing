@@ -240,3 +240,74 @@ Future<void> applyUpdatedItemCosts({
     );
   }
 }
+
+/// Fetches an active purchase row or throws `errInvoiceNotFound` / `errInvoiceCancelled`.
+Future<PurchaseInvoiceRow> requireActivePurchase(
+  PurchaseRepository repo,
+  int purchaseId,
+) async {
+  final PurchaseInvoiceRow? purchase = await repo.findById(purchaseId);
+  if (purchase == null) {
+    throw const AppException('Invoice not found.', key: 'errInvoiceNotFound');
+  }
+  if (purchase.status != 'active') {
+    throw const AppException(
+      'This document is already cancelled.',
+      key: 'errInvoiceCancelled',
+    );
+  }
+  return purchase;
+}
+
+/// Verifies every item in [lines] (summed per item) has enough stock to reverse
+/// when cancelling a purchase, throwing `errCancelStockSold` if short.
+Future<void> verifyPurchaseCancelStock({
+  required ItemRepository itemRepo,
+  required List<PurchaseInvoiceItemRow> lines,
+  required bool allowNegativeStock,
+}) async {
+  if (allowNegativeStock) {
+    return;
+  }
+  final Map<int, int> qtyByItem = <int, int>{};
+  final Map<int, String> nameByItem = <int, String>{};
+  for (final PurchaseInvoiceItemRow line in lines) {
+    qtyByItem[line.itemId] = (qtyByItem[line.itemId] ?? 0) + line.qtyMilli;
+    nameByItem[line.itemId] = line.itemName;
+  }
+  for (final MapEntry<int, int> entry in qtyByItem.entries) {
+    final ItemRow? item = await itemRepo.findById(entry.key);
+    if (item == null) {
+      throw const AppException('Item not found.', key: 'errItemNotFound');
+    }
+    if (item.stockQtyMilli < entry.value) {
+      throw AppException(
+        'Cannot cancel: stock of ${item.name} has already been sold.',
+        key: 'errCancelStockSold',
+        params: <String, String>{'item': item.name},
+      );
+    }
+  }
+}
+
+/// Reverses existing purchase lines out of stock (`qtyOutMilli`, `refType: 'cancel'`).
+Future<void> reversePurchaseStock({
+  required StockService stockService,
+  required int purchaseId,
+  required List<PurchaseInvoiceItemRow> lines,
+  required String dateIso,
+  required String note,
+  required bool allowNegative,
+}) async {
+  for (final PurchaseInvoiceItemRow line in lines) {
+    await stockService.applyMovement(
+      itemId: line.itemId,
+      date: dateIso,
+      qtyOutMilli: line.qtyMilli,
+      refType: 'cancel',
+      refId: purchaseId,
+      note: note,
+      allowNegative: allowNegative,
+    );
+  }
+}

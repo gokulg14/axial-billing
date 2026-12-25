@@ -158,6 +158,64 @@ class PurchaseService {
     return created;
   }
 
+  /// Cancels an active purchase, reverses stock (unless already sold), and records [reason].
+  /// Needs [Permission.editCancelPurchase].
+  Future<void> cancel(int id, String reason) async {
+    Session.requirePermission(Permission.editCancelPurchase);
+    final AppUser actor = Session.requireUser();
+    final String trimmedReason = validateDocumentCancelReason(reason);
+    final PurchaseInvoiceRow existing = await requireActivePurchase(
+      _purchases,
+      id,
+    );
+    final List<PurchaseInvoiceItemRow> lines = await _purchases.findLines(id);
+    final bool allowNegative = await _settings.getBool('allow_negative_stock');
+    await verifyPurchaseCancelStock(
+      itemRepo: _items,
+      lines: lines,
+      allowNegativeStock: allowNegative,
+    );
+
+    final String updatedNotes = appendDocumentCancelReason(
+      existing.notes,
+      trimmedReason,
+    );
+    final DateTime now = _clock();
+
+    await _db.transaction(() async {
+      await reversePurchaseStock(
+        stockService: _stock,
+        purchaseId: id,
+        lines: lines,
+        dateIso: isoDate(dateOnly(now)),
+        note: 'Cancelled ${existing.entryNo}',
+        allowNegative: allowNegative,
+      );
+      await _purchases.markCancelled(
+        id,
+        cancelledBy: actor.id,
+        cancelledAt: isoTimestamp(now),
+        notes: updatedNotes,
+      );
+      await _audit.log(
+        'purchase_cancelled',
+        'purchase_invoices',
+        id,
+        oldJson: jsonEncode(<String, Object?>{
+          'status': existing.status,
+          'entry_no': existing.entryNo,
+        }),
+        newJson: jsonEncode(<String, Object?>{
+          'status': 'cancelled',
+          'entry_no': existing.entryNo,
+          'reason': trimmedReason,
+        }),
+      );
+    });
+
+    AppLogger.info('purchases', 'Purchase cancelled id=$id');
+  }
+
   Future<PreparedPurchase> _prepare(
     PurchaseDraft draft, {
     required AppUser actor,
