@@ -583,6 +583,10 @@ void main() {
       ),
     );
     expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, -5000);
+    expect(inv.taxableTotal, 159428);
+    expect(inv.cgstTotal, 13735);
+    expect(inv.sgstTotal, 13736);
+    expect(inv.grandTotal, 186899);
     expect(inv.roundOff, 0);
     expect(inv.discountTotal, 100);
   });
@@ -674,9 +678,42 @@ void main() {
           ],
         ),
       );
+
+      // Owner also allows first day of previous FY and rejects earlier date.
+      Session.current = ownerUser;
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: DateTime(2025, 3, 31),
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errBackdate',
+          ),
+        ),
+      );
+      final SalesInvoiceRow ownerPrevFy = await salesService.create(
+        SalesDraft(
+          date: DateTime(2025, 4, 1),
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      );
+      expect(ownerPrevFy.invoiceNo, 'INV/2025-26/0002');
+
       currentClock = DateTime(2026, 12, 10);
 
       // User blocked even with confirmClockWarning: true.
+      Session.current = staffUser;
       await expectLater(
         salesService.create(
           SalesDraft(
@@ -697,7 +734,39 @@ void main() {
         ),
       );
 
-      // Admin/Owner blocked without confirm, allowed with confirmClockWarning: true.
+      // Admin blocked without confirm, allowed with confirmClockWarning: true.
+      Session.current = adminUser;
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: currentClock,
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errClockWrong',
+          ),
+        ),
+      );
+      final SalesInvoiceRow adminConfirmed = await salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+        confirmClockWarning: true,
+      );
+      expect(adminConfirmed.invoiceNo, 'INV/2026-27/0002');
+
+      // Owner blocked without confirm, allowed with confirmClockWarning: true.
       Session.current = ownerUser;
       await expectLater(
         salesService.create(
@@ -727,7 +796,7 @@ void main() {
         ),
         confirmClockWarning: true,
       );
-      expect(confirmed.invoiceNo, 'INV/2026-27/0002');
+      expect(confirmed.invoiceNo, 'INV/2026-27/0003');
     },
   );
 
@@ -1130,5 +1199,102 @@ void main() {
 
     // Limit works cleanly.
     expect(await salesService.list(limit: 2), hasLength(2));
+  });
+
+  test('a 200-line invoice saves and deducts stock accurately', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final List<SalesLineInput> lines = List<SalesLineInput>.generate(
+      200,
+      (_) => SalesLineInput(itemId: itemC.id, qtyMilli: 100, rate: 1000),
+    );
+    final SalesInvoiceRow inv = await salesService.create(
+      SalesDraft(date: currentClock, partyId: ravi.id, lines: lines),
+    );
+
+    final InvoiceDetail detail = await salesService.get(inv.id);
+    expect(detail.lines, hasLength(200));
+    expect((await itemRepo.findById(itemC.id))!.stockQtyMilli, 80000);
+  });
+
+  test('every public SalesService method enforces permissions for owner, admin, user, and null session', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    SalesDraft draft({int qtyMilli = 1000}) => SalesDraft(
+      date: currentClock,
+      partyId: ravi.id,
+      lines: <SalesLineInput>[
+        SalesLineInput(itemId: itemA.id, qtyMilli: qtyMilli, rate: 10000),
+      ],
+    );
+
+    // Unauthenticated session denied everywhere.
+    Session.current = null;
+    for (final Future<Object?> Function() call in <Future<Object?> Function()>[
+      () => salesService.preview(draft()),
+      () => salesService.create(draft()),
+      () => salesService.update(1, draft()),
+      () => salesService.cancel(1, 'Reason'),
+      () => salesService.get(1),
+      () => salesService.list(),
+    ]) {
+      await expectLater(
+        call(),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errNotAllowed',
+          ),
+        ),
+      );
+    }
+
+    // Owner: allowed on preview, create, get, list, update, cancel.
+    Session.current = ownerUser;
+    await salesService.preview(draft());
+    final SalesInvoiceRow ownerInv = await salesService.create(draft());
+    await salesService.get(ownerInv.id);
+    await salesService.list();
+    await salesService.update(ownerInv.id, draft(qtyMilli: 2000));
+    await salesService.cancel(ownerInv.id, 'Owner void');
+
+    // Admin: allowed on preview, create, get, list, update, cancel.
+    Session.current = adminUser;
+    await salesService.preview(draft());
+    final SalesInvoiceRow adminInv = await salesService.create(draft());
+    await salesService.get(adminInv.id);
+    await salesService.list();
+    await salesService.update(adminInv.id, draft(qtyMilli: 2000));
+    await salesService.cancel(adminInv.id, 'Admin void');
+
+    // User: allowed on preview, create, get, list; denied on update, cancel.
+    Session.current = staffUser;
+    await salesService.preview(draft());
+    final SalesInvoiceRow userInv = await salesService.create(draft());
+    await salesService.get(userInv.id);
+    await salesService.list();
+    await expectLater(
+      salesService.update(userInv.id, draft(qtyMilli: 2000)),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
+    await expectLater(
+      salesService.cancel(userInv.id, 'Staff void'),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
   });
 }

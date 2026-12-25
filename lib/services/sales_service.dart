@@ -257,7 +257,7 @@ class SalesService {
     String? search,
     String? status,
     int limit = 200,
-  }) {
+  }) async {
     Session.requirePermission(Permission.viewSalesRegister);
     final String? trimmedStatus = status?.trim();
     if (trimmedStatus != null &&

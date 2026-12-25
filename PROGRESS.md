@@ -31,9 +31,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M5 S2 `SalesRepository`, `SalesService.preview` and `create`, `sales_models.dart`, `sales_validation.dart`, `taxServiceProvider`/`salesServiceProvider`, M5 ARB error keys, and tests
 - M5 S3 `SalesService.update` and `cancel` (`sales_preparation.dart` extraction, stock reversal/re-apply inside transaction, same-FY edit rule, reason validation & note append, audit JSON, rollback tests)
 - M5 S4 `SalesService.get` and `list` (`SalesRepository.listInvoices` JOIN with `parties`, LIKE-escaped search, date/status filters, newest-first order, permission & multi-line tests)
+- M5b Task 0 coverage verification (explicit Owner date rules, 200-line invoice save, full 6-method x 3-role permission matrix, exact `prices_include_tax` assertion, updated facts)
 
 ## Current
-- M5 Part A & B (Steps 1-4: `TaxService` & `SalesService`) complete; next is M5b (Steps 5-8: UI & `SalesDraftNotifier`)
+- M5b Task 0 complete; starting M5 S5 (shared widgets, providers, `InvoiceLinesGrid`, `SalesDraftNotifier`)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -63,8 +64,17 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - Item validation rules (`lib/core/constants/item_validation.dart`): `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00); `kMaxItemQtyMilli = 9999999999`; `validateItemHsn` allows empty HSN only at `0%` tax and otherwise requires `4`, `6`, or `8` digits (invalid non-empty HSN is rejected at `0%` as well).
 - AX barcode auto-numbering (`ItemService.generateBarcode` / `ItemRepository.maxAxBarcodeNumber`): computes `max + 1` across `^AX[0-9]{8}$` (including inactive items) inside the item creation transaction.
 - `divRoundHalfUp(int numerator, int denominator)` (`lib/core/utils/money.dart`): exact integer half-up division for non-negative numerators and positive denominators.
-- `TaxService` (`lib/services/tax_service.dart`) is pure Dart (`tax_models.dart`: `DiscountMode`, `LineInput`, `LineResult`, `InvoiceTotals`); `taxServiceProvider` and `salesServiceProvider` are in `lib/services/sales_providers.dart` (re-exported by `sales_service.dart`).
-- `SalesService` (`lib/services/sales_service.dart`) takes `(db, StockService, NumberSeriesService, AuditService, TaxService, SettingsService, CompanyService, {salesRepo, itemRepo, partyRepo, taxRateRepo, clock})` — `preview()` returns `SalesPreview(lines, totals)` without clock guard or stock writes; `create()` / `update()` return `SalesInvoiceRow`; `get()` returns `InvoiceDetail`; `list()` returns `List<InvoiceListRow>`; preparation/stock-reversal helpers live in `lib/services/sales_preparation.dart` and `lib/services/sales_validation.dart`.
+- `TaxService` (`lib/services/tax_service.dart`, `tax_models.dart`):
+  - `bool isSameState(String companyState, String? partyState)`
+  - `LineResult calcLine(LineInput line, {required bool pricesIncludeTax, required bool sameState})`
+  - `InvoiceTotals calcInvoice(List<LineResult> lines, {required bool roundOff})`
+  - Amount & line limits: `kMaxItemPricePaise = 1000000000`, `kMaxLineGrossPaise = 100000000000` (₹1,000 crore gross/line), `kMaxInvoiceGrandTotalPaise = 1000000000000` (₹10,000 crore grand total), `kMaxItemQtyMilli = 9999999999`, `kMaxDocumentLines = 200`.
+- `SalesService` (`lib/services/sales_service.dart`, `sales_models.dart`, `sales_preparation.dart`, `sales_validation.dart`, `sales_providers.dart`):
+  - Models: `SalesLineInput`, `SalesDraft`, `SalesPreview(lines, totals)`, `InvoiceDetail(invoice, lines, party)`, `InvoiceListRow(invoice, partyName, partyGstin)`.
+  - Injectable clock: `DateTime Function()? clock` constructor parameter (default `DateTime.now`).
+  - Invoice number format: `PREFIX/FY/NNNN` (via `NumberSeriesService.next('sales', date)` inside transaction so failures never consume a number).
+  - Create/update/cancel rules: no future dates; `User` today-only; `Admin`/`Owner` from previous FY start (`April 1`) to today; clock guard throws `errClockWrong` when today < latest active `invoice_date` (`User` blocked, `Admin`/`Owner` can pass `confirmClockWarning: true`); `update` edits active invoices in place within the same FY (reversing stock and audit old/new JSON); `cancel` requires `1..200` char reason (appended as `[Cancelled: <reason>]` to notes, max 500 chars) and restores stock keeping invoice number & lines.
+  - Methods: `preview(SalesDraft)`, `create(SalesDraft, {bool confirmClockWarning})`, `update(int invoiceId, SalesDraft, {bool confirmClockWarning})`, `cancel(int invoiceId, String reason)`, `get(int invoiceId)`, `list({String? from, String? to, String? search, String? status, int limit = 200})`.
 - 10,000-item search benchmark on in-memory SQLite after warm-up: name `8 ms`, code `8 ms`, barcode `7 ms` (well under `300 ms`).
 
 ### Resolved Package Versions
