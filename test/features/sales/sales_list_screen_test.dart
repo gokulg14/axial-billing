@@ -218,6 +218,15 @@ void main() {
       expect(find.text('Cancelled'), findsWidgets);
       expect(find.text('Edit'), findsOneWidget);
 
+      // Cancelled row invoice number is rendered with the disabled/greyed outline color.
+      final Text cancelledInvText = tester.widget<Text>(
+        find.text('INV/2026-27/0002'),
+      );
+      final Color outlineColor = Theme.of(
+        tester.element(find.text('INV/2026-27/0002')),
+      ).colorScheme.outline;
+      expect(cancelledInvText.style?.color, outlineColor);
+
       // Status filter -> Cancelled shows only Meera Traders.
       await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();

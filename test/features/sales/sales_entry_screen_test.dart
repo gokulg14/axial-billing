@@ -293,6 +293,19 @@ void main() {
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(find.text('Quick Walkin'), findsOneWidget);
+
+      // Entering qty > stock shows stock warning and disables Save (F5).
+      final Finder qtyField = find.byType(TextField).at(2);
+      await tester.tap(qtyField);
+      await tester.enterText(qtyField, '11');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Not enough stock for T-A.'), findsOneWidget);
+      final Finder saveBtnFinder = find.ancestor(
+        of: find.text('Save (F5)'),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      );
+      expect(tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed, isNull);
     },
   );
 }
