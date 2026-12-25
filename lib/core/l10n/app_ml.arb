@@ -274,5 +274,106 @@
       }
     }
   },
-  "saveAnyway": "Save Anyway"
+  "saveAnyway": "Save Anyway",
+  "salesOpenSetup": "Open Setup",
+  "salesInvoiceNumber": "Invoice No.",
+  "salesCustomer": "Customer",
+  "salesSearchCustomerHint": "Search customer by name or phone...",
+  "salesAddCustomerTooltip": "Add customer",
+  "salesSearchItemHint": "Search item by name, code, or scan barcode...",
+  "salesGridNo": "No.",
+  "salesGridItem": "Item",
+  "salesGridHsn": "HSN",
+  "salesGridQty": "Qty",
+  "salesGridUnit": "Unit",
+  "salesGridRate": "Rate",
+  "salesGridDiscount": "Discount",
+  "salesGridTax": "Tax %",
+  "salesGridAmount": "Amount",
+  "salesRemoveLineTooltip": "Remove line",
+  "salesNoLinesHint": "Search or scan an item to add lines.",
+  "salesSubtotal": "Subtotal",
+  "salesDiscountTotal": "Discount",
+  "salesTaxableTotal": "Taxable Value",
+  "salesCgst": "CGST",
+  "salesSgst": "SGST",
+  "salesIgst": "IGST",
+  "salesRoundOff": "Round Off",
+  "salesGrandTotal": "Grand Total",
+  "salesPaymentMode": "Payment Mode",
+  "salesPayCash": "Cash",
+  "salesPayUpi": "UPI",
+  "salesPayCard": "Card",
+  "salesPayCredit": "Credit",
+  "salesNotesLabel": "Notes (optional)",
+  "salesSaveBtn": "Save (F5)",
+  "salesSaveAndPrintBtn": "Save & Print (F8)",
+  "salesPrintLaterTooltip": "Printing is added in a later module",
+  "salesClearBtn": "Clear",
+  "salesClearTitle": "Clear Invoice?",
+  "salesClearConfirm": "Discard the current invoice lines and start over?",
+  "salesClockWarningTitle": "Clock Warning",
+  "salesClockWarningConfirm": "The computer date is earlier than the latest saved invoice. Save anyway?",
+  "salesSavedWithNo": "Saved {number}.",
+  "@salesSavedWithNo": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "salesEditingTitle": "Edit Invoice {number}",
+  "@salesEditingTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "salesStatusAll": "All",
+  "salesStatusCancelled": "Cancelled",
+  "salesFromDate": "From",
+  "salesToDate": "To",
+  "salesListSearchHint": "Search invoice number or customer...",
+  "salesViewAction": "View",
+  "salesPrintAction": "Print",
+  "salesCancelInvoiceTitle": "Cancel Invoice",
+  "salesCancelReasonLabel": "Cancellation reason",
+  "salesCancelInvoiceConfirm": "Cancel Invoice",
+  "salesCancelledDone": "Invoice cancelled.",
+  "salesDetailTitle": "Invoice Details",
+  "salesNoInvoicesFound": "No invoices found.",
+  "salesListFooterCount": "{count} invoices",
+  "@salesListFooterCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salesListActiveTotal": "Active total: {amount}",
+  "@salesListActiveTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "salesListLatest200": "Showing the latest 200",
+  "salesStockLineHint": "Stock: {qty}",
+  "@salesStockLineHint": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "salesStateBadge": "State: {state}",
+  "@salesStateBadge": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  }
 }

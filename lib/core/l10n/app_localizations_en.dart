@@ -803,4 +803,196 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveAnyway => 'Save Anyway';
+
+  @override
+  String get salesOpenSetup => 'Open Setup';
+
+  @override
+  String get salesInvoiceNumber => 'Invoice No.';
+
+  @override
+  String get salesCustomer => 'Customer';
+
+  @override
+  String get salesSearchCustomerHint => 'Search customer by name or phone...';
+
+  @override
+  String get salesAddCustomerTooltip => 'Add customer';
+
+  @override
+  String get salesSearchItemHint =>
+      'Search item by name, code, or scan barcode...';
+
+  @override
+  String get salesGridNo => 'No.';
+
+  @override
+  String get salesGridItem => 'Item';
+
+  @override
+  String get salesGridHsn => 'HSN';
+
+  @override
+  String get salesGridQty => 'Qty';
+
+  @override
+  String get salesGridUnit => 'Unit';
+
+  @override
+  String get salesGridRate => 'Rate';
+
+  @override
+  String get salesGridDiscount => 'Discount';
+
+  @override
+  String get salesGridTax => 'Tax %';
+
+  @override
+  String get salesGridAmount => 'Amount';
+
+  @override
+  String get salesRemoveLineTooltip => 'Remove line';
+
+  @override
+  String get salesNoLinesHint => 'Search or scan an item to add lines.';
+
+  @override
+  String get salesSubtotal => 'Subtotal';
+
+  @override
+  String get salesDiscountTotal => 'Discount';
+
+  @override
+  String get salesTaxableTotal => 'Taxable Value';
+
+  @override
+  String get salesCgst => 'CGST';
+
+  @override
+  String get salesSgst => 'SGST';
+
+  @override
+  String get salesIgst => 'IGST';
+
+  @override
+  String get salesRoundOff => 'Round Off';
+
+  @override
+  String get salesGrandTotal => 'Grand Total';
+
+  @override
+  String get salesPaymentMode => 'Payment Mode';
+
+  @override
+  String get salesPayCash => 'Cash';
+
+  @override
+  String get salesPayUpi => 'UPI';
+
+  @override
+  String get salesPayCard => 'Card';
+
+  @override
+  String get salesPayCredit => 'Credit';
+
+  @override
+  String get salesNotesLabel => 'Notes (optional)';
+
+  @override
+  String get salesSaveBtn => 'Save (F5)';
+
+  @override
+  String get salesSaveAndPrintBtn => 'Save & Print (F8)';
+
+  @override
+  String get salesPrintLaterTooltip => 'Printing is added in a later module';
+
+  @override
+  String get salesClearBtn => 'Clear';
+
+  @override
+  String get salesClearTitle => 'Clear Invoice?';
+
+  @override
+  String get salesClearConfirm =>
+      'Discard the current invoice lines and start over?';
+
+  @override
+  String get salesClockWarningTitle => 'Clock Warning';
+
+  @override
+  String get salesClockWarningConfirm =>
+      'The computer date is earlier than the latest saved invoice. Save anyway?';
+
+  @override
+  String salesSavedWithNo(String number) {
+    return 'Saved $number.';
+  }
+
+  @override
+  String salesEditingTitle(String number) {
+    return 'Edit Invoice $number';
+  }
+
+  @override
+  String get salesStatusAll => 'All';
+
+  @override
+  String get salesStatusCancelled => 'Cancelled';
+
+  @override
+  String get salesFromDate => 'From';
+
+  @override
+  String get salesToDate => 'To';
+
+  @override
+  String get salesListSearchHint => 'Search invoice number or customer...';
+
+  @override
+  String get salesViewAction => 'View';
+
+  @override
+  String get salesPrintAction => 'Print';
+
+  @override
+  String get salesCancelInvoiceTitle => 'Cancel Invoice';
+
+  @override
+  String get salesCancelReasonLabel => 'Cancellation reason';
+
+  @override
+  String get salesCancelInvoiceConfirm => 'Cancel Invoice';
+
+  @override
+  String get salesCancelledDone => 'Invoice cancelled.';
+
+  @override
+  String get salesDetailTitle => 'Invoice Details';
+
+  @override
+  String get salesNoInvoicesFound => 'No invoices found.';
+
+  @override
+  String salesListFooterCount(String count) {
+    return '$count invoices';
+  }
+
+  @override
+  String salesListActiveTotal(String amount) {
+    return 'Active total: $amount';
+  }
+
+  @override
+  String get salesListLatest200 => 'Showing the latest 200';
+
+  @override
+  String salesStockLineHint(String qty) {
+    return 'Stock: $qty';
+  }
+
+  @override
+  String salesStateBadge(String state) {
+    return 'State: $state';
+  }
 }

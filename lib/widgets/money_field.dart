@@ -137,7 +137,8 @@ class MoneyFieldState extends State<MoneyField> {
       onSubmitted: (_) => widget.onSubmitted?.call(),
       onChanged: (String text) => widget.onChanged(_parseSafe(text)),
       decoration: InputDecoration(
-        labelText: widget.label,
+        labelText: widget.label.isEmpty ? null : widget.label,
+        isDense: widget.label.isEmpty,
         prefixText: '₹ ',
         errorText: widget.errorText,
         helperText: widget.helperText,

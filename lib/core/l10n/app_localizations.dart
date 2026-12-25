@@ -1597,6 +1597,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save Anyway'**
   String get saveAnyway;
+
+  /// No description provided for @salesOpenSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Setup'**
+  String get salesOpenSetup;
+
+  /// No description provided for @salesInvoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice No.'**
+  String get salesInvoiceNumber;
+
+  /// No description provided for @salesCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get salesCustomer;
+
+  /// No description provided for @salesSearchCustomerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search customer by name or phone...'**
+  String get salesSearchCustomerHint;
+
+  /// No description provided for @salesAddCustomerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add customer'**
+  String get salesAddCustomerTooltip;
+
+  /// No description provided for @salesSearchItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search item by name, code, or scan barcode...'**
+  String get salesSearchItemHint;
+
+  /// No description provided for @salesGridNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get salesGridNo;
+
+  /// No description provided for @salesGridItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get salesGridItem;
+
+  /// No description provided for @salesGridHsn.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN'**
+  String get salesGridHsn;
+
+  /// No description provided for @salesGridQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get salesGridQty;
+
+  /// No description provided for @salesGridUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get salesGridUnit;
+
+  /// No description provided for @salesGridRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get salesGridRate;
+
+  /// No description provided for @salesGridDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get salesGridDiscount;
+
+  /// No description provided for @salesGridTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax %'**
+  String get salesGridTax;
+
+  /// No description provided for @salesGridAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get salesGridAmount;
+
+  /// No description provided for @salesRemoveLineTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get salesRemoveLineTooltip;
+
+  /// No description provided for @salesNoLinesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or scan an item to add lines.'**
+  String get salesNoLinesHint;
+
+  /// No description provided for @salesSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get salesSubtotal;
+
+  /// No description provided for @salesDiscountTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get salesDiscountTotal;
+
+  /// No description provided for @salesTaxableTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable Value'**
+  String get salesTaxableTotal;
+
+  /// No description provided for @salesCgst.
+  ///
+  /// In en, this message translates to:
+  /// **'CGST'**
+  String get salesCgst;
+
+  /// No description provided for @salesSgst.
+  ///
+  /// In en, this message translates to:
+  /// **'SGST'**
+  String get salesSgst;
+
+  /// No description provided for @salesIgst.
+  ///
+  /// In en, this message translates to:
+  /// **'IGST'**
+  String get salesIgst;
+
+  /// No description provided for @salesRoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Round Off'**
+  String get salesRoundOff;
+
+  /// No description provided for @salesGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand Total'**
+  String get salesGrandTotal;
+
+  /// No description provided for @salesPaymentMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Mode'**
+  String get salesPaymentMode;
+
+  /// No description provided for @salesPayCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get salesPayCash;
+
+  /// No description provided for @salesPayUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get salesPayUpi;
+
+  /// No description provided for @salesPayCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get salesPayCard;
+
+  /// No description provided for @salesPayCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get salesPayCredit;
+
+  /// No description provided for @salesNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get salesNotesLabel;
+
+  /// No description provided for @salesSaveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save (F5)'**
+  String get salesSaveBtn;
+
+  /// No description provided for @salesSaveAndPrintBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Print (F8)'**
+  String get salesSaveAndPrintBtn;
+
+  /// No description provided for @salesPrintLaterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing is added in a later module'**
+  String get salesPrintLaterTooltip;
+
+  /// No description provided for @salesClearBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get salesClearBtn;
+
+  /// No description provided for @salesClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Invoice?'**
+  String get salesClearTitle;
+
+  /// No description provided for @salesClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the current invoice lines and start over?'**
+  String get salesClearConfirm;
+
+  /// No description provided for @salesClockWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock Warning'**
+  String get salesClockWarningTitle;
+
+  /// No description provided for @salesClockWarningConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer date is earlier than the latest saved invoice. Save anyway?'**
+  String get salesClockWarningConfirm;
+
+  /// No description provided for @salesSavedWithNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {number}.'**
+  String salesSavedWithNo(String number);
+
+  /// No description provided for @salesEditingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Invoice {number}'**
+  String salesEditingTitle(String number);
+
+  /// No description provided for @salesStatusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get salesStatusAll;
+
+  /// No description provided for @salesStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get salesStatusCancelled;
+
+  /// No description provided for @salesFromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get salesFromDate;
+
+  /// No description provided for @salesToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get salesToDate;
+
+  /// No description provided for @salesListSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search invoice number or customer...'**
+  String get salesListSearchHint;
+
+  /// No description provided for @salesViewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get salesViewAction;
+
+  /// No description provided for @salesPrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get salesPrintAction;
+
+  /// No description provided for @salesCancelInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Invoice'**
+  String get salesCancelInvoiceTitle;
+
+  /// No description provided for @salesCancelReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation reason'**
+  String get salesCancelReasonLabel;
+
+  /// No description provided for @salesCancelInvoiceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Invoice'**
+  String get salesCancelInvoiceConfirm;
+
+  /// No description provided for @salesCancelledDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice cancelled.'**
+  String get salesCancelledDone;
+
+  /// No description provided for @salesDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice Details'**
+  String get salesDetailTitle;
+
+  /// No description provided for @salesNoInvoicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices found.'**
+  String get salesNoInvoicesFound;
+
+  /// No description provided for @salesListFooterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} invoices'**
+  String salesListFooterCount(String count);
+
+  /// No description provided for @salesListActiveTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Active total: {amount}'**
+  String salesListActiveTotal(String amount);
+
+  /// No description provided for @salesListLatest200.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest 200'**
+  String get salesListLatest200;
+
+  /// No description provided for @salesStockLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock: {qty}'**
+  String salesStockLineHint(String qty);
+
+  /// No description provided for @salesStateBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'State: {state}'**
+  String salesStateBadge(String state);
 }
 
 class _AppLocalizationsDelegate

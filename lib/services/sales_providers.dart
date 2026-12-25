@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/providers/clock_provider.dart';
 import '../data/providers.dart';
 import '../data/repositories/item_repository.dart';
 import '../data/repositories/party_repository.dart';
@@ -32,5 +33,6 @@ final Provider<SalesService> salesServiceProvider = Provider<SalesService>(
     itemRepo: ref.watch(itemRepositoryProvider),
     partyRepo: ref.watch(partyRepositoryProvider),
     taxRateRepo: ref.watch(taxRateRepositoryProvider),
+    clock: ref.watch(clockProvider),
   ),
 );

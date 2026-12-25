@@ -37,3 +37,18 @@ String financialYearLabel(DateTime d) {
   );
   return '$startYear-$endTwoDigits';
 }
+
+/// Returns the first day (April 1) of the financial year immediately preceding [today]'s FY.
+DateTime previousFinancialYearStart(DateTime today) {
+  final int currentFyStartYear = today.month >= 4 ? today.year : today.year - 1;
+  return DateTime(currentFyStartYear - 1, 4, 1);
+}
+
+/// Returns the inclusive `(start, end)` calendar bounds of [d]'s Indian financial year.
+({DateTime start, DateTime end}) financialYearBounds(DateTime d) {
+  final int startYear = d.month >= 4 ? d.year : d.year - 1;
+  return (
+    start: DateTime(startYear, 4, 1),
+    end: DateTime(startYear + 1, 3, 31),
+  );
+}

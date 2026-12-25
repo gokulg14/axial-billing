@@ -136,7 +136,8 @@ class QtyFieldState extends State<QtyField> {
       onSubmitted: (_) => widget.onSubmitted?.call(),
       onChanged: (String text) => widget.onChanged(_parseSafe(text)),
       decoration: InputDecoration(
-        labelText: widget.label,
+        labelText: widget.label.isEmpty ? null : widget.label,
+        isDense: widget.label.isEmpty,
         suffixText: widget.suffixText,
         errorText: widget.errorText,
         helperText: widget.helperText,

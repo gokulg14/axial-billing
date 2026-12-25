@@ -32,9 +32,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M5 S3 `SalesService.update` and `cancel` (`sales_preparation.dart` extraction, stock reversal/re-apply inside transaction, same-FY edit rule, reason validation & note append, audit JSON, rollback tests)
 - M5 S4 `SalesService.get` and `list` (`SalesRepository.listInvoices` JOIN with `parties`, LIKE-escaped search, date/status filters, newest-first order, permission & multi-line tests)
 - M5b Task 0 coverage verification (explicit Owner date rules, 200-line invoice save, full 6-method x 3-role permission matrix, exact `prices_include_tax` assertion, updated facts)
+- M5 S5 `previousFinancialYearStart`/`financialYearBounds` (`dates.dart`), `clockProvider`, `PercentField`/`DateField`/`ConfirmDialog`/`showAppToast`, `InvoiceLinesGrid`/`GridLine`, `salesUiSettingsProvider`/`taxRatesByIdProvider`, `SalesDraftNotifier`, `sales*` ARB keys, and widget/notifier tests
 
 ## Current
-- M5b Task 0 complete; starting M5 S5 (shared widgets, providers, `InvoiceLinesGrid`, `SalesDraftNotifier`)
+- M5 S5 complete; starting M5 S6 (`SalesEntryScreen` & route wiring)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

@@ -70,6 +70,25 @@ void main() {
       expect(financialYearLabel(DateTime(2027, 3, 31)), '2026-27');
       expect(financialYearLabel(DateTime(2027, 4, 1)), '2027-28');
     });
+
+    test('previousFinancialYearStart and financialYearBounds handle 31 March and 1 April', () {
+      expect(
+        previousFinancialYearStart(DateTime(2026, 3, 31)),
+        DateTime(2024, 4, 1),
+      );
+      expect(
+        previousFinancialYearStart(DateTime(2026, 4, 1)),
+        DateTime(2025, 4, 1),
+      );
+      expect(financialYearBounds(DateTime(2026, 3, 31)), (
+        start: DateTime(2025, 4, 1),
+        end: DateTime(2026, 3, 31),
+      ));
+      expect(financialYearBounds(DateTime(2026, 4, 1)), (
+        start: DateTime(2026, 4, 1),
+        end: DateTime(2027, 3, 31),
+      ));
+    });
   });
 
   test('Role.fromName parses known roles and defaults to user', () {
