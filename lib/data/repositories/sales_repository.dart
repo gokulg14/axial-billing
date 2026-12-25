@@ -60,6 +60,70 @@ class SalesRepository {
       _db.salesInvoiceItems,
     )..where(($SalesInvoiceItemsTable t) => t.id.equals(id))).getSingle();
   }
+
+  /// Deletes all line items belonging to [invoiceId] (used during in-place edit).
+  Future<void> deleteLinesByInvoiceId(int invoiceId) {
+    return (_db.delete(_db.salesInvoiceItems)
+          ..where(($SalesInvoiceItemsTable t) => t.invoiceId.equals(invoiceId)))
+        .go();
+  }
+
+  /// Updates an existing active invoice's editable header fields (`invoiceNo`,
+  /// `createdBy`, `createdAt`, and `status` remain unchanged).
+  Future<SalesInvoiceRow> updateInvoice(
+    int id, {
+    required String invoiceDate,
+    required int partyId,
+    required int subtotal,
+    required int discountTotal,
+    required int taxableTotal,
+    required int cgstTotal,
+    required int sgstTotal,
+    required int igstTotal,
+    required int roundOff,
+    required int grandTotal,
+    required String paymentMode,
+    required String notes,
+  }) async {
+    await (_db.update(
+      _db.salesInvoices,
+    )..where(($SalesInvoicesTable t) => t.id.equals(id))).write(
+      SalesInvoicesCompanion(
+        invoiceDate: Value<String>(invoiceDate),
+        partyId: Value<int>(partyId),
+        subtotal: Value<int>(subtotal),
+        discountTotal: Value<int>(discountTotal),
+        taxableTotal: Value<int>(taxableTotal),
+        cgstTotal: Value<int>(cgstTotal),
+        sgstTotal: Value<int>(sgstTotal),
+        igstTotal: Value<int>(igstTotal),
+        roundOff: Value<int>(roundOff),
+        grandTotal: Value<int>(grandTotal),
+        paymentMode: Value<String>(paymentMode),
+        notes: Value<String>(notes),
+      ),
+    );
+    return (await findById(id))!;
+  }
+
+  /// Marks an invoice as `cancelled`, keeping its number and lines intact.
+  Future<void> markCancelled(
+    int id, {
+    required int cancelledBy,
+    required String cancelledAt,
+    required String notes,
+  }) {
+    return (_db.update(
+      _db.salesInvoices,
+    )..where(($SalesInvoicesTable t) => t.id.equals(id))).write(
+      SalesInvoicesCompanion(
+        status: const Value<String>('cancelled'),
+        cancelledBy: Value<int?>(cancelledBy),
+        cancelledAt: Value<String?>(cancelledAt),
+        notes: Value<String>(notes),
+      ),
+    );
+  }
 }
 
 /// Provides the application [SalesRepository].

@@ -18,45 +18,13 @@ import 'audit_service.dart';
 import 'company_service.dart';
 import 'number_series_service.dart';
 import 'sales_models.dart';
+import 'sales_preparation.dart';
 import 'sales_validation.dart';
 import 'settings_service.dart';
 import 'stock_service.dart';
-import 'tax_models.dart';
 import 'tax_service.dart';
 
 export 'sales_models.dart';
-
-class _PreparedLine {
-  const _PreparedLine({
-    required this.input,
-    required this.item,
-    required this.taxPercentX100,
-    required this.result,
-  });
-
-  final SalesLineInput input;
-  final ItemRow item;
-  final int taxPercentX100;
-  final LineResult result;
-}
-
-class _PreparedSale {
-  const _PreparedSale({
-    required this.draftDate,
-    required this.party,
-    required this.paymentMode,
-    required this.notes,
-    required this.lines,
-    required this.totals,
-  });
-
-  final DateTime draftDate;
-  final PartyRow party;
-  final String paymentMode;
-  final String notes;
-  final List<_PreparedLine> lines;
-  final InvoiceTotals totals;
-}
 
 /// Manages sales invoice preview, creation, editing, cancellation, and lookup.
 class SalesService {
@@ -96,9 +64,9 @@ class SalesService {
   /// Needs any logged-in user.
   Future<SalesPreview> preview(SalesDraft draft) async {
     final AppUser actor = Session.requireUser();
-    final _PreparedSale prepared = await _prepare(draft, actor: actor);
+    final PreparedSale prepared = await _prepare(draft, actor: actor);
     return SalesPreview(
-      lines: prepared.lines.map((_PreparedLine l) => l.result).toList(),
+      lines: prepared.lines.map((PreparedSaleLine l) => l.result).toList(),
       totals: prepared.totals,
     );
   }
@@ -111,7 +79,7 @@ class SalesService {
   }) async {
     Session.requirePermission(Permission.createSale);
     final AppUser actor = Session.requireUser();
-    final _PreparedSale prepared = await _prepare(draft, actor: actor);
+    final PreparedSale prepared = await _prepare(draft, actor: actor);
     checkSalesClockGuard(
       latestActiveDateIso: await _sales.latestActiveDate(),
       today: _clock(),
@@ -144,39 +112,14 @@ class SalesService {
         ),
       );
 
-      final List<SalesInvoiceItemRow> insertedLines = <SalesInvoiceItemRow>[];
-      for (final _PreparedLine line in prepared.lines) {
-        insertedLines.add(
-          await _sales.insertLine(
-            SalesInvoiceItemsCompanion.insert(
-              invoiceId: invoice.id,
-              itemId: line.item.id,
-              itemName: line.item.name,
-              hsn: line.item.hsn,
-              unit: line.item.unit,
-              qtyMilli: line.input.qtyMilli,
-              rate: line.input.rate,
-              discount: line.result.discount,
-              taxPercentX100: line.taxPercentX100,
-              taxable: line.result.taxable,
-              cgst: line.result.cgst,
-              sgst: line.result.sgst,
-              igst: line.result.igst,
-              lineTotal: line.result.total,
-              costPrice: line.item.purchasePrice,
-            ),
-          ),
-        );
-        await _stock.applyMovement(
-          itemId: line.item.id,
-          date: dateIso,
-          qtyOutMilli: line.input.qtyMilli,
-          refType: 'sale',
-          refId: invoice.id,
-          note: invoiceNo,
-          allowNegative: allowNegative,
-        );
-      }
+      final List<SalesInvoiceItemRow> insertedLines =
+          await _insertLinesAndApplyStock(
+            invoiceId: invoice.id,
+            invoiceNo: invoiceNo,
+            dateIso: dateIso,
+            lines: prepared.lines,
+            allowNegative: allowNegative,
+          );
 
       await _audit.log(
         'sale_created',
@@ -194,104 +137,214 @@ class SalesService {
     return created;
   }
 
-  Future<_PreparedSale> _prepare(
+  /// Edits an active sales invoice in place, reversing old stock and applying new lines.
+  /// Needs [Permission.editCancelSale].
+  Future<SalesInvoiceRow> update(
+    int invoiceId,
     SalesDraft draft, {
-    required AppUser actor,
+    bool confirmClockWarning = false,
   }) async {
-    final CompanyRow? company = await _company.get();
-    if (!CompanyService.isSetupComplete(company)) {
-      throw const AppException(
-        'Complete the company setup first.',
-        key: 'errCompanySetup',
-      );
-    }
+    Session.requirePermission(Permission.editCancelSale);
+    final AppUser actor = Session.requireUser();
+    final SalesInvoiceRow existing = await _requireActiveInvoice(invoiceId);
+    final List<SalesInvoiceItemRow> oldLines = await _sales.findLines(
+      invoiceId,
+    );
 
-    final DiscountMode discountMode =
-        (await _settings.getString('discount_mode')) == 'amount'
-        ? DiscountMode.amount
-        : DiscountMode.percent;
-    validateSalesLineInputs(draft.lines, discountMode);
-
-    final PartyRow? party = await _parties.findById(draft.partyId);
-    if (party == null || party.isActive != 1) {
-      throw const AppException('Party not found.', key: 'errPartyNotFound');
-    }
-    if (party.type != 'customer' && party.type != 'both') {
-      throw const AppException(
-        'Selected party is not a customer.',
-        key: 'errPartyNotCustomer',
-      );
-    }
-
-    final List<ItemRow> items = <ItemRow>[];
-    final List<int> taxPercents = <int>[];
-    for (final SalesLineInput line in draft.lines) {
-      final ItemRow? item = await _items.findById(line.itemId);
-      if (item == null || item.isActive != 1) {
-        throw const AppException('Item not found.', key: 'errItemNotFound');
-      }
-      final TaxRateRow? taxRate = await _taxRates.findById(item.taxRateId);
-      if (taxRate == null) {
-        throw const AppException(
-          'Tax rate not found.',
-          key: 'errInvalidSettingValue',
-        );
-      }
-      items.add(item);
-      taxPercents.add(taxRate.percentX100);
-    }
-
-    final String paymentMode = validatePaymentMode(draft.paymentMode);
-    final String notes = validateSalesNotes(draft.notes);
-    final DateTime draftDate = validateSalesDate(
-      draftDate: draft.date,
+    final PreparedSale prepared = await _prepare(draft, actor: actor);
+    validateSameFinancialYear(existing.invoiceDate, prepared.draftDate);
+    checkSalesClockGuard(
+      latestActiveDateIso: await _sales.latestActiveDate(),
       today: _clock(),
-      role: actor.role,
+      actor: actor,
+      confirmClockWarning: confirmClockWarning,
     );
 
-    final bool pricesIncludeTax = await _settings.getBool('prices_include_tax');
-    final bool roundOff = await _settings.getBool('round_off');
-    final bool sameState = _tax.isSameState(
-      company!.stateCode,
-      party.stateCode,
-    );
+    final bool allowNegative = await _settings.getBool('allow_negative_stock');
+    final String dateIso = isoDate(prepared.draftDate);
+    final String reverseDateIso = isoDate(dateOnly(_clock()));
 
-    final List<_PreparedLine> preparedLines = <_PreparedLine>[];
-    for (int i = 0; i < draft.lines.length; i++) {
-      final SalesLineInput input = draft.lines[i];
-      final LineResult result = _tax.calcLine(
-        LineInput(
-          qtyMilli: input.qtyMilli,
-          rate: input.rate,
-          discountMode: discountMode,
-          discountValue: input.discountValue,
-          taxPercentX100: taxPercents[i],
-        ),
-        pricesIncludeTax: pricesIncludeTax,
-        sameState: sameState,
+    final SalesInvoiceRow updated = await _db.transaction(() async {
+      await _reverseStock(
+        invoiceId: invoiceId,
+        lines: oldLines,
+        dateIso: reverseDateIso,
+        note: 'Edit ${existing.invoiceNo}',
       );
-      preparedLines.add(
-        _PreparedLine(
-          input: input,
-          item: items[i],
-          taxPercentX100: taxPercents[i],
-          result: result,
-        ),
+      await _sales.deleteLinesByInvoiceId(invoiceId);
+
+      final List<SalesInvoiceItemRow> newLines =
+          await _insertLinesAndApplyStock(
+            invoiceId: invoiceId,
+            invoiceNo: existing.invoiceNo,
+            dateIso: dateIso,
+            lines: prepared.lines,
+            allowNegative: allowNegative,
+          );
+
+      final SalesInvoiceRow nextHeader = await _sales.updateInvoice(
+        invoiceId,
+        invoiceDate: dateIso,
+        partyId: prepared.party.id,
+        subtotal: prepared.totals.subtotal,
+        discountTotal: prepared.totals.discountTotal,
+        taxableTotal: prepared.totals.taxableTotal,
+        cgstTotal: prepared.totals.cgst,
+        sgstTotal: prepared.totals.sgst,
+        igstTotal: prepared.totals.igst,
+        roundOff: prepared.totals.roundOff,
+        grandTotal: prepared.totals.grandTotal,
+        paymentMode: prepared.paymentMode,
+        notes: prepared.notes,
+      );
+
+      await _audit.log(
+        'sale_updated',
+        'sales_invoices',
+        invoiceId,
+        oldJson: jsonEncode(saleAuditMap(existing, oldLines)),
+        newJson: jsonEncode(saleAuditMap(nextHeader, newLines)),
+      );
+      return nextHeader;
+    });
+
+    AppLogger.info('sales', 'Invoice updated id=$invoiceId');
+    return updated;
+  }
+
+  /// Cancels an active sales invoice, restores stock, and records [reason].
+  /// Needs [Permission.editCancelSale].
+  Future<void> cancel(int invoiceId, String reason) async {
+    Session.requirePermission(Permission.editCancelSale);
+    final AppUser actor = Session.requireUser();
+    final String trimmedReason = validateCancelReason(reason);
+    final SalesInvoiceRow existing = await _requireActiveInvoice(invoiceId);
+    final List<SalesInvoiceItemRow> lines = await _sales.findLines(invoiceId);
+    final String updatedNotes = appendCancellationReason(
+      existing.notes,
+      trimmedReason,
+    );
+    final DateTime now = _clock();
+
+    await _db.transaction(() async {
+      await _reverseStock(
+        invoiceId: invoiceId,
+        lines: lines,
+        dateIso: isoDate(dateOnly(now)),
+        note: 'Cancelled ${existing.invoiceNo}',
+      );
+      await _sales.markCancelled(
+        invoiceId,
+        cancelledBy: actor.id,
+        cancelledAt: isoTimestamp(now),
+        notes: updatedNotes,
+      );
+      await _audit.log(
+        'sale_cancelled',
+        'sales_invoices',
+        invoiceId,
+        oldJson: jsonEncode(<String, Object?>{
+          'status': existing.status,
+          'invoice_no': existing.invoiceNo,
+        }),
+        newJson: jsonEncode(<String, Object?>{
+          'status': 'cancelled',
+          'invoice_no': existing.invoiceNo,
+          'reason': trimmedReason,
+        }),
+      );
+    });
+
+    AppLogger.info('sales', 'Invoice cancelled id=$invoiceId');
+  }
+
+  Future<SalesInvoiceRow> _requireActiveInvoice(int invoiceId) async {
+    final SalesInvoiceRow? invoice = await _sales.findById(invoiceId);
+    if (invoice == null) {
+      throw const AppException('Invoice not found.', key: 'errInvoiceNotFound');
+    }
+    if (invoice.status != 'active') {
+      throw const AppException(
+        'This document is already cancelled.',
+        key: 'errInvoiceCancelled',
       );
     }
+    return invoice;
+  }
 
-    final InvoiceTotals totals = _tax.calcInvoice(
-      preparedLines.map((_PreparedLine l) => l.result).toList(),
-      roundOff: roundOff,
-    );
+  Future<List<SalesInvoiceItemRow>> _insertLinesAndApplyStock({
+    required int invoiceId,
+    required String invoiceNo,
+    required String dateIso,
+    required List<PreparedSaleLine> lines,
+    required bool allowNegative,
+  }) async {
+    final List<SalesInvoiceItemRow> inserted = <SalesInvoiceItemRow>[];
+    for (final PreparedSaleLine line in lines) {
+      inserted.add(
+        await _sales.insertLine(
+          SalesInvoiceItemsCompanion.insert(
+            invoiceId: invoiceId,
+            itemId: line.item.id,
+            itemName: line.item.name,
+            hsn: line.item.hsn,
+            unit: line.item.unit,
+            qtyMilli: line.input.qtyMilli,
+            rate: line.input.rate,
+            discount: line.result.discount,
+            taxPercentX100: line.taxPercentX100,
+            taxable: line.result.taxable,
+            cgst: line.result.cgst,
+            sgst: line.result.sgst,
+            igst: line.result.igst,
+            lineTotal: line.result.total,
+            costPrice: line.item.purchasePrice,
+          ),
+        ),
+      );
+      await _stock.applyMovement(
+        itemId: line.item.id,
+        date: dateIso,
+        qtyOutMilli: line.input.qtyMilli,
+        refType: 'sale',
+        refId: invoiceId,
+        note: invoiceNo,
+        allowNegative: allowNegative,
+      );
+    }
+    return inserted;
+  }
 
-    return _PreparedSale(
-      draftDate: draftDate,
-      party: party,
-      paymentMode: paymentMode,
-      notes: notes,
-      lines: preparedLines,
-      totals: totals,
+  Future<void> _reverseStock({
+    required int invoiceId,
+    required List<SalesInvoiceItemRow> lines,
+    required String dateIso,
+    required String note,
+  }) async {
+    for (final SalesInvoiceItemRow line in lines) {
+      await _stock.applyMovement(
+        itemId: line.itemId,
+        date: dateIso,
+        qtyInMilli: line.qtyMilli,
+        refType: 'cancel',
+        refId: invoiceId,
+        note: note,
+        allowNegative: true,
+      );
+    }
+  }
+
+  Future<PreparedSale> _prepare(SalesDraft draft, {required AppUser actor}) {
+    return prepareSalesDraft(
+      draft,
+      actor: actor,
+      today: _clock(),
+      companyService: _company,
+      settingsService: _settings,
+      parties: _parties,
+      items: _items,
+      taxRates: _taxRates,
+      tax: _tax,
     );
   }
 }

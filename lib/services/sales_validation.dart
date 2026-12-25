@@ -145,6 +145,40 @@ void checkSalesClockGuard({
   }
 }
 
+/// Validates that an edited invoice's [newDate] stays in the same FY as [storedDateIso].
+void validateSameFinancialYear(String storedDateIso, DateTime newDate) {
+  final DateTime stored = DateTime.parse(storedDateIso);
+  if (financialYearLabel(stored) != financialYearLabel(dateOnly(newDate))) {
+    throw const AppException(
+      'Edited document date must be in the same financial year.',
+      key: 'errDateOtherYear',
+    );
+  }
+}
+
+/// Validates and trims a cancellation [rawReason] (1 to 200 characters).
+String validateCancelReason(String rawReason) {
+  final String trimmed = rawReason.trim();
+  if (trimmed.isEmpty || trimmed.length > 200) {
+    throw const AppException(
+      'A reason (1 to 200 characters) is required.',
+      key: 'errReasonRequired',
+    );
+  }
+  return trimmed;
+}
+
+/// Appends `[Cancelled: <reason>]` to [existingNotes], capped at 500 characters.
+String appendCancellationReason(String existingNotes, String reason) {
+  final String tag = '[Cancelled: $reason]';
+  final String existing = existingNotes.trim();
+  final String combined = existing.isEmpty ? tag : '$existing $tag';
+  if (combined.length <= 500) {
+    return combined;
+  }
+  return combined.substring(0, 500);
+}
+
 /// Serializes an invoice header and lines for audit logs.
 Map<String, Object?> saleAuditMap(
   SalesInvoiceRow invoice,

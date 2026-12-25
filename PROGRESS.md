@@ -29,9 +29,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M4 Task 0 verification: fixed `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00) per Product Rules section 4 and logged 10,000-item search timing in `test/services/item_service_test.dart`
 - M5 S1 `divRoundHalfUp` (`lib/core/utils/money.dart`), `DiscountMode`/`LineInput`/`LineResult`/`InvoiceTotals` (`lib/services/tax_models.dart`), pure-Dart `TaxService` (`lib/services/tax_service.dart`), `errAmountTooHigh`, and 20 TDD unit tests
 - M5 S2 `SalesRepository`, `SalesService.preview` and `create`, `sales_models.dart`, `sales_validation.dart`, `taxServiceProvider`/`salesServiceProvider`, M5 ARB error keys, and tests
+- M5 S3 `SalesService.update` and `cancel` (`sales_preparation.dart` extraction, stock reversal/re-apply inside transaction, same-FY edit rule, reason validation & note append, audit JSON, rollback tests)
 
 ## Current
-- M5 S2 complete; next is M5 S3 SalesService.update and cancel
+- M5 S3 complete; next is M5 S4 SalesService.get and list
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

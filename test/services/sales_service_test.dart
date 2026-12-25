@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:axial_billing/core/errors/app_exception.dart';
 import 'package:axial_billing/core/session/app_user.dart';
 import 'package:axial_billing/core/session/role.dart';
@@ -728,4 +730,255 @@ void main() {
       expect(confirmed.invoiceNo, 'INV/2026-27/0002');
     },
   );
+
+  test('cancel restores stock, keeps number and rows, stores reason in notes and audit', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow created = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+        ],
+        notes: 'Initial note',
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 8000);
+
+    await expectLater(
+      salesService.cancel(created.id, '   '),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errReasonRequired',
+        ),
+      ),
+    );
+    await expectLater(
+      salesService.cancel(created.id, 'R' * 201),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errReasonRequired',
+        ),
+      ),
+    );
+
+    await salesService.cancel(created.id, 'Customer returned');
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 10000);
+
+    final SalesInvoiceRow? after = await salesRepo.findById(created.id);
+    expect(after, isNotNull);
+    expect(after!.invoiceNo, 'INV/2026-27/0001');
+    expect(after.status, 'cancelled');
+    expect(after.cancelledBy, adminUser.id);
+    expect(after.cancelledAt, isNotNull);
+    expect(after.notes, 'Initial note [Cancelled: Customer returned]');
+    expect(await salesRepo.findLines(created.id), hasLength(1));
+
+    final List<AuditLogRow> logs = await db.select(db.auditLog).get();
+    final AuditLogRow cancelLog = logs.lastWhere(
+      (AuditLogRow l) => l.action == 'sale_cancelled',
+    );
+    expect(
+      jsonDecode(cancelLog.newJson!),
+      containsPair('reason', 'Customer returned'),
+    );
+
+    // Cancelling an already cancelled invoice fails.
+    await expectLater(
+      salesService.cancel(created.id, 'Duplicate'),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceCancelled',
+        ),
+      ),
+    );
+  });
+
+  test('update edits quantity and stock, keeps number, writes old and new audit JSON', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow created = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+        ],
+        paymentMode: 'cash',
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 8000);
+
+    final SalesInvoiceRow updated = await salesService.update(
+      created.id,
+      SalesDraft(
+        date: currentClock,
+        partyId: meera.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 3000, rate: 10000),
+        ],
+        paymentMode: 'card',
+        notes: 'Updated party & qty',
+      ),
+    );
+    expect(updated.invoiceNo, 'INV/2026-27/0001');
+    expect(updated.partyId, meera.id);
+    expect(updated.paymentMode, 'card');
+    expect(updated.cgstTotal, 0);
+    expect(updated.igstTotal, 5400);
+    expect(updated.grandTotal, 35400);
+    expect(updated.createdBy, created.createdBy);
+    expect(updated.createdAt, created.createdAt);
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 7000);
+
+    final List<AuditLogRow> logs = await db.select(db.auditLog).get();
+    final AuditLogRow editLog = logs.lastWhere(
+      (AuditLogRow l) => l.action == 'sale_updated',
+    );
+    expect(jsonDecode(editLog.oldJson!), containsPair('grand_total', 23600));
+    expect(jsonDecode(editLog.newJson!), containsPair('grand_total', 35400));
+  });
+
+  test('update rejects other FY, cancelled invoice, stock shortage rollback, and preserves old snapshot on item price change', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow inv = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+        ],
+      ),
+    );
+
+    // Changing item price later leaves saved invoice lines unchanged.
+    await itemService.update(
+      itemA.id,
+      const ItemInput(
+        name: 'T-A',
+        code: 'TA',
+        hsn: '1234',
+        unit: 'Nos',
+        purchasePrice: 6000,
+        sellingPrice: 15000,
+        mrp: 15000,
+        taxRateId: 3,
+      ),
+    );
+    final SalesInvoiceItemRow savedLine = (await salesRepo.findLines(inv.id))
+        .first;
+    expect(savedLine.rate, 10000);
+    expect(savedLine.costPrice, 5000);
+
+    // Edit into previous FY (2025-26 when invoice is in 2026-27) fails.
+    await expectLater(
+      salesService.update(
+        inv.id,
+        SalesDraft(
+          date: DateTime(2026, 3, 31),
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errDateOtherYear',
+        ),
+      ),
+    );
+
+    // Edit asking for 11 units (only 10 total stock exists even after reversal) rolls back completely.
+    await expectLater(
+      salesService.update(
+        inv.id,
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 11000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotEnoughStock',
+        ),
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 8000);
+    expect((await salesRepo.findLines(inv.id)).first.qtyMilli, 2000);
+    expect((await salesRepo.findById(inv.id))!.grandTotal, 23600);
+
+    // User role cannot update or cancel.
+    Session.current = staffUser;
+    await expectLater(
+      salesService.update(
+        inv.id,
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
+    await expectLater(
+      salesService.cancel(inv.id, 'Not allowed'),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
+
+    // Cancelled invoice cannot be edited either.
+    Session.current = adminUser;
+    await salesService.cancel(inv.id, 'Done');
+    await expectLater(
+      salesService.update(
+        inv.id,
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceCancelled',
+        ),
+      ),
+    );
+  });
 }
