@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import '../core/errors/app_exception.dart';
 import '../core/logging/app_logger.dart';
 import '../core/session/app_user.dart';
 import '../core/session/permission.dart';
@@ -15,6 +14,7 @@ import 'company_service.dart';
 import 'number_series_service.dart';
 import 'purchase_models.dart';
 import 'purchase_preparation.dart';
+import 'purchase_stock_helpers.dart';
 import 'purchase_validation.dart';
 import 'settings_service.dart';
 import 'stock_service.dart';
@@ -58,8 +58,7 @@ class PurchaseService {
   final DateTime Function() _clock;
 
   /// Validates [draft] and computes GST line and invoice totals without writing.
-  /// Needs [Permission.createPurchase] (for User, only when `purchase_by_user` is 1)
-  /// or [Permission.viewPurchaseRegister].
+  /// Needs [Permission.createPurchase] (`purchase_by_user == 1` for User) or [Permission.viewPurchaseRegister].
   Future<PurchasePreview> preview(PurchaseDraft draft) async {
     final AppUser actor = Session.requireUser();
     if (!actor.role.can(Permission.viewPurchaseRegister)) {
@@ -88,7 +87,6 @@ class PurchaseService {
       Permission.createPurchase,
       purchaseByUser: purchaseByUser,
     );
-
     final PreparedPurchase prepared = await _prepare(draft, actor: actor);
     checkDocumentClockGuard(
       latestActiveDateIso: await _purchases.latestActiveDate(),
@@ -96,61 +94,19 @@ class PurchaseService {
       actor: actor,
       confirmClockWarning: confirmClockWarning,
     );
-
-    final String dateIso = isoDate(prepared.draftDate);
-    final PurchaseInvoiceRow created = await _db.transaction(() async {
-      final String entryNo = await _numbers.next(
-        'purchase',
-        prepared.draftDate,
-      );
-      final PurchaseInvoiceRow purchase = await _purchases.insertPurchase(
-        PurchaseInvoicesCompanion.insert(
-          entryNo: entryNo,
-          supplierId: prepared.supplier.id,
-          supplierInvoiceNo: prepared.supplierInvoiceNo,
-          invoiceDate: dateIso,
-          status: 'active',
-          subtotal: prepared.totals.subtotal,
-          discountTotal: prepared.totals.discountTotal,
-          taxableTotal: prepared.totals.taxableTotal,
-          cgstTotal: prepared.totals.cgst,
-          sgstTotal: prepared.totals.sgst,
-          igstTotal: prepared.totals.igst,
-          roundOff: prepared.totals.roundOff,
-          grandTotal: prepared.totals.grandTotal,
-          notes: prepared.notes,
-          createdBy: actor.id,
-          createdAt: isoTimestamp(_clock()),
-        ),
-      );
-
-      final List<PurchaseInvoiceItemRow> insertedLines =
-          await insertPurchaseLinesAndApplyStock(
-            purchaseRepo: _purchases,
-            stockService: _stock,
-            purchaseId: purchase.id,
-            entryNo: entryNo,
-            dateIso: dateIso,
-            lines: prepared.lines,
-          );
-
-      if (draft.updateItemPrices) {
-        await applyUpdatedItemCosts(
-          itemRepo: _items,
-          audit: _audit,
-          lines: prepared.lines,
-        );
-      }
-
-      await _audit.log(
-        'purchase_created',
-        'purchase_invoices',
-        purchase.id,
-        newJson: jsonEncode(purchaseAuditMap(purchase, insertedLines)),
-      );
-      return purchase;
-    });
-
+    final PurchaseInvoiceRow created = await _db.transaction(
+      () => executePurchaseCreate(
+        numbers: _numbers,
+        purchaseRepo: _purchases,
+        stockService: _stock,
+        itemRepo: _items,
+        audit: _audit,
+        prepared: prepared,
+        actor: actor,
+        now: _clock(),
+        updateItemPrices: draft.updateItemPrices,
+      ),
+    );
     AppLogger.info(
       'purchases',
       'Purchase created id=${created.id} lines=${prepared.lines.length}',
@@ -174,7 +130,6 @@ class PurchaseService {
     final List<PurchaseInvoiceItemRow> oldLines = await _purchases.findLines(
       id,
     );
-
     final PreparedPurchase prepared = await _prepare(draft, actor: actor);
     validateSameDocumentFy(existing.invoiceDate, prepared.draftDate);
     checkDocumentClockGuard(
@@ -183,60 +138,28 @@ class PurchaseService {
       actor: actor,
       confirmClockWarning: confirmClockWarning,
     );
-
     final bool allowNegative = await _settings.getBool('allow_negative_stock');
     final String dateIso = isoDate(prepared.draftDate);
-    final String reverseDateIso = isoDate(dateOnly(_clock()));
     final Set<int> touchedItemIds = <int>{
       for (final PurchaseInvoiceItemRow l in oldLines) l.itemId,
       for (final PreparedPurchaseLine l in prepared.lines) l.item.id,
     };
 
     final PurchaseInvoiceRow updated = await _db.transaction(() async {
-      await reversePurchaseStock(
+      return executePurchaseUpdate(
+        purchaseRepo: _purchases,
         stockService: _stock,
-        purchaseId: id,
-        lines: oldLines,
-        dateIso: reverseDateIso,
-        note: 'Edit ${existing.entryNo}',
-        allowNegative: true,
-      );
-      await _purchases.deleteLinesByPurchaseId(id);
-
-      final List<PurchaseInvoiceItemRow> newLines =
-          await insertPurchaseLinesAndApplyStock(
-            purchaseRepo: _purchases,
-            stockService: _stock,
-            purchaseId: id,
-            entryNo: existing.entryNo,
-            dateIso: dateIso,
-            lines: prepared.lines,
-            allowNegative: true,
-          );
-
-      await verifyPurchaseEditFinalStock(
         itemRepo: _items,
+        audit: _audit,
+        existing: existing,
+        oldLines: oldLines,
+        prepared: prepared,
         touchedItemIds: touchedItemIds,
+        todayIso: isoDate(dateOnly(_clock())),
+        draftDateIso: dateIso,
         allowNegativeStock: allowNegative,
       );
-
-      final PurchaseInvoiceRow nextHeader = await updatePreparedPurchaseHeader(
-        purchaseRepo: _purchases,
-        purchaseId: id,
-        dateIso: dateIso,
-        prepared: prepared,
-      );
-
-      await _audit.log(
-        'purchase_updated',
-        'purchase_invoices',
-        id,
-        oldJson: jsonEncode(purchaseAuditMap(existing, oldLines)),
-        newJson: jsonEncode(purchaseAuditMap(nextHeader, newLines)),
-      );
-      return nextHeader;
     });
-
     AppLogger.info('purchases', 'Purchase updated id=$id');
     return updated;
   }
@@ -258,45 +181,83 @@ class PurchaseService {
       lines: lines,
       allowNegativeStock: allowNegative,
     );
-
     final String updatedNotes = appendDocumentCancelReason(
       existing.notes,
       trimmedReason,
     );
     final DateTime now = _clock();
-
     await _db.transaction(() async {
-      await reversePurchaseStock(
+      await executePurchaseCancel(
+        purchaseRepo: _purchases,
         stockService: _stock,
-        purchaseId: id,
+        audit: _audit,
+        existing: existing,
         lines: lines,
-        dateIso: isoDate(dateOnly(now)),
-        note: 'Cancelled ${existing.entryNo}',
+        cancelledBy: actor.id,
+        now: now,
+        trimmedReason: trimmedReason,
+        updatedNotes: updatedNotes,
         allowNegative: allowNegative,
       );
-      await _purchases.markCancelled(
-        id,
-        cancelledBy: actor.id,
-        cancelledAt: isoTimestamp(now),
-        notes: updatedNotes,
-      );
-      await _audit.log(
-        'purchase_cancelled',
-        'purchase_invoices',
-        id,
-        oldJson: jsonEncode(<String, Object?>{
-          'status': existing.status,
-          'entry_no': existing.entryNo,
-        }),
-        newJson: jsonEncode(<String, Object?>{
-          'status': 'cancelled',
-          'entry_no': existing.entryNo,
-          'reason': trimmedReason,
-        }),
-      );
     });
-
     AppLogger.info('purchases', 'Purchase cancelled id=$id');
+  }
+
+  /// Loads a purchase entry header, line snapshots, and supplier details. Needs [Permission.viewPurchaseRegister].
+  Future<PurchaseDetail> get(int id) async {
+    Session.requirePermission(Permission.viewPurchaseRegister);
+    final PurchaseInvoiceRow? purchase = await _purchases.findById(id);
+    if (purchase == null) {
+      throw const AppException('Invoice not found.', key: 'errInvoiceNotFound');
+    }
+    final List<PurchaseInvoiceItemRow> lines = await _purchases.findLines(id);
+    final PartyRow? supplier = await _parties.findById(purchase.supplierId);
+    if (supplier == null) {
+      throw const AppException('Party not found.', key: 'errPartyNotFound');
+    }
+    return PurchaseDetail(purchase: purchase, lines: lines, supplier: supplier);
+  }
+
+  /// Searches and lists purchases ordered newest first. Needs [Permission.viewPurchaseRegister].
+  Future<List<PurchaseListRow>> list({
+    String? from,
+    String? to,
+    String? search,
+    String? status,
+    int limit = 200,
+  }) async {
+    Session.requirePermission(Permission.viewPurchaseRegister);
+    final String? trimmedStatus = status?.trim();
+    if (trimmedStatus != null &&
+        trimmedStatus.isNotEmpty &&
+        trimmedStatus != 'active' &&
+        trimmedStatus != 'cancelled') {
+      throw const AppException(
+        'Invalid purchase status filter.',
+        key: 'errInvalidSettingValue',
+      );
+    }
+    return _purchases.listPurchases(
+      from: from,
+      to: to,
+      search: search,
+      status: trimmedStatus,
+      limit: limit <= 0 ? 200 : limit,
+    );
+  }
+
+  /// Checks whether an active purchase already uses [supplierInvoiceNo]. Needs [Permission.viewPurchaseRegister].
+  Future<bool> supplierInvoiceExists(
+    int supplierId,
+    String supplierInvoiceNo, {
+    int? exceptId,
+  }) async {
+    Session.requirePermission(Permission.viewPurchaseRegister);
+    return _purchases.supplierInvoiceExists(
+      supplierId,
+      supplierInvoiceNo,
+      exceptId: exceptId,
+    );
   }
 
   Future<PreparedPurchase> _prepare(

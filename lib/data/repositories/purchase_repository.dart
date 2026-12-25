@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../database.dart';
 import '../providers.dart';
+import '../../services/purchase_models.dart';
 
 /// Persistence layer for `purchase_invoices` and `purchase_invoice_items`.
 class PurchaseRepository {
@@ -125,6 +126,118 @@ class PurchaseRepository {
         notes: Value<String>(notes),
       ),
     );
+  }
+
+  /// Returns whether an active purchase for [supplierId] already uses [supplierInvoiceNo] (case-insensitive, trimmed).
+  Future<bool> supplierInvoiceExists(
+    int supplierId,
+    String supplierInvoiceNo, {
+    int? exceptId,
+  }) async {
+    final String normalized = supplierInvoiceNo.trim().toLowerCase();
+    if (normalized.isEmpty) {
+      return false;
+    }
+    final StringBuffer sql = StringBuffer(
+      'SELECT 1 AS found FROM purchase_invoices pi '
+      "WHERE pi.supplier_id = ? AND pi.status = 'active' "
+      'AND LOWER(TRIM(pi.supplier_invoice_no)) = ?',
+    );
+    final List<Variable<Object>> vars = <Variable<Object>>[
+      Variable<int>(supplierId),
+      Variable<String>(normalized),
+    ];
+    if (exceptId != null) {
+      sql.write(' AND pi.id != ?');
+      vars.add(Variable<int>(exceptId));
+    }
+    sql.write(' LIMIT 1');
+    final List<QueryRow> rows = await _db
+        .customSelect(
+          sql.toString(),
+          variables: vars,
+          readsFrom: <ResultSetImplementation<dynamic, dynamic>>{
+            _db.purchaseInvoices,
+          },
+        )
+        .get();
+    return rows.isNotEmpty;
+  }
+
+  /// Lists purchase rows joined with supplier name/GSTIN, newest first.
+  Future<List<PurchaseListRow>> listPurchases({
+    String? from,
+    String? to,
+    String? search,
+    String? status,
+    int limit = 200,
+  }) async {
+    final StringBuffer sql = StringBuffer(
+      'SELECT pi.*, p.name AS supplier_name, p.gstin AS supplier_gstin '
+      'FROM purchase_invoices pi '
+      'INNER JOIN parties p ON p.id = pi.supplier_id '
+      'WHERE 1 = 1',
+    );
+    final List<Variable<Object>> vars = <Variable<Object>>[];
+
+    final String? trimmedFrom = from?.trim();
+    if (trimmedFrom != null && trimmedFrom.isNotEmpty) {
+      sql.write(' AND pi.invoice_date >= ?');
+      vars.add(Variable<String>(trimmedFrom));
+    }
+    final String? trimmedTo = to?.trim();
+    if (trimmedTo != null && trimmedTo.isNotEmpty) {
+      sql.write(' AND pi.invoice_date <= ?');
+      vars.add(Variable<String>(trimmedTo));
+    }
+    final String? trimmedStatus = status?.trim();
+    if (trimmedStatus != null && trimmedStatus.isNotEmpty) {
+      sql.write(' AND pi.status = ?');
+      vars.add(Variable<String>(trimmedStatus));
+    }
+    final String? trimmedSearch = search?.trim();
+    if (trimmedSearch != null && trimmedSearch.isNotEmpty) {
+      final String pattern = '%${_escapeLike(trimmedSearch.toLowerCase())}%';
+      sql.write(
+        r" AND (LOWER(pi.entry_no) LIKE ? ESCAPE '\' "
+        r"OR LOWER(p.name) LIKE ? ESCAPE '\' "
+        r"OR LOWER(pi.supplier_invoice_no) LIKE ? ESCAPE '\')",
+      );
+      vars.add(Variable<String>(pattern));
+      vars.add(Variable<String>(pattern));
+      vars.add(Variable<String>(pattern));
+    }
+
+    sql.write(' ORDER BY pi.invoice_date DESC, pi.id DESC LIMIT ?');
+    vars.add(Variable<int>(limit));
+
+    final List<QueryRow> rows = await _db
+        .customSelect(
+          sql.toString(),
+          variables: vars,
+          readsFrom: <ResultSetImplementation<dynamic, dynamic>>{
+            _db.purchaseInvoices,
+            _db.parties,
+          },
+        )
+        .get();
+
+    return rows
+        .map(
+          (QueryRow r) => PurchaseListRow(
+            purchase: _db.purchaseInvoices.map(r.data),
+            supplierName: r.read<String>('supplier_name'),
+            supplierGstin: r.read<String>('supplier_gstin'),
+          ),
+        )
+        .toList();
+  }
+
+  static String _escapeLike(String input) {
+    return input
+        .replaceAll(r'\', r'\\')
+        .replaceAll('%', r'\%')
+        .replaceAll('_', r'\_');
   }
 }
 

@@ -961,4 +961,222 @@ void main() {
       ),
     );
   });
+
+  test('supplierInvoiceExists checks active case-insensitive duplicates with exceptId, and ignores cancelled', () async {
+    await seedFixtures();
+    final PurchaseService service = makePurchaseService();
+
+    final PurchaseInvoiceRow p1 = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'INV-AB-12',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 5000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+
+    expect(
+      await service.supplierInvoiceExists(keralaSupplies.id, ' inv-ab-12 '),
+      isTrue,
+    );
+    expect(
+      await service.supplierInvoiceExists(
+        keralaSupplies.id,
+        'INV-AB-12',
+        exceptId: p1.id,
+      ),
+      isFalse,
+    );
+    expect(
+      await service.supplierInvoiceExists(tnSupplier.id, 'INV-AB-12'),
+      isFalse,
+    );
+
+    await service.cancel(p1.id, 'Cancelled');
+    expect(
+      await service.supplierInvoiceExists(keralaSupplies.id, 'inv-ab-12'),
+      isFalse,
+    );
+  });
+
+  test('get and list filter by date range, status, LIKE-escaped search across entry/supplier/inv no, newest first', () async {
+    await seedFixtures();
+    final PartyRow pctSupplier = await partyService.create(
+      const PartyInput(type: 'supplier', name: '50% Traders', stateCode: '32'),
+    );
+    final PartyRow plainSupplier = await partyService.create(
+      const PartyInput(type: 'supplier', name: '500 Traders', stateCode: '32'),
+    );
+    final PurchaseService service = makePurchaseService();
+
+    final PurchaseInvoiceRow older = await service.create(
+      PurchaseDraft(
+        date: DateTime(2026, 12, 10),
+        supplierId: pctSupplier.id,
+        supplierInvoiceNo: 'BILL-OLD',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 5000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    final PurchaseInvoiceRow middle = await service.create(
+      PurchaseDraft(
+        date: DateTime(2026, 12, 15),
+        supplierId: tnSupplier.id,
+        supplierInvoiceNo: 'TN-99/ABC',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemB.id, qtyMilli: 1000, rate: 20000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    final PurchaseInvoiceRow newest = await service.create(
+      PurchaseDraft(
+        date: DateTime(2026, 12, 17),
+        supplierId: plainSupplier.id,
+        supplierInvoiceNo: 'BILL-NEW',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemC.id, qtyMilli: 1000, rate: 500),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    await service.cancel(middle.id, 'Duplicate bill');
+
+    final PurchaseDetail detail = await service.get(older.id);
+    expect(detail.purchase.entryNo, 'PUR/2026-27/0001');
+    expect(detail.supplier.name, '50% Traders');
+    expect(detail.lines, hasLength(1));
+
+    await expectLater(
+      service.get(99999),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceNotFound',
+        ),
+      ),
+    );
+
+    final List<PurchaseListRow> all = await service.list();
+    expect(all.map((PurchaseListRow r) => r.purchase.id).toList(), <int>[
+      newest.id,
+      middle.id,
+      older.id,
+    ]);
+
+    expect(
+      (await service.list(
+        from: '2026-12-15',
+        to: '2026-12-15',
+      )).map((PurchaseListRow r) => r.purchase.id),
+      <int>[middle.id],
+    );
+    expect(
+      (await service.list(status: 'cancelled'))
+          .map((PurchaseListRow r) => r.purchase.id),
+      <int>[middle.id],
+    );
+    // Search by supplier invoice no, entry no, supplier name, and literal '50%'.
+    expect(
+      (await service.list(search: 'tn-99/abc'))
+          .map((PurchaseListRow r) => r.purchase.id),
+      <int>[middle.id],
+    );
+    expect(
+      (await service.list(search: '0003'))
+          .map((PurchaseListRow r) => r.purchase.id),
+      <int>[newest.id],
+    );
+    expect(
+      (await service.list(search: '50%'))
+          .map((PurchaseListRow r) => r.purchase.id),
+      <int>[older.id],
+    );
+  });
+
+  test(
+    'permissions for every role on every public PurchaseService method',
+    () async {
+      await seedFixtures();
+      final PurchaseService service = makePurchaseService();
+
+      PurchaseDraft draft({int qtyMilli = 1000}) => PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'PERM-1',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: qtyMilli, rate: 5000),
+        ],
+        updateItemPrices: false,
+      );
+
+      // Owner and Admin can call every public method.
+      for (final AppUser actor in <AppUser>[ownerUser, adminUser]) {
+        Session.current = actor;
+        await service.preview(draft());
+        final PurchaseInvoiceRow p = await service.create(draft());
+        await service.get(p.id);
+        await service.list();
+        await service.supplierInvoiceExists(keralaSupplies.id, 'PERM-1');
+        await service.update(p.id, draft(qtyMilli: 2000));
+        await service.cancel(p.id, 'Admin/Owner void');
+      }
+
+      // User with purchase_by_user == 0 denied everywhere.
+      Session.current = staffUser;
+      for (final Future<Object?> Function() call
+          in <Future<Object?> Function()>[
+            () => service.preview(draft()),
+            () => service.create(draft()),
+            () => service.update(1, draft()),
+            () => service.cancel(1, 'Staff void'),
+            () => service.get(1),
+            () => service.list(),
+            () => service.supplierInvoiceExists(keralaSupplies.id, 'PERM-1'),
+          ]) {
+        await expectLater(
+          call(),
+          throwsA(
+            isA<AppException>().having(
+              (AppException e) => e.key,
+              'key',
+              'errNotAllowed',
+            ),
+          ),
+        );
+      }
+
+      // User with purchase_by_user == 1 can preview and create, but get/list/update/cancel/supplierInvoiceExists stay denied.
+      Session.current = adminUser;
+      await settingsService.set('purchase_by_user', '1');
+      Session.current = staffUser;
+      await service.preview(draft());
+      final PurchaseInvoiceRow userPur = await service.create(draft());
+      for (final Future<Object?> Function() denied
+          in <Future<Object?> Function()>[
+            () => service.update(userPur.id, draft(qtyMilli: 2000)),
+            () => service.cancel(userPur.id, 'Staff void'),
+            () => service.get(userPur.id),
+            () => service.list(),
+            () => service.supplierInvoiceExists(keralaSupplies.id, 'PERM-1'),
+          ]) {
+        await expectLater(
+          denied(),
+          throwsA(
+            isA<AppException>().having(
+              (AppException e) => e.key,
+              'key',
+              'errNotAllowed',
+            ),
+          ),
+        );
+      }
+    },
+  );
 }

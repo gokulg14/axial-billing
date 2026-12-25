@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../core/errors/app_exception.dart';
 import '../core/session/app_user.dart';
+import '../core/utils/dates.dart';
 import '../data/database.dart';
 import '../data/repositories/item_repository.dart';
 import '../data/repositories/party_repository.dart';
@@ -9,7 +10,9 @@ import '../data/repositories/purchase_repository.dart';
 import '../data/repositories/tax_rate_repository.dart';
 import 'audit_service.dart';
 import 'company_service.dart';
+import 'number_series_service.dart';
 import 'purchase_models.dart';
+import 'purchase_stock_helpers.dart';
 import 'purchase_validation.dart';
 import 'settings_service.dart';
 import 'stock_service.dart';
@@ -209,153 +212,49 @@ Future<List<PurchaseInvoiceItemRow>> insertPurchaseLinesAndApplyStock({
   return inserted;
 }
 
-/// Updates `items.purchase_price` from the LAST line of each item when different
-/// from its stored cost price, writing one `item_cost_updated` audit entry each.
-Future<void> applyUpdatedItemCosts({
+/// Executes number allocation, header/line insertion, stock increase, cost update, and audit for create.
+Future<PurchaseInvoiceRow> executePurchaseCreate({
+  required NumberSeriesService numbers,
+  required PurchaseRepository purchaseRepo,
+  required StockService stockService,
   required ItemRepository itemRepo,
   required AuditService audit,
-  required List<PreparedPurchaseLine> lines,
-}) async {
-  final Map<int, int> targetCostByItem = <int, int>{};
-  final Map<int, int> initialCostByItem = <int, int>{};
-  for (final PreparedPurchaseLine line in lines) {
-    initialCostByItem.putIfAbsent(line.item.id, () => line.item.purchasePrice);
-    targetCostByItem[line.item.id] = computeNetUnitCostPaise(
-      line.result.taxable,
-      line.input.qtyMilli,
-    );
-  }
-  for (final MapEntry<int, int> entry in targetCostByItem.entries) {
-    final int itemId = entry.key;
-    final int newCost = entry.value;
-    final int oldCost = initialCostByItem[itemId]!;
-    if (newCost == oldCost) {
-      continue;
-    }
-    await itemRepo.setPurchasePrice(itemId, newCost);
-    await audit.log(
-      'item_cost_updated',
-      'items',
-      itemId,
-      oldJson: jsonEncode(<String, Object?>{'purchase_price': oldCost}),
-      newJson: jsonEncode(<String, Object?>{'purchase_price': newCost}),
-    );
-  }
-}
-
-/// Fetches an active purchase row or throws `errInvoiceNotFound` / `errInvoiceCancelled`.
-Future<PurchaseInvoiceRow> requireActivePurchase(
-  PurchaseRepository repo,
-  int purchaseId,
-) async {
-  final PurchaseInvoiceRow? purchase = await repo.findById(purchaseId);
-  if (purchase == null) {
-    throw const AppException('Invoice not found.', key: 'errInvoiceNotFound');
-  }
-  if (purchase.status != 'active') {
-    throw const AppException(
-      'This document is already cancelled.',
-      key: 'errInvoiceCancelled',
-    );
-  }
-  return purchase;
-}
-
-/// Verifies every item in [lines] (summed per item) has enough stock to reverse
-/// when cancelling a purchase, throwing `errCancelStockSold` if short.
-Future<void> verifyPurchaseCancelStock({
-  required ItemRepository itemRepo,
-  required List<PurchaseInvoiceItemRow> lines,
-  required bool allowNegativeStock,
-}) async {
-  if (allowNegativeStock) {
-    return;
-  }
-  final Map<int, int> qtyByItem = <int, int>{};
-  final Map<int, String> nameByItem = <int, String>{};
-  for (final PurchaseInvoiceItemRow line in lines) {
-    qtyByItem[line.itemId] = (qtyByItem[line.itemId] ?? 0) + line.qtyMilli;
-    nameByItem[line.itemId] = line.itemName;
-  }
-  for (final MapEntry<int, int> entry in qtyByItem.entries) {
-    final ItemRow? item = await itemRepo.findById(entry.key);
-    if (item == null) {
-      throw const AppException('Item not found.', key: 'errItemNotFound');
-    }
-    if (item.stockQtyMilli < entry.value) {
-      throw AppException(
-        'Cannot cancel: stock of ${item.name} has already been sold.',
-        key: 'errCancelStockSold',
-        params: <String, String>{'item': item.name},
-      );
-    }
-  }
-}
-
-/// Reverses existing purchase lines out of stock (`qtyOutMilli`, `refType: 'cancel'`).
-Future<void> reversePurchaseStock({
-  required StockService stockService,
-  required int purchaseId,
-  required List<PurchaseInvoiceItemRow> lines,
-  required String dateIso,
-  required String note,
-  required bool allowNegative,
-}) async {
-  for (final PurchaseInvoiceItemRow line in lines) {
-    await stockService.applyMovement(
-      itemId: line.itemId,
-      date: dateIso,
-      qtyOutMilli: line.qtyMilli,
-      refType: 'cancel',
-      refId: purchaseId,
-      note: note,
-      allowNegative: allowNegative,
-    );
-  }
-}
-
-/// Verifies every item in [touchedItemIds] ends with non-negative stock unless
-/// [allowNegativeStock] is enabled, throwing `errEditStockSold` otherwise.
-Future<void> verifyPurchaseEditFinalStock({
-  required ItemRepository itemRepo,
-  required Set<int> touchedItemIds,
-  required bool allowNegativeStock,
-}) async {
-  if (allowNegativeStock) {
-    return;
-  }
-  for (final int itemId in touchedItemIds) {
-    final ItemRow? item = await itemRepo.findById(itemId);
-    if (item != null && item.stockQtyMilli < 0) {
-      throw AppException(
-        'Cannot save: stock of ${item.name} would go below zero.',
-        key: 'errEditStockSold',
-        params: <String, String>{'item': item.name},
-      );
-    }
-  }
-}
-
-/// Updates an existing purchase invoice header from [prepared].
-Future<PurchaseInvoiceRow> updatePreparedPurchaseHeader({
-  required PurchaseRepository purchaseRepo,
-  required int purchaseId,
-  required String dateIso,
   required PreparedPurchase prepared,
-}) {
-  return purchaseRepo.updatePurchase(
-    purchaseId,
-    supplierId: prepared.supplier.id,
-    supplierInvoiceNo: prepared.supplierInvoiceNo,
-    invoiceDate: dateIso,
-    subtotal: prepared.totals.subtotal,
-    discountTotal: prepared.totals.discountTotal,
-    taxableTotal: prepared.totals.taxableTotal,
-    cgstTotal: prepared.totals.cgst,
-    sgstTotal: prepared.totals.sgst,
-    igstTotal: prepared.totals.igst,
-    roundOff: prepared.totals.roundOff,
-    grandTotal: prepared.totals.grandTotal,
-    notes: prepared.notes,
+  required AppUser actor,
+  required DateTime now,
+  required bool updateItemPrices,
+}) async {
+  final String dateIso = isoDate(prepared.draftDate);
+  final String entryNo = await numbers.next('purchase', prepared.draftDate);
+  final PurchaseInvoiceRow purchase = await insertPreparedPurchaseHeader(
+    purchaseRepo: purchaseRepo,
+    entryNo: entryNo,
+    dateIso: dateIso,
+    prepared: prepared,
+    createdBy: actor.id,
+    createdAt: isoTimestamp(now),
   );
+  final List<PurchaseInvoiceItemRow> inserted =
+      await insertPurchaseLinesAndApplyStock(
+        purchaseRepo: purchaseRepo,
+        stockService: stockService,
+        purchaseId: purchase.id,
+        entryNo: entryNo,
+        dateIso: dateIso,
+        lines: prepared.lines,
+      );
+  if (updateItemPrices) {
+    await applyUpdatedItemCosts(
+      itemRepo: itemRepo,
+      audit: audit,
+      lines: prepared.lines,
+    );
+  }
+  await audit.log(
+    'purchase_created',
+    'purchase_invoices',
+    purchase.id,
+    newJson: jsonEncode(purchaseAuditMap(purchase, inserted)),
+  );
+  return purchase;
 }
