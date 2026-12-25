@@ -51,8 +51,8 @@ ValidatedItem validateItemInput(ItemInput input, int percentX100) {
   );
 }
 
-/// Maximum allowed money value (10,000,000,000 paise = ₹10,00,00,000.00).
-const int kMaxItemPricePaise = 10000000000;
+/// Maximum allowed money value (1,000,000,000 paise = ₹1,00,00,000.00).
+const int kMaxItemPricePaise = 1000000000;
 
 /// Maximum allowed quantity in thousandths (9,999,999.999).
 const int kMaxItemQtyMilli = 9999999999;
@@ -145,7 +145,7 @@ String validateItemUnit(String raw) {
   return unit;
 }
 
-/// Validates purchase, selling, and MRP prices (`0..10000000000` paise).
+/// Validates purchase, selling, and MRP prices (`0..1000000000` paise).
 void validateItemPrices(int purchasePrice, int sellingPrice, int mrp) {
   for (final int price in <int>[purchasePrice, sellingPrice, mrp]) {
     if (price < 0) {

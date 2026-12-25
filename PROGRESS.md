@@ -26,6 +26,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M4 S5 Shared `MoneyField`, `QtyField`, and `SearchField<T>` widgets and widget tests (commit 9c8bad3)
 - M4 S6 `ItemsScreen`, `ItemFormDialog`, `AdjustStockDialog`, `StockHistoryDialog`, `/items` route, and widget tests (commit 8572462)
 - M4 S7 `PartiesScreen`, `PartyFormDialog` (Customers/Suppliers tabs, duplicate-phone confirmation, Walk-in protection, User add-only role), `/parties` route, and widget tests
+- M4 Task 0 verification: fixed `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00) per Product Rules section 4 and logged 10,000-item search timing in `test/services/item_service_test.dart`
 
 ## Current
 - M4 Items, Stock and Parties complete (`m4-done`); ready for M5
@@ -49,8 +50,14 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - `lib/main.dart` is the truth for `window_manager`: it configures the window inside `addPostFrameCallback` after `runApp` (the Tech Specs snippet awaiting `waitUntilReadyToShow` before `runApp` produced a blank white window).
 - `SetupWizardScreen` includes a `Finish Later` action so Admin/Owner can leave `/setup` and resume it later.
 - The `language` setting is read before the first frame via `loadSavedLocale(db)` in `lib/main.dart`.
-- `StockMovementEntry` (`lib/core/constants/item_models.dart`) wraps `StockMovementRow` with computed `balanceMilli`; `ItemService.movements(itemId)` and `ItemService.adjustStock(...)` delegate to `StockService`.
-- Shared M4 widgets: `MoneyField` (`lib/widgets/money_field.dart`), `QtyField` (`lib/widgets/qty_field.dart`), and `SearchField<T>` (`lib/widgets/search_field.dart`, scanner-speed auto-detect deferred to M8).
+- `StockMovementEntry` (`lib/core/constants/item_models.dart`) wraps `StockMovementRow` with computed `balanceMilli`; `adjustStock` and `movements` live in `StockService`, with `ItemService` delegating.
+- `canonicalPhoneKey` (`lib/core/india/party_validation.dart`) strips separators and `+91`/`0` prefixes; `PartyService.findByPhone(String phone, {int? excludeId})` compares canonical keys across active parties with phones.
+- Shared M4 widgets:
+  - `MoneyField` (`lib/widgets/money_field.dart`): `label`, `onChanged` (`ValueChanged<int?>` paise), `initialPaise`, `allowNegative`, `focusNode`, `MoneyFieldState.setPaise(int?)`
+  - `QtyField` (`lib/widgets/qty_field.dart`): `label`, `onChanged` (`ValueChanged<int?>` milli), `initialMilli`, `allowNegative`, `focusNode`, `QtyFieldState.setMilli(int?)`
+  - `SearchField<T>` (`lib/widgets/search_field.dart`): `search`, `itemBuilder`, `onSelected`, `exactMatch`, `onNotFound`, `hint`, `autofocus`, `SearchFieldState.focus()`; scanner-speed auto-detect is deferred to M8.
+- Item validation rules (`lib/core/constants/item_validation.dart`): `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00); `kMaxItemQtyMilli = 9999999999`; `validateItemHsn` allows empty HSN only at `0%` tax and otherwise requires `4`, `6`, or `8` digits (invalid non-empty HSN is rejected at `0%` as well).
+- AX barcode auto-numbering (`ItemService.generateBarcode` / `ItemRepository.maxAxBarcodeNumber`): computes `max + 1` across `^AX[0-9]{8}$` (including inactive items) inside the item creation transaction.
 - 10,000-item search benchmark on in-memory SQLite after warm-up: name `8 ms`, code `8 ms`, barcode `7 ms` (well under `300 ms`).
 
 ### Resolved Package Versions

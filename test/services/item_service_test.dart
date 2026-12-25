@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:axial_billing/core/constants/item_validation.dart';
 import 'package:axial_billing/core/errors/app_exception.dart';
@@ -517,6 +518,9 @@ void main() {
       expect(nameMatches, isNotEmpty);
       expect(codeMatches, isNotEmpty);
       expect(barcodeMatches.first.barcode, 'AX00009876');
+      stdout.writeln(
+        '10,000-item search timing (post warm-up): ${sw.elapsedMilliseconds}ms',
+      );
       expect(
         sw.elapsedMilliseconds,
         lessThan(300),
