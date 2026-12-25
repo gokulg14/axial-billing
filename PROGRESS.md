@@ -35,9 +35,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M5 S5 `previousFinancialYearStart`/`financialYearBounds` (`dates.dart`), `clockProvider`, `PercentField`/`DateField`/`ConfirmDialog`/`showAppToast`, `InvoiceLinesGrid`/`GridLine`, `salesUiSettingsProvider`/`taxRatesByIdProvider`, `SalesDraftNotifier`, `sales*` ARB keys, and widget/notifier tests
 - M5 S6 `SalesEntryScreen` (`/sales/new` & `/sales/:id/edit` with `Permission.editCancelSale` guard), `SalesEntryHeader`, `SalesTotalsPanel`, `SalesEntryWorkspace`, `showPartyFormDialog` returning `PartyRow?`, shortcuts (`F2`/`F5`/`Ctrl+N`/`Esc`), and widget tests
 - M5 S7 `SalesListScreen` (`/sales`), `SalesListTable`, `SalesListFilterBar`, `SalesListFooter`, `InvoiceDetailDialog`, `CancelInvoiceDialog`, and widget tests
+- M5 S8 Polish (shortcuts `F2`/`F5`/`Ctrl+N`/`Esc`/`Ctrl+F`/`F3`, focus restoration, 1366x768 en/ml overflow tests, draft route persistence, quick-add customer test, `m5-done`)
 
 ## Current
-- M5 S7 complete; starting M5 S8 (polish, shortcut/focus/overflow verification, `m5-done`)
+- M5 Tax Engine and Sales complete (`m5-done`); ready for M6 (Purchases)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -78,6 +79,13 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
   - Invoice number format: `PREFIX/FY/NNNN` (via `NumberSeriesService.next('sales', date)` inside transaction so failures never consume a number).
   - Create/update/cancel rules: no future dates; `User` today-only; `Admin`/`Owner` from previous FY start (`April 1`) to today; clock guard throws `errClockWrong` when today < latest active `invoice_date` (`User` blocked, `Admin`/`Owner` can pass `confirmClockWarning: true`); `update` edits active invoices in place within the same FY (reversing stock and audit old/new JSON); `cancel` requires `1..200` char reason (appended as `[Cancelled: <reason>]` to notes, max 500 chars) and restores stock keeping invoice number & lines.
   - Methods: `preview(SalesDraft)`, `create(SalesDraft, {bool confirmClockWarning})`, `update(int invoiceId, SalesDraft, {bool confirmClockWarning})`, `cancel(int invoiceId, String reason)`, `get(int invoiceId)`, `list({String? from, String? to, String? search, String? status, int limit = 200})`.
+- Shared M5 widgets & providers:
+  - `clockProvider` (`lib/core/providers/clock_provider.dart`): `Provider<DateTime Function()>` used by `SalesService` and sales screens (override in tests).
+  - `PercentField` (`lib/widgets/percent_field.dart`), `DateField` (`lib/widgets/date_field.dart`), `ConfirmDialog.show(...)` (`lib/widgets/confirm_dialog.dart`), `showAppToast(...)` (`lib/widgets/app_toast.dart`).
+  - `previousFinancialYearStart(DateTime)` and `financialYearBounds(DateTime)` (`lib/core/utils/dates.dart`).
+  - `InvoiceLinesGrid` / `GridLine` (`lib/widgets/invoice_lines_grid.dart`) — reusable in M6 (`showDiscount`, `discountMode`, `rateLabel`).
+  - `showPartyFormDialog` (`lib/features/parties/widgets/party_form_dialog.dart`) returns `Future<PartyRow?>` (`null` on cancel, saved `PartyRow` on save).
+  - `salesUiSettingsProvider` & `taxRatesByIdProvider` (`lib/features/sales/providers/sales_providers.dart`).
 - 10,000-item search benchmark on in-memory SQLite after warm-up: name `8 ms`, code `8 ms`, barcode `7 ms` (well under `300 ms`).
 
 ### Resolved Package Versions

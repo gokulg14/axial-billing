@@ -243,4 +243,56 @@ void main() {
       expect(find.text('Not Allowed'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'draft persists across route changes, F2 refocuses item search, and quick Add Customer selects created party',
+    (WidgetTester tester) async {
+      final env = await pumpSalesNew(tester, actor: adminUser);
+
+      // Add a line by scanning barcode.
+      final Finder itemSearchInput = find.descendant(
+        of: find.byType(SearchField<ItemRow>),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('₹118.00'), findsOneWidget);
+
+      // Navigate to /items and back to /sales/new -> draft lines persist.
+      env.container.read(appRouterProvider).go('/items');
+      await tester.pumpAndSettle();
+      env.container.read(appRouterProvider).go('/sales/new');
+      await tester.pumpAndSettle();
+      expect(find.text('₹118.00'), findsOneWidget);
+
+      // Move focus to Notes, press F2 -> item search regains focus.
+      final Finder notesField = find.widgetWithText(
+        TextField,
+        'Notes (optional)',
+      );
+      await tester.tap(notesField);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.f2);
+      await tester.pumpAndSettle();
+      final TextField itemTf = tester.widget<TextField>(itemSearchInput);
+      expect(itemTf.focusNode?.hasFocus, isTrue);
+
+      // Quick Add Customer button creates party and auto-selects it.
+      await tester.tap(find.byTooltip('Add customer'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find
+            .descendant(
+              of: find.byType(AlertDialog),
+              matching: find.byType(TextField),
+            )
+            .first,
+        'Quick Walkin',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Quick Walkin'), findsOneWidget);
+    },
+  );
 }
