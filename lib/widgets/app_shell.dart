@@ -145,7 +145,14 @@ class _AppShellState extends ConsumerState<AppShell> {
             onToggleCollapse: () {
               setState(() => _collapsed = !_collapsed);
             },
-            onSelectRoute: (String route) => context.go(route),
+            onSelectRoute: (String route) {
+              if (route == '/purchases' &&
+                  !role.can(Permission.viewPurchaseRegister)) {
+                context.go('/purchases/new');
+              } else {
+                context.go(route);
+              }
+            },
           ),
           VerticalDivider(width: 1, thickness: 1, color: colors.outlineVariant),
           Expanded(

@@ -9,6 +9,7 @@ import '../../features/items/items_screen.dart';
 import '../../features/owner/owner_tools_screen.dart';
 import '../../features/parties/parties_screen.dart';
 import '../../features/purchases/purchase_entry_screen.dart';
+import '../../features/purchases/purchases_list_screen.dart';
 import '../../features/sales/sales_entry_screen.dart';
 import '../../features/sales/sales_list_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -149,9 +150,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/purchases',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.purchases,
-                ),
+                const PurchasesListScreen(),
           ),
           GoRoute(
             path: '/purchases/new',

@@ -17,6 +17,7 @@ Future<bool> showCancelDocumentDialog(
   required String successMessage,
   required String logArea,
   required Future<void> Function(String reason) onConfirm,
+  bool showErrorToast = false,
 }) async {
   final bool? cancelled = await showDialog<bool>(
     context: context,
@@ -27,6 +28,7 @@ Future<bool> showCancelDocumentDialog(
       successMessage: successMessage,
       logArea: logArea,
       onConfirm: onConfirm,
+      showErrorToast: showErrorToast,
     ),
   );
   return cancelled ?? false;
@@ -40,6 +42,7 @@ class _CancelDocumentDialog extends StatefulWidget {
     required this.successMessage,
     required this.logArea,
     required this.onConfirm,
+    required this.showErrorToast,
   });
 
   final String title;
@@ -48,6 +51,7 @@ class _CancelDocumentDialog extends StatefulWidget {
   final String successMessage;
   final String logArea;
   final Future<void> Function(String reason) onConfirm;
+  final bool showErrorToast;
 
   @override
   State<_CancelDocumentDialog> createState() => _CancelDocumentDialogState();
@@ -79,7 +83,11 @@ class _CancelDocumentDialogState extends State<_CancelDocumentDialog> {
       Navigator.of(context).pop(true);
     } on AppException catch (e) {
       if (mounted) {
-        setState(() => _errorText = localizedMessage(l10n, e));
+        final String msg = localizedMessage(l10n, e);
+        setState(() => _errorText = msg);
+        if (widget.showErrorToast && _saving) {
+          showAppToast(context, msg, isError: true);
+        }
       }
     } catch (e, st) {
       AppLogger.error(

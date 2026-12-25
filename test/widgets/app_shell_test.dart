@@ -212,6 +212,23 @@ void main() {
         find.text('You do not have permission to view this page.'),
         findsOneWidget,
       );
+
+      // Enabling purchase_by_user shows Purchases in the sidebar and opens /purchases/new.
+      Session.current = const AppUser(
+        id: 1,
+        username: 'admin1',
+        fullName: 'Shop Admin',
+        role: Role.admin,
+        mustChangePassword: false,
+      );
+      await container
+          .read(settingsServiceProvider)
+          .set('purchase_by_user', '1');
+      await tester.pumpAndSettle();
+      expect(find.text('Purchases'), findsOneWidget);
+      await tester.tap(find.text('Purchases'));
+      await tester.pumpAndSettle();
+      expect(find.text('Supplier Invoice No'), findsOneWidget);
     },
   );
 
