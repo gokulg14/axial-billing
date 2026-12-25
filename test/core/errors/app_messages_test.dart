@@ -72,6 +72,13 @@ void main() {
           'errPriceNegative': <String, String>{},
           'errInvalidItemCode': <String, String>{},
           'errAmountTooHigh': <String, String>{},
+          'errTooManyLines': <String, String>{},
+          'errPartyNotCustomer': <String, String>{},
+          'errInvalidPaymentMode': <String, String>{},
+          'errNotesTooLong': <String, String>{},
+          'errReasonRequired': <String, String>{},
+          'errDateOtherYear': <String, String>{},
+          'errInvoiceNotFound': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

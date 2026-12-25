@@ -124,6 +124,20 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errInvalidItemCode;
     case 'errAmountTooHigh':
       return l10n.errAmountTooHigh;
+    case 'errTooManyLines':
+      return l10n.errTooManyLines;
+    case 'errPartyNotCustomer':
+      return l10n.errPartyNotCustomer;
+    case 'errInvalidPaymentMode':
+      return l10n.errInvalidPaymentMode;
+    case 'errNotesTooLong':
+      return l10n.errNotesTooLong;
+    case 'errReasonRequired':
+      return l10n.errReasonRequired;
+    case 'errDateOtherYear':
+      return l10n.errDateOtherYear;
+    case 'errInvoiceNotFound':
+      return l10n.errInvoiceNotFound;
     default:
       return e.message;
   }

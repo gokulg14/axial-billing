@@ -1,0 +1,731 @@
+import 'package:axial_billing/core/errors/app_exception.dart';
+import 'package:axial_billing/core/session/app_user.dart';
+import 'package:axial_billing/core/session/role.dart';
+import 'package:axial_billing/core/session/session.dart';
+import 'package:axial_billing/data/database.dart';
+import 'package:axial_billing/data/repositories/company_repository.dart';
+import 'package:axial_billing/data/repositories/item_repository.dart';
+import 'package:axial_billing/data/repositories/number_series_repository.dart';
+import 'package:axial_billing/data/repositories/party_repository.dart';
+import 'package:axial_billing/data/repositories/sales_repository.dart';
+import 'package:axial_billing/data/repositories/settings_repository.dart';
+import 'package:axial_billing/data/repositories/stock_repository.dart';
+import 'package:axial_billing/data/repositories/tax_rate_repository.dart';
+import 'package:axial_billing/services/audit_service.dart';
+import 'package:axial_billing/services/company_service.dart';
+import 'package:axial_billing/services/item_service.dart';
+import 'package:axial_billing/services/number_series_service.dart';
+import 'package:axial_billing/services/party_service.dart';
+import 'package:axial_billing/services/sales_service.dart';
+import 'package:axial_billing/services/settings_service.dart';
+import 'package:axial_billing/services/stock_service.dart';
+import 'package:axial_billing/services/tax_service.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late AppDatabase db;
+  late CompanyService companyService;
+  late SettingsService settingsService;
+  late StockService stockService;
+  late ItemService itemService;
+  late PartyService partyService;
+  late NumberSeriesService numberSeriesService;
+  late AuditService auditService;
+  late SalesRepository salesRepo;
+  late ItemRepository itemRepo;
+  late StockRepository stockRepo;
+  late DateTime currentClock;
+
+  const AppUser adminUser = AppUser(
+    id: 1,
+    username: 'admin',
+    fullName: 'Admin',
+    role: Role.admin,
+    mustChangePassword: false,
+  );
+  const AppUser ownerUser = AppUser(
+    id: 2,
+    username: 'owner',
+    fullName: 'Owner',
+    role: Role.owner,
+    mustChangePassword: false,
+  );
+  const AppUser staffUser = AppUser(
+    id: 3,
+    username: 'staff',
+    fullName: 'Staff',
+    role: Role.user,
+    mustChangePassword: false,
+  );
+
+  late ItemRow itemA;
+  late ItemRow itemB;
+  late ItemRow itemC;
+  late ItemRow itemD;
+  late PartyRow walkIn;
+  late PartyRow ravi;
+  late PartyRow meera;
+  late PartyRow keralaSupplies;
+
+  SalesService makeSalesService() => SalesService(
+    db,
+    stockService,
+    numberSeriesService,
+    auditService,
+    const TaxService(),
+    settingsService,
+    companyService,
+    clock: () => currentClock,
+  );
+
+  Future<void> seedUsers() async {
+    await db
+        .into(db.users)
+        .insert(
+          UsersCompanion.insert(
+            id: const Value<int>(1),
+            username: 'admin',
+            passwordHash: 'pbkdf2\$1\$AA==\$AA==',
+            fullName: 'Admin',
+            role: 'admin',
+            createdAt: '2026-12-17T10:00:00',
+          ),
+        );
+    await db
+        .into(db.users)
+        .insert(
+          UsersCompanion.insert(
+            id: const Value<int>(2),
+            username: 'owner',
+            passwordHash: 'pbkdf2\$1\$AA==\$AA==',
+            fullName: 'Owner',
+            role: 'owner',
+            createdAt: '2026-12-17T10:00:00',
+          ),
+        );
+    await db
+        .into(db.users)
+        .insert(
+          UsersCompanion.insert(
+            id: const Value<int>(3),
+            username: 'staff',
+            passwordHash: 'pbkdf2\$1\$AA==\$AA==',
+            fullName: 'Staff',
+            role: 'user',
+            createdAt: '2026-12-17T10:00:00',
+          ),
+        );
+  }
+
+  Future<void> seedCompany() async {
+    await companyService.save(
+      const CompanyRow(
+        id: 1,
+        name: 'Test Shop',
+        address: 'Kochi',
+        phone: '',
+        email: '',
+        gstin: '32AAAAA0000A1Z5',
+        stateCode: '32',
+        stateName: 'Kerala',
+        logoPath: null,
+        invoiceFooter: '',
+        appName: 'AXIAL',
+        appLogoPath: null,
+      ),
+    );
+  }
+
+  Future<void> seedFixtures() async {
+    await seedUsers();
+    await seedCompany();
+    itemA = await itemService.create(
+      const ItemInput(
+        name: 'T-A',
+        code: 'TA',
+        hsn: '1234',
+        unit: 'Nos',
+        purchasePrice: 5000,
+        sellingPrice: 10000,
+        mrp: 10000,
+        taxRateId: 3,
+        openingStockMilli: 10000,
+      ),
+    );
+    itemB = await itemService.create(
+      const ItemInput(
+        name: 'T-B',
+        code: 'TB',
+        hsn: '5678',
+        unit: 'Nos',
+        purchasePrice: 20000,
+        sellingPrice: 25050,
+        mrp: 25050,
+        taxRateId: 2,
+        openingStockMilli: 20000,
+      ),
+    );
+    itemC = await itemService.create(
+      const ItemInput(
+        name: 'T-C',
+        code: 'TC',
+        hsn: '9999',
+        unit: 'Nos',
+        purchasePrice: 500,
+        sellingPrice: 1000,
+        mrp: 1000,
+        taxRateId: 1,
+        openingStockMilli: 100000,
+      ),
+    );
+    itemD = await itemService.create(
+      const ItemInput(
+        name: 'T-D',
+        code: 'TD',
+        hsn: '5678',
+        unit: 'Kg',
+        purchasePrice: 4000,
+        sellingPrice: 9999,
+        mrp: 9999,
+        taxRateId: 2,
+        openingStockMilli: 12500,
+      ),
+    );
+    walkIn = await partyService.walkIn();
+    ravi = await partyService.create(
+      const PartyInput(type: 'customer', name: 'Ravi', stateCode: '32'),
+    );
+    meera = await partyService.create(
+      const PartyInput(
+        type: 'customer',
+        name: 'Meera Traders',
+        stateCode: '33',
+        gstin: '33AAAAA0000A1Z5',
+      ),
+    );
+    keralaSupplies = await partyService.create(
+      const PartyInput(
+        type: 'supplier',
+        name: 'Kerala Supplies',
+        stateCode: '32',
+        gstin: '32BBBBB1111B1Z6',
+      ),
+    );
+  }
+
+  setUp(() {
+    currentClock = DateTime(2026, 12, 17, 11, 0);
+    db = AppDatabase(NativeDatabase.memory());
+    final SettingsRepository settingsRepo = SettingsRepository(db);
+    final CompanyRepository companyRepo = CompanyRepository(db);
+    final TaxRateRepository taxRepo = TaxRateRepository(db);
+    final PartyRepository partyRepo = PartyRepository(db);
+    final NumberSeriesRepository seriesRepo = NumberSeriesRepository(db);
+    itemRepo = ItemRepository(db);
+    stockRepo = StockRepository(db);
+    salesRepo = SalesRepository(db);
+    auditService = AuditService(db, currentUserId: () => Session.current?.id);
+    settingsService = SettingsService(db, settingsRepo, auditService);
+    companyService = CompanyService(db, companyRepo, auditService);
+    stockService = StockService(
+      db,
+      itemRepo,
+      stockRepo,
+      auditService,
+      clock: () => currentClock,
+    );
+    itemService = ItemService(
+      db,
+      itemRepo,
+      taxRepo,
+      stockService,
+      auditService,
+      clock: () => currentClock,
+    );
+    partyService = PartyService(db, partyRepo, companyRepo, auditService);
+    numberSeriesService = NumberSeriesService(db, seriesRepo, settingsRepo);
+    Session.current = adminUser;
+  });
+
+  tearDown(() async {
+    Session.current = null;
+    await db.close();
+  });
+
+  test('preview equals create, reduces stock, writes movement and sequential numbers', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesDraft draft1 = SalesDraft(
+      date: currentClock,
+      partyId: ravi.id,
+      lines: <SalesLineInput>[
+        SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+      ],
+      paymentMode: 'upi',
+      notes: 'Counter sale',
+    );
+
+    final SalesPreview preview = await salesService.preview(draft1);
+    expect(preview.totals.taxableTotal, 20000);
+    expect(preview.totals.cgst, 1800);
+    expect(preview.totals.sgst, 1800);
+    expect(preview.totals.igst, 0);
+    expect(preview.totals.grandTotal, 23600);
+    // Preview performs no writes and allocates no numbers.
+    expect(await salesRepo.latestActiveDate(), isNull);
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 10000);
+
+    final SalesInvoiceRow inv1 = await salesService.create(draft1);
+    expect(inv1.invoiceNo, 'INV/2026-27/0001');
+    expect(inv1.subtotal, preview.totals.subtotal);
+    expect(inv1.discountTotal, preview.totals.discountTotal);
+    expect(inv1.taxableTotal, preview.totals.taxableTotal);
+    expect(inv1.cgstTotal, preview.totals.cgst);
+    expect(inv1.sgstTotal, preview.totals.sgst);
+    expect(inv1.igstTotal, preview.totals.igst);
+    expect(inv1.roundOff, preview.totals.roundOff);
+    expect(inv1.grandTotal, preview.totals.grandTotal);
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 8000);
+
+    final List<SalesInvoiceItemRow> lines1 = await salesRepo.findLines(inv1.id);
+    expect(lines1, hasLength(1));
+    expect(lines1.first.costPrice, 5000);
+    expect(lines1.first.taxPercentX100, 1800);
+
+    final List<StockMovementRow> moves = await stockRepo.listChronological(
+      itemA.id,
+    );
+    expect(moves.last.refType, 'sale');
+    expect(moves.last.refId, inv1.id);
+    expect(moves.last.qtyOutMilli, 2000);
+    expect(moves.last.note, 'INV/2026-27/0001');
+
+    final SalesInvoiceRow inv2 = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: walkIn.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemC.id, qtyMilli: 1000, rate: 1000),
+        ],
+      ),
+    );
+    expect(inv2.invoiceNo, 'INV/2026-27/0002');
+  });
+
+  test('other-state customer receives IGST only', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow inv = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: meera.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 2000, rate: 10000),
+        ],
+      ),
+    );
+    expect(inv.cgstTotal, 0);
+    expect(inv.sgstTotal, 0);
+    expect(inv.igstTotal, 3600);
+    expect(inv.grandTotal, 23600);
+  });
+
+  test('stock shortage on second line or duplicate item lines rolls back stock and number', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    // First line uses valid T-B (20000 available), second line asks 11000 of T-A (10000 available).
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemB.id, qtyMilli: 2000, rate: 25050),
+            SalesLineInput(itemId: itemA.id, qtyMilli: 11000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotEnoughStock',
+        ),
+      ),
+    );
+    expect((await itemRepo.findById(itemB.id))!.stockQtyMilli, 20000);
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 10000);
+
+    // Duplicate item lines (6 + 6 > 10) also fail and keep INV/2026-27/0001 unused.
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 6000, rate: 10000),
+            SalesLineInput(itemId: itemA.id, qtyMilli: 6000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotEnoughStock',
+        ),
+      ),
+    );
+
+    final SalesInvoiceRow valid = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+        ],
+      ),
+    );
+    expect(valid.invoiceNo, 'INV/2026-27/0001');
+  });
+
+  test('rejects missing company, inactive items/parties, supplier party, bad lines, payment, notes', () async {
+    final SalesService salesService = makeSalesService();
+
+    // No company row yet.
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: 1,
+          lines: const <SalesLineInput>[
+            SalesLineInput(itemId: 1, qtyMilli: 1000, rate: 1000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errCompanySetup',
+        ),
+      ),
+    );
+
+    await seedFixtures();
+
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: const <SalesLineInput>[],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNoLines',
+        ),
+      ),
+    );
+
+    final List<SalesLineInput> tooMany = List<SalesLineInput>.generate(
+      201,
+      (_) => SalesLineInput(itemId: itemC.id, qtyMilli: 1, rate: 1000),
+    );
+    await expectLater(
+      salesService.create(
+        SalesDraft(date: currentClock, partyId: ravi.id, lines: tooMany),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errTooManyLines',
+        ),
+      ),
+    );
+
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: keralaSupplies.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errPartyNotCustomer',
+        ),
+      ),
+    );
+
+    await itemService.setActive(itemD.id, false);
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemD.id, qtyMilli: 1000, rate: 9999),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errItemNotFound',
+        ),
+      ),
+    );
+
+    await partyService.setActive(meera.id, false);
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: meera.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errPartyNotFound',
+        ),
+      ),
+    );
+
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+          paymentMode: 'bitcoin',
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvalidPaymentMode',
+        ),
+      ),
+    );
+
+    await expectLater(
+      salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+          notes: 'N' * 501,
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotesTooLong',
+        ),
+      ),
+    );
+  });
+
+  test('settings prices_include_tax, round_off off, discount_mode amount, allow_negative_stock on', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    await settingsService.set('prices_include_tax', '1');
+    await settingsService.set('round_off', '0');
+    await settingsService.set('discount_mode', 'amount');
+    await settingsService.set('allow_negative_stock', '1');
+
+    // Selling 15 units of T-A (opening stock 10) succeeds with negative stock enabled,
+    // rate 11800 inclusive with 0 discount -> taxable 150000, tax 27000, total 177000;
+    // plus T-B qty 1 at 25050 inclusive, 50 paise discount -> net 25000.
+    final SalesInvoiceRow inv = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 15000, rate: 11800),
+          SalesLineInput(
+            itemId: itemD.id,
+            qtyMilli: 1000,
+            rate: 9999,
+            discountValue: 100,
+          ),
+        ],
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, -5000);
+    expect(inv.roundOff, 0);
+    expect(inv.discountTotal, 100);
+  });
+
+  test(
+    'date rules per role and clock guard with and without confirmation',
+    () async {
+      await seedFixtures();
+      final SalesService salesService = makeSalesService();
+
+      // Future date rejected for all roles.
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: currentClock.add(const Duration(days: 1)),
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errFutureDate',
+          ),
+        ),
+      );
+
+      // Admin allows first day of previous FY (2025-04-01) and rejects 2025-03-31.
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: DateTime(2025, 3, 31),
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errBackdate',
+          ),
+        ),
+      );
+      final SalesInvoiceRow prevFy = await salesService.create(
+        SalesDraft(
+          date: DateTime(2025, 4, 1),
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      );
+      expect(prevFy.invoiceNo, 'INV/2025-26/0001');
+
+      // User role cannot backdate even 1 day.
+      Session.current = staffUser;
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: currentClock.subtract(const Duration(days: 1)),
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errBackdate',
+          ),
+        ),
+      );
+
+      // Save today (2026-12-17), then move clock backwards to 2026-12-10 -> clock guard triggers.
+      await salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+      );
+      currentClock = DateTime(2026, 12, 10);
+
+      // User blocked even with confirmClockWarning: true.
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: currentClock,
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+          confirmClockWarning: true,
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errClockWrong',
+          ),
+        ),
+      );
+
+      // Admin/Owner blocked without confirm, allowed with confirmClockWarning: true.
+      Session.current = ownerUser;
+      await expectLater(
+        salesService.create(
+          SalesDraft(
+            date: currentClock,
+            partyId: ravi.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errClockWrong',
+          ),
+        ),
+      );
+      final SalesInvoiceRow confirmed = await salesService.create(
+        SalesDraft(
+          date: currentClock,
+          partyId: ravi.id,
+          lines: <SalesLineInput>[
+            SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          ],
+        ),
+        confirmClockWarning: true,
+      );
+      expect(confirmed.invoiceNo, 'INV/2026-27/0002');
+    },
+  );
+}

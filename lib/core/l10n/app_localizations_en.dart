@@ -652,6 +652,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errAmountTooHigh => 'Amount exceeds the maximum allowed limit.';
 
   @override
+  String get errTooManyLines => 'At most 200 items can be added to a document.';
+
+  @override
+  String get errPartyNotCustomer => 'Selected party is not a customer.';
+
+  @override
+  String get errInvalidPaymentMode => 'Select a valid payment mode.';
+
+  @override
+  String get errNotesTooLong => 'Notes must be at most 500 characters.';
+
+  @override
+  String get errReasonRequired => 'A reason (1 to 200 characters) is required.';
+
+  @override
+  String get errDateOtherYear =>
+      'Edited document date must be in the same financial year.';
+
+  @override
+  String get errInvoiceNotFound => 'Invoice not found.';
+
+  @override
   String get addItem => 'Add Item';
 
   @override

@@ -1298,6 +1298,48 @@ abstract class AppLocalizations {
   /// **'Amount exceeds the maximum allowed limit.'**
   String get errAmountTooHigh;
 
+  /// No description provided for @errTooManyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 200 items can be added to a document.'**
+  String get errTooManyLines;
+
+  /// No description provided for @errPartyNotCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected party is not a customer.'**
+  String get errPartyNotCustomer;
+
+  /// No description provided for @errInvalidPaymentMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid payment mode.'**
+  String get errInvalidPaymentMode;
+
+  /// No description provided for @errNotesTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes must be at most 500 characters.'**
+  String get errNotesTooLong;
+
+  /// No description provided for @errReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A reason (1 to 200 characters) is required.'**
+  String get errReasonRequired;
+
+  /// No description provided for @errDateOtherYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited document date must be in the same financial year.'**
+  String get errDateOtherYear;
+
+  /// No description provided for @errInvoiceNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice not found.'**
+  String get errInvoiceNotFound;
+
   /// No description provided for @addItem.
   ///
   /// In en, this message translates to:
