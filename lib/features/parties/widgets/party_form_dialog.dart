@@ -11,14 +11,14 @@ import '../../../services/company_service.dart';
 import '../../../services/party_service.dart';
 import 'party_form_fields.dart';
 
-/// Opens the dialog to create or edit a customer/supplier party; returns `true` when saved.
-Future<bool> showPartyFormDialog(
+/// Opens the dialog to create or edit a customer/supplier party; returns the saved [PartyRow] or `null`.
+Future<PartyRow?> showPartyFormDialog(
   BuildContext context,
   WidgetRef ref, {
   PartyRow? existing,
   String defaultType = 'customer',
 }) async {
-  final bool? saved = await showDialog<bool>(
+  return showDialog<PartyRow?>(
     context: context,
     builder: (BuildContext dialogContext) => _PartyFormDialog(
       ref: ref,
@@ -26,7 +26,6 @@ Future<bool> showPartyFormDialog(
       defaultType: defaultType,
     ),
   );
-  return saved ?? false;
 }
 
 class _PartyFormDialog extends StatefulWidget {
@@ -138,15 +137,13 @@ class _PartyFormDialogState extends State<_PartyFormDialog> {
         stateCode: _stateCode,
         gstin: _gstinController.text,
       );
-      if (_isEdit) {
-        await service.update(widget.existing!.id, input);
-      } else {
-        await service.create(input);
-      }
+      final PartyRow savedParty = _isEdit
+          ? await service.update(widget.existing!.id, input)
+          : await service.create(input);
       if (!mounted) {
         return;
       }
-      Navigator.of(context).pop(true);
+      Navigator.of(context).pop(savedParty);
     } on AppException catch (e) {
       if (mounted) {
         setState(() => _errorText = localizedMessage(l10n, e));
@@ -189,7 +186,7 @@ class _PartyFormDialogState extends State<_PartyFormDialog> {
       ),
       actions: <Widget>[
         TextButton(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+          onPressed: _saving ? null : () => Navigator.of(context).pop(null),
           child: Text(l10n.cancel),
         ),
         FilledButton(

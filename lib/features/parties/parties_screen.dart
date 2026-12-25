@@ -90,13 +90,13 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen>
   }
 
   Future<void> _onAddOrEdit({PartyRow? existing}) async {
-    final bool saved = await showPartyFormDialog(
+    final PartyRow? saved = await showPartyFormDialog(
       context,
       ref,
       existing: existing,
       defaultType: _activeTabType,
     );
-    if (!saved || !mounted) {
+    if (saved == null || !mounted) {
       return;
     }
     ScaffoldMessenger.of(context)
