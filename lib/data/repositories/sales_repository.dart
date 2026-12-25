@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../services/sales_models.dart';
 import '../database.dart';
 import '../providers.dart';
 
@@ -123,6 +124,80 @@ class SalesRepository {
         notes: Value<String>(notes),
       ),
     );
+  }
+
+  /// Queries sales invoices joined with customer metadata, ordered newest first.
+  Future<List<InvoiceListRow>> listInvoices({
+    String? from,
+    String? to,
+    String? search,
+    String? status,
+    int limit = 200,
+  }) async {
+    final StringBuffer sql = StringBuffer(
+      'SELECT si.*, p.name AS party_name, p.gstin AS party_gstin '
+      'FROM sales_invoices si '
+      'INNER JOIN parties p ON p.id = si.party_id '
+      'WHERE 1 = 1',
+    );
+    final List<Variable<Object>> vars = <Variable<Object>>[];
+
+    final String? trimmedFrom = from?.trim();
+    if (trimmedFrom != null && trimmedFrom.isNotEmpty) {
+      sql.write(' AND si.invoice_date >= ?');
+      vars.add(Variable<String>(trimmedFrom));
+    }
+    final String? trimmedTo = to?.trim();
+    if (trimmedTo != null && trimmedTo.isNotEmpty) {
+      sql.write(' AND si.invoice_date <= ?');
+      vars.add(Variable<String>(trimmedTo));
+    }
+    final String? trimmedStatus = status?.trim();
+    if (trimmedStatus != null && trimmedStatus.isNotEmpty) {
+      sql.write(' AND si.status = ?');
+      vars.add(Variable<String>(trimmedStatus));
+    }
+    final String? trimmedSearch = search?.trim();
+    if (trimmedSearch != null && trimmedSearch.isNotEmpty) {
+      final String pattern = '%${_escapeLike(trimmedSearch.toLowerCase())}%';
+      sql.write(
+        r" AND (LOWER(si.invoice_no) LIKE ? ESCAPE '\' "
+        r"OR LOWER(p.name) LIKE ? ESCAPE '\')",
+      );
+      vars.add(Variable<String>(pattern));
+      vars.add(Variable<String>(pattern));
+    }
+
+    sql.write(' ORDER BY si.invoice_date DESC, si.id DESC LIMIT ?');
+    vars.add(Variable<int>(limit));
+
+    final List<QueryRow> rows = await _db
+        .customSelect(
+          sql.toString(),
+          variables: vars,
+          readsFrom: <ResultSetImplementation<dynamic, dynamic>>{
+            _db.salesInvoices,
+            _db.parties,
+          },
+        )
+        .get();
+
+    return rows
+        .map(
+          (QueryRow r) => InvoiceListRow(
+            invoice: _db.salesInvoices.map(r.data),
+            partyName: r.read<String>('party_name'),
+            partyGstin: r.read<String>('party_gstin'),
+          ),
+        )
+        .toList();
+  }
+
+  static String _escapeLike(String input) {
+    return input
+        .replaceAll(r'\', r'\\')
+        .replaceAll('%', r'\%')
+        .replaceAll('_', r'\_');
   }
 }
 

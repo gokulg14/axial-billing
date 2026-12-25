@@ -981,4 +981,154 @@ void main() {
       ),
     );
   });
+
+  test('get returns InvoiceDetail, handles multi-item invoice, and rejects missing invoice', () async {
+    await seedFixtures();
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow created = await salesService.create(
+      SalesDraft(
+        date: currentClock,
+        partyId: ravi.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+          SalesLineInput(itemId: itemB.id, qtyMilli: 2000, rate: 25050),
+          SalesLineInput(itemId: itemC.id, qtyMilli: 3000, rate: 1000),
+          SalesLineInput(itemId: itemD.id, qtyMilli: 1500, rate: 9999),
+        ],
+        notes: 'Multi-item',
+      ),
+    );
+
+    final InvoiceDetail detail = await salesService.get(created.id);
+    expect(detail.invoice.id, created.id);
+    expect(detail.party.id, ravi.id);
+    expect(detail.lines, hasLength(4));
+    expect(detail.lines[0].itemName, 'T-A');
+    expect(detail.lines[1].itemName, 'T-B');
+    expect(detail.lines[2].itemName, 'T-C');
+    expect(detail.lines[3].itemName, 'T-D');
+
+    await expectLater(
+      salesService.get(99999),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceNotFound',
+        ),
+      ),
+    );
+
+    // User role has viewSalesRegister.
+    Session.current = staffUser;
+    expect(
+      (await salesService.get(created.id)).invoice.invoiceNo,
+      'INV/2026-27/0001',
+    );
+
+    Session.current = null;
+    await expectLater(
+      salesService.get(created.id),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
+  });
+
+  test('list filters by date range, status, LIKE-escaped search, order, and joins party metadata', () async {
+    await seedFixtures();
+    final PartyRow pctCust = await partyService.create(
+      const PartyInput(type: 'customer', name: '50% Mart', stateCode: '32'),
+    );
+    final PartyRow decCust = await partyService.create(
+      const PartyInput(type: 'customer', name: '500 Store', stateCode: '32'),
+    );
+    final SalesService salesService = makeSalesService();
+
+    final SalesInvoiceRow older = await salesService.create(
+      SalesDraft(
+        date: DateTime(2026, 12, 10),
+        partyId: pctCust.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 10000),
+        ],
+      ),
+    );
+    final SalesInvoiceRow middle = await salesService.create(
+      SalesDraft(
+        date: DateTime(2026, 12, 15),
+        partyId: meera.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemB.id, qtyMilli: 1000, rate: 25050),
+        ],
+      ),
+    );
+    final SalesInvoiceRow newest = await salesService.create(
+      SalesDraft(
+        date: DateTime(2026, 12, 17),
+        partyId: decCust.id,
+        lines: <SalesLineInput>[
+          SalesLineInput(itemId: itemC.id, qtyMilli: 1000, rate: 1000),
+        ],
+      ),
+    );
+    await salesService.cancel(middle.id, 'Customer cancelled');
+
+    // Default order: newest first (date desc, id desc).
+    Session.current = staffUser;
+    final List<InvoiceListRow> all = await salesService.list();
+    expect(all.map((InvoiceListRow r) => r.invoice.id).toList(), <int>[
+      newest.id,
+      middle.id,
+      older.id,
+    ]);
+    expect(all[1].partyName, 'Meera Traders');
+    expect(all[1].partyGstin, '33AAAAA0000A1Z5');
+
+    // Date range filter (inclusive).
+    final List<InvoiceListRow> ranged = await salesService.list(
+      from: '2026-12-15',
+      to: '2026-12-15',
+    );
+    expect(ranged.map((InvoiceListRow r) => r.invoice.id).toList(), <int>[
+      middle.id,
+    ]);
+
+    // Status filter.
+    expect(
+      (await salesService.list(status: 'cancelled'))
+          .map((InvoiceListRow r) => r.invoice.id),
+      <int>[middle.id],
+    );
+    expect(
+      (await salesService.list(status: 'active'))
+          .map((InvoiceListRow r) => r.invoice.id),
+      <int>[newest.id, older.id],
+    );
+
+    // Search by customer name and invoice number, plus LIKE escaping for '50%'.
+    expect(
+      (await salesService.list(search: 'meera'))
+          .map((InvoiceListRow r) => r.invoice.id),
+      <int>[middle.id],
+    );
+    expect(
+      (await salesService.list(search: '0003'))
+          .map((InvoiceListRow r) => r.invoice.id),
+      <int>[newest.id],
+    );
+    expect(
+      (await salesService.list(search: '50%'))
+          .map((InvoiceListRow r) => r.invoice.id),
+      <int>[older.id],
+    );
+
+    // Limit works cleanly.
+    expect(await salesService.list(limit: 2), hasLength(2));
+  });
 }

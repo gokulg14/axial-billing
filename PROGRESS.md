@@ -30,9 +30,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M5 S1 `divRoundHalfUp` (`lib/core/utils/money.dart`), `DiscountMode`/`LineInput`/`LineResult`/`InvoiceTotals` (`lib/services/tax_models.dart`), pure-Dart `TaxService` (`lib/services/tax_service.dart`), `errAmountTooHigh`, and 20 TDD unit tests
 - M5 S2 `SalesRepository`, `SalesService.preview` and `create`, `sales_models.dart`, `sales_validation.dart`, `taxServiceProvider`/`salesServiceProvider`, M5 ARB error keys, and tests
 - M5 S3 `SalesService.update` and `cancel` (`sales_preparation.dart` extraction, stock reversal/re-apply inside transaction, same-FY edit rule, reason validation & note append, audit JSON, rollback tests)
+- M5 S4 `SalesService.get` and `list` (`SalesRepository.listInvoices` JOIN with `parties`, LIKE-escaped search, date/status filters, newest-first order, permission & multi-line tests)
 
 ## Current
-- M5 S3 complete; next is M5 S4 SalesService.get and list
+- M5 Part A & B (Steps 1-4: `TaxService` & `SalesService`) complete; next is M5b (Steps 5-8: UI & `SalesDraftNotifier`)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -61,6 +62,9 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
   - `SearchField<T>` (`lib/widgets/search_field.dart`): `search`, `itemBuilder`, `onSelected`, `exactMatch`, `onNotFound`, `hint`, `autofocus`, `SearchFieldState.focus()`; scanner-speed auto-detect is deferred to M8.
 - Item validation rules (`lib/core/constants/item_validation.dart`): `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00); `kMaxItemQtyMilli = 9999999999`; `validateItemHsn` allows empty HSN only at `0%` tax and otherwise requires `4`, `6`, or `8` digits (invalid non-empty HSN is rejected at `0%` as well).
 - AX barcode auto-numbering (`ItemService.generateBarcode` / `ItemRepository.maxAxBarcodeNumber`): computes `max + 1` across `^AX[0-9]{8}$` (including inactive items) inside the item creation transaction.
+- `divRoundHalfUp(int numerator, int denominator)` (`lib/core/utils/money.dart`): exact integer half-up division for non-negative numerators and positive denominators.
+- `TaxService` (`lib/services/tax_service.dart`) is pure Dart (`tax_models.dart`: `DiscountMode`, `LineInput`, `LineResult`, `InvoiceTotals`); `taxServiceProvider` and `salesServiceProvider` are in `lib/services/sales_providers.dart` (re-exported by `sales_service.dart`).
+- `SalesService` (`lib/services/sales_service.dart`) takes `(db, StockService, NumberSeriesService, AuditService, TaxService, SettingsService, CompanyService, {salesRepo, itemRepo, partyRepo, taxRateRepo, clock})` — `preview()` returns `SalesPreview(lines, totals)` without clock guard or stock writes; `create()` / `update()` return `SalesInvoiceRow`; `get()` returns `InvoiceDetail`; `list()` returns `List<InvoiceListRow>`; preparation/stock-reversal helpers live in `lib/services/sales_preparation.dart` and `lib/services/sales_validation.dart`.
 - 10,000-item search benchmark on in-memory SQLite after warm-up: name `8 ms`, code `8 ms`, barcode `7 ms` (well under `300 ms`).
 
 ### Resolved Package Versions
@@ -97,6 +101,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - `NumberSeriesService.next(String docType, DateTime date)` takes no `Transaction` parameter (per AI Guide section 1) and uses `_db.transaction` savepoints; `CompanyService.copyLogo(File picked, Directory assetsDir, {required String kind})` takes explicit `assetsDir` and `kind` (`'company'` or `'app'`) for test isolation.
 - Existing M2 widget tests (`test/widgets/app_shell_test.dart`) seed a company row when testing post-setup `AppShell` routes, because M3 routes incomplete-company Admin/Owner logins to `/setup`.
 - `StockService.applyMovement(...)` takes no `Transaction` parameter (AI Guide section 1); `ItemService.movements(int itemId)` returns `List<StockMovementEntry>` (`movement` + computed `balanceMilli`) instead of bare `StockMovementRow`; `PartyService.findByPhone(String phone, {int? excludeId})` includes an optional `excludeId` and normalizes `+91`/`0` prefixes; `SearchField<T>` defers barcode scanner-speed heuristics to M8.
+- `SalesService.preview` returns `SalesPreview` (both line results and `InvoiceTotals`), `create`/`update` return `SalesInvoiceRow`, `list` returns `List<InvoiceListRow>` (ordered newest first with `limit = 200`, leaving the default current-month date range to the M5b UI filter), and `NumberSeriesService.next` omits the `tx` parameter per AI Guide section 1.
 
 ## Known issues
 - none yet
