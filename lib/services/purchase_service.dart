@@ -158,6 +158,89 @@ class PurchaseService {
     return created;
   }
 
+  /// Edits an active purchase in place without modifying item purchase prices.
+  /// Needs [Permission.editCancelPurchase].
+  Future<PurchaseInvoiceRow> update(
+    int id,
+    PurchaseDraft draft, {
+    bool confirmClockWarning = false,
+  }) async {
+    Session.requirePermission(Permission.editCancelPurchase);
+    final AppUser actor = Session.requireUser();
+    final PurchaseInvoiceRow existing = await requireActivePurchase(
+      _purchases,
+      id,
+    );
+    final List<PurchaseInvoiceItemRow> oldLines = await _purchases.findLines(
+      id,
+    );
+
+    final PreparedPurchase prepared = await _prepare(draft, actor: actor);
+    validateSameDocumentFy(existing.invoiceDate, prepared.draftDate);
+    checkDocumentClockGuard(
+      latestActiveDateIso: await _purchases.latestActiveDate(),
+      today: _clock(),
+      actor: actor,
+      confirmClockWarning: confirmClockWarning,
+    );
+
+    final bool allowNegative = await _settings.getBool('allow_negative_stock');
+    final String dateIso = isoDate(prepared.draftDate);
+    final String reverseDateIso = isoDate(dateOnly(_clock()));
+    final Set<int> touchedItemIds = <int>{
+      for (final PurchaseInvoiceItemRow l in oldLines) l.itemId,
+      for (final PreparedPurchaseLine l in prepared.lines) l.item.id,
+    };
+
+    final PurchaseInvoiceRow updated = await _db.transaction(() async {
+      await reversePurchaseStock(
+        stockService: _stock,
+        purchaseId: id,
+        lines: oldLines,
+        dateIso: reverseDateIso,
+        note: 'Edit ${existing.entryNo}',
+        allowNegative: true,
+      );
+      await _purchases.deleteLinesByPurchaseId(id);
+
+      final List<PurchaseInvoiceItemRow> newLines =
+          await insertPurchaseLinesAndApplyStock(
+            purchaseRepo: _purchases,
+            stockService: _stock,
+            purchaseId: id,
+            entryNo: existing.entryNo,
+            dateIso: dateIso,
+            lines: prepared.lines,
+            allowNegative: true,
+          );
+
+      await verifyPurchaseEditFinalStock(
+        itemRepo: _items,
+        touchedItemIds: touchedItemIds,
+        allowNegativeStock: allowNegative,
+      );
+
+      final PurchaseInvoiceRow nextHeader = await updatePreparedPurchaseHeader(
+        purchaseRepo: _purchases,
+        purchaseId: id,
+        dateIso: dateIso,
+        prepared: prepared,
+      );
+
+      await _audit.log(
+        'purchase_updated',
+        'purchase_invoices',
+        id,
+        oldJson: jsonEncode(purchaseAuditMap(existing, oldLines)),
+        newJson: jsonEncode(purchaseAuditMap(nextHeader, newLines)),
+      );
+      return nextHeader;
+    });
+
+    AppLogger.info('purchases', 'Purchase updated id=$id');
+    return updated;
+  }
+
   /// Cancels an active purchase, reverses stock (unless already sold), and records [reason].
   /// Needs [Permission.editCancelPurchase].
   Future<void> cancel(int id, String reason) async {

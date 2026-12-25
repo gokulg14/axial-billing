@@ -801,4 +801,164 @@ void main() {
     expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, -2000);
     expect((await purchaseRepo.findById(p1.id))!.status, 'cancelled');
   });
+
+  test('edit 5 to 8 raises stock +3, keeps entry no, writes old/new audit JSON, and never changes item prices', () async {
+    await seedFixtures();
+    final PurchaseService service = makePurchaseService();
+
+    final PurchaseInvoiceRow created = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'ED-1',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 5000, rate: 5000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 15000);
+    expect((await itemRepo.findById(itemA.id))!.purchasePrice, 4000);
+
+    final PurchaseInvoiceRow updated = await service.update(
+      created.id,
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: tnSupplier.id,
+        supplierInvoiceNo: 'ED-1-REV',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 8000, rate: 6000),
+        ],
+        updateItemPrices: true, // Ignored on edit!
+        notes: 'Updated qty',
+      ),
+    );
+    expect(updated.entryNo, 'PUR/2026-27/0001');
+    expect(updated.createdBy, created.createdBy);
+    expect(updated.createdAt, created.createdAt);
+    expect(updated.igstTotal, 8640);
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 18000);
+    // Editing never changes item purchase prices even when updateItemPrices is true.
+    expect((await itemRepo.findById(itemA.id))!.purchasePrice, 4000);
+
+    final AuditLogRow editAudit = (await db.select(db.auditLog).get())
+        .lastWhere((AuditLogRow l) => l.action == 'purchase_updated');
+    expect(jsonDecode(editAudit.oldJson!), containsPair('grand_total', 29500));
+    expect(jsonDecode(editAudit.newJson!), containsPair('grand_total', 56600));
+  });
+
+  test('edit to 1 when stock would go negative fails completely, and edit to another FY or cancelled purchase fails', () async {
+    await seedFixtures();
+    final PurchaseService service = makePurchaseService();
+
+    // T-A opening 10 + purchase 5 = 15. Sell 13 -> remaining stock 2.
+    // Reversing old 5 temporarily hits -3, editing to 4 ends at +1 (allowed!), editing to 1 ends at -2 (fails!).
+    final PurchaseInvoiceRow pur = await service.create(
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'ED-STK',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 5000, rate: 5000),
+        ],
+        updateItemPrices: false,
+      ),
+    );
+    await stockService.applyMovement(
+      itemId: itemA.id,
+      date: '2026-12-17',
+      qtyOutMilli: 13000,
+      refType: 'sale',
+      refId: 50,
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 2000);
+
+    // Edit 5 -> 4 succeeds because final stock = 2 - 5 + 4 = +1 (even though midpoint was -3).
+    await service.update(
+      pur.id,
+      PurchaseDraft(
+        date: currentClock,
+        supplierId: keralaSupplies.id,
+        supplierInvoiceNo: 'ED-STK',
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 4000, rate: 5000),
+        ],
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 1000);
+
+    // Edit 4 -> 1 would leave 1 - 4 + 1 = -2 -> fails completely with errEditStockSold and rolls back!
+    await expectLater(
+      service.update(
+        pur.id,
+        PurchaseDraft(
+          date: currentClock,
+          supplierId: keralaSupplies.id,
+          supplierInvoiceNo: 'ED-FAIL',
+          lines: <PurchaseLineInput>[
+            PurchaseLineInput(itemId: itemA.id, qtyMilli: 1000, rate: 5000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>()
+            .having((AppException e) => e.key, 'key', 'errEditStockSold')
+            .having((AppException e) => e.params['item'], 'item', 'T-A'),
+      ),
+    );
+    expect((await itemRepo.findById(itemA.id))!.stockQtyMilli, 1000);
+    expect((await purchaseRepo.findById(pur.id))!.supplierInvoiceNo, 'ED-STK');
+
+    // Other FY rejected.
+    await expectLater(
+      service.update(
+        pur.id,
+        PurchaseDraft(
+          date: DateTime(2026, 3, 31),
+          supplierId: keralaSupplies.id,
+          supplierInvoiceNo: 'ED-FY',
+          lines: <PurchaseLineInput>[
+            PurchaseLineInput(itemId: itemA.id, qtyMilli: 4000, rate: 5000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errDateOtherYear',
+        ),
+      ),
+    );
+
+    // Cancelled purchase cannot be edited.
+    await stockService.applyMovement(
+      itemId: itemA.id,
+      date: '2026-12-17',
+      qtyInMilli: 5000,
+      refType: 'adjust',
+      note: 'Restock',
+    );
+    await service.cancel(pur.id, 'Cancel before edit');
+    await expectLater(
+      service.update(
+        pur.id,
+        PurchaseDraft(
+          date: currentClock,
+          supplierId: keralaSupplies.id,
+          supplierInvoiceNo: 'ED-CAN',
+          lines: <PurchaseLineInput>[
+            PurchaseLineInput(itemId: itemA.id, qtyMilli: 4000, rate: 5000),
+          ],
+        ),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errInvoiceCancelled',
+        ),
+      ),
+    );
+  });
 }

@@ -63,6 +63,51 @@ class PurchaseRepository {
     )..where(($PurchaseInvoiceItemsTable t) => t.id.equals(id))).getSingle();
   }
 
+  /// Deletes all line items belonging to [purchaseId] (used during in-place edit).
+  Future<void> deleteLinesByPurchaseId(int purchaseId) {
+    return (_db.delete(_db.purchaseInvoiceItems)..where(
+          ($PurchaseInvoiceItemsTable t) => t.purchaseId.equals(purchaseId),
+        ))
+        .go();
+  }
+
+  /// Updates an active purchase invoice header (`entryNo`, `createdBy`, `createdAt`, `status` preserved).
+  Future<PurchaseInvoiceRow> updatePurchase(
+    int id, {
+    required int supplierId,
+    required String supplierInvoiceNo,
+    required String invoiceDate,
+    required int subtotal,
+    required int discountTotal,
+    required int taxableTotal,
+    required int cgstTotal,
+    required int sgstTotal,
+    required int igstTotal,
+    required int roundOff,
+    required int grandTotal,
+    required String notes,
+  }) async {
+    await (_db.update(
+      _db.purchaseInvoices,
+    )..where(($PurchaseInvoicesTable t) => t.id.equals(id))).write(
+      PurchaseInvoicesCompanion(
+        supplierId: Value<int>(supplierId),
+        supplierInvoiceNo: Value<String>(supplierInvoiceNo),
+        invoiceDate: Value<String>(invoiceDate),
+        subtotal: Value<int>(subtotal),
+        discountTotal: Value<int>(discountTotal),
+        taxableTotal: Value<int>(taxableTotal),
+        cgstTotal: Value<int>(cgstTotal),
+        sgstTotal: Value<int>(sgstTotal),
+        igstTotal: Value<int>(igstTotal),
+        roundOff: Value<int>(roundOff),
+        grandTotal: Value<int>(grandTotal),
+        notes: Value<String>(notes),
+      ),
+    );
+    return (await findById(id))!;
+  }
+
   /// Marks a purchase as `cancelled`, keeping its entry number and lines intact.
   Future<void> markCancelled(
     int id, {

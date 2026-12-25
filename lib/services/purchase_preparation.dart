@@ -172,6 +172,7 @@ Future<List<PurchaseInvoiceItemRow>> insertPurchaseLinesAndApplyStock({
   required String entryNo,
   required String dateIso,
   required List<PreparedPurchaseLine> lines,
+  bool allowNegative = false,
 }) async {
   final List<PurchaseInvoiceItemRow> inserted = <PurchaseInvoiceItemRow>[];
   for (final PreparedPurchaseLine line in lines) {
@@ -202,6 +203,7 @@ Future<List<PurchaseInvoiceItemRow>> insertPurchaseLinesAndApplyStock({
       refType: 'purchase',
       refId: purchaseId,
       note: entryNo,
+      allowNegative: allowNegative,
     );
   }
   return inserted;
@@ -310,4 +312,50 @@ Future<void> reversePurchaseStock({
       allowNegative: allowNegative,
     );
   }
+}
+
+/// Verifies every item in [touchedItemIds] ends with non-negative stock unless
+/// [allowNegativeStock] is enabled, throwing `errEditStockSold` otherwise.
+Future<void> verifyPurchaseEditFinalStock({
+  required ItemRepository itemRepo,
+  required Set<int> touchedItemIds,
+  required bool allowNegativeStock,
+}) async {
+  if (allowNegativeStock) {
+    return;
+  }
+  for (final int itemId in touchedItemIds) {
+    final ItemRow? item = await itemRepo.findById(itemId);
+    if (item != null && item.stockQtyMilli < 0) {
+      throw AppException(
+        'Cannot save: stock of ${item.name} would go below zero.',
+        key: 'errEditStockSold',
+        params: <String, String>{'item': item.name},
+      );
+    }
+  }
+}
+
+/// Updates an existing purchase invoice header from [prepared].
+Future<PurchaseInvoiceRow> updatePreparedPurchaseHeader({
+  required PurchaseRepository purchaseRepo,
+  required int purchaseId,
+  required String dateIso,
+  required PreparedPurchase prepared,
+}) {
+  return purchaseRepo.updatePurchase(
+    purchaseId,
+    supplierId: prepared.supplier.id,
+    supplierInvoiceNo: prepared.supplierInvoiceNo,
+    invoiceDate: dateIso,
+    subtotal: prepared.totals.subtotal,
+    discountTotal: prepared.totals.discountTotal,
+    taxableTotal: prepared.totals.taxableTotal,
+    cgstTotal: prepared.totals.cgst,
+    sgstTotal: prepared.totals.sgst,
+    igstTotal: prepared.totals.igst,
+    roundOff: prepared.totals.roundOff,
+    grandTotal: prepared.totals.grandTotal,
+    notes: prepared.notes,
+  );
 }
