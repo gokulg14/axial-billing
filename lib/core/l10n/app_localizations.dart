@@ -1292,6 +1292,12 @@ abstract class AppLocalizations {
   /// **'Item code must be at most 30 characters.'**
   String get errInvalidItemCode;
 
+  /// No description provided for @errAmountTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount exceeds the maximum allowed limit.'**
+  String get errAmountTooHigh;
+
   /// No description provided for @addItem.
   ///
   /// In en, this message translates to:

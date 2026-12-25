@@ -27,9 +27,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M4 S6 `ItemsScreen`, `ItemFormDialog`, `AdjustStockDialog`, `StockHistoryDialog`, `/items` route, and widget tests (commit 8572462)
 - M4 S7 `PartiesScreen`, `PartyFormDialog` (Customers/Suppliers tabs, duplicate-phone confirmation, Walk-in protection, User add-only role), `/parties` route, and widget tests
 - M4 Task 0 verification: fixed `kMaxItemPricePaise = 1000000000` (₹1,00,00,000.00) per Product Rules section 4 and logged 10,000-item search timing in `test/services/item_service_test.dart`
+- M5 S1 `divRoundHalfUp` (`lib/core/utils/money.dart`), `DiscountMode`/`LineInput`/`LineResult`/`InvoiceTotals` (`lib/services/tax_models.dart`), pure-Dart `TaxService` (`lib/services/tax_service.dart`), `errAmountTooHigh`, and 20 TDD unit tests
 
 ## Current
-- M4 Items, Stock and Parties complete (`m4-done`); ready for M5
+- M5 S1 TaxService complete; next is M5 S2 SalesRepository and SalesService preview/create
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

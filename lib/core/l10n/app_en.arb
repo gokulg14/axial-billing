@@ -279,6 +279,7 @@
   "errBarcodeTooLong": "Barcode must be 1 to 40 characters.",
   "errPriceNegative": "Price cannot be negative.",
   "errInvalidItemCode": "Item code must be at most 30 characters.",
+  "errAmountTooHigh": "Amount exceeds the maximum allowed limit.",
   "addItem": "Add Item",
   "editItem": "Edit Item",
   "saveAndAddAnother": "Save & Add Another",

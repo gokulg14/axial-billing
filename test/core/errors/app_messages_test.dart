@@ -71,6 +71,7 @@ void main() {
           'errBarcodeTooLong': <String, String>{},
           'errPriceNegative': <String, String>{},
           'errInvalidItemCode': <String, String>{},
+          'errAmountTooHigh': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

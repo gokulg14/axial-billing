@@ -122,6 +122,8 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errPriceNegative;
     case 'errInvalidItemCode':
       return l10n.errInvalidItemCode;
+    case 'errAmountTooHigh':
+      return l10n.errAmountTooHigh;
     default:
       return e.message;
   }

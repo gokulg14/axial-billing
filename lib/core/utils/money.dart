@@ -49,6 +49,22 @@ int roundHalfUp(num value) {
   return value.round();
 }
 
+/// Divides non-negative [numerator] by positive [denominator], rounding halves up.
+int divRoundHalfUp(int numerator, int denominator) {
+  if (numerator < 0 || denominator <= 0) {
+    throw ArgumentError(
+      'divRoundHalfUp requires a non-negative numerator and positive denominator.',
+    );
+  }
+  final int quotient = numerator ~/ denominator;
+  final int remainder = numerator % denominator;
+  if (remainder == 0) {
+    return quotient;
+  }
+  final int halfUpThreshold = (denominator ~/ 2) + (denominator % 2);
+  return remainder >= halfUpThreshold ? quotient + 1 : quotient;
+}
+
 String _indianGroup(String digits) {
   if (digits.length <= 3) {
     return digits;

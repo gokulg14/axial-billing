@@ -649,6 +649,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errInvalidItemCode => 'Item code must be at most 30 characters.';
 
   @override
+  String get errAmountTooHigh => 'Amount exceeds the maximum allowed limit.';
+
+  @override
   String get addItem => 'Add Item';
 
   @override
