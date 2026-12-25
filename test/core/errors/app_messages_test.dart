@@ -79,6 +79,9 @@ void main() {
           'errReasonRequired': <String, String>{},
           'errDateOtherYear': <String, String>{},
           'errInvoiceNotFound': <String, String>{},
+          'errPartyNotSupplier': <String, String>{},
+          'errSupplierInvoiceRequired': <String, String>{},
+          'errEditStockSold': <String, String>{'item': 'Rice'},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

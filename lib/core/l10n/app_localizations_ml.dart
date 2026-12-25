@@ -995,4 +995,16 @@ class AppLocalizationsMl extends AppLocalizations {
   String salesStateBadge(String state) {
     return 'State: $state';
   }
+
+  @override
+  String get errPartyNotSupplier => 'Selected party is not a supplier.';
+
+  @override
+  String get errSupplierInvoiceRequired =>
+      'Supplier invoice number (1 to 30 characters) is required.';
+
+  @override
+  String errEditStockSold(String item) {
+    return 'Cannot save: stock of $item would go below zero.';
+  }
 }

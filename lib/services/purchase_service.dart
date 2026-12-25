@@ -1,0 +1,175 @@
+import 'dart:convert';
+
+import '../core/logging/app_logger.dart';
+import '../core/session/app_user.dart';
+import '../core/session/permission.dart';
+import '../core/session/session.dart';
+import '../core/utils/dates.dart';
+import '../data/database.dart';
+import '../data/repositories/item_repository.dart';
+import '../data/repositories/party_repository.dart';
+import '../data/repositories/purchase_repository.dart';
+import '../data/repositories/tax_rate_repository.dart';
+import 'audit_service.dart';
+import 'company_service.dart';
+import 'number_series_service.dart';
+import 'purchase_models.dart';
+import 'purchase_preparation.dart';
+import 'purchase_validation.dart';
+import 'settings_service.dart';
+import 'stock_service.dart';
+import 'tax_service.dart';
+
+export 'purchase_models.dart';
+export 'purchase_providers.dart';
+
+/// Manages purchase entry preview, creation, editing, cancellation, and lookup.
+class PurchaseService {
+  PurchaseService(
+    this._db,
+    this._stock,
+    this._numbers,
+    this._audit,
+    this._tax,
+    this._settings,
+    this._company, {
+    PurchaseRepository? purchaseRepo,
+    ItemRepository? itemRepo,
+    PartyRepository? partyRepo,
+    TaxRateRepository? taxRateRepo,
+    DateTime Function()? clock,
+  }) : _purchases = purchaseRepo ?? PurchaseRepository(_db),
+       _items = itemRepo ?? ItemRepository(_db),
+       _parties = partyRepo ?? PartyRepository(_db),
+       _taxRates = taxRateRepo ?? TaxRateRepository(_db),
+       _clock = clock ?? DateTime.now;
+
+  final AppDatabase _db;
+  final StockService _stock;
+  final NumberSeriesService _numbers;
+  final AuditService _audit;
+  final TaxService _tax;
+  final SettingsService _settings;
+  final CompanyService _company;
+  final PurchaseRepository _purchases;
+  final ItemRepository _items;
+  final PartyRepository _parties;
+  final TaxRateRepository _taxRates;
+  final DateTime Function() _clock;
+
+  /// Validates [draft] and computes GST line and invoice totals without writing.
+  /// Needs [Permission.createPurchase] (for User, only when `purchase_by_user` is 1)
+  /// or [Permission.viewPurchaseRegister].
+  Future<PurchasePreview> preview(PurchaseDraft draft) async {
+    final AppUser actor = Session.requireUser();
+    if (!actor.role.can(Permission.viewPurchaseRegister)) {
+      final bool purchaseByUser = await _settings.getBool('purchase_by_user');
+      Session.requirePermission(
+        Permission.createPurchase,
+        purchaseByUser: purchaseByUser,
+      );
+    }
+    final PreparedPurchase prepared = await _prepare(draft, actor: actor);
+    return PurchasePreview(
+      lines: prepared.lines.map((PreparedPurchaseLine l) => l.result).toList(),
+      totals: prepared.totals,
+    );
+  }
+
+  /// Creates an active purchase entry, raises stock, and optionally updates item costs.
+  /// Needs [Permission.createPurchase] (`purchase_by_user == 1` for User role).
+  Future<PurchaseInvoiceRow> create(
+    PurchaseDraft draft, {
+    bool confirmClockWarning = false,
+  }) async {
+    final AppUser actor = Session.requireUser();
+    final bool purchaseByUser = await _settings.getBool('purchase_by_user');
+    Session.requirePermission(
+      Permission.createPurchase,
+      purchaseByUser: purchaseByUser,
+    );
+
+    final PreparedPurchase prepared = await _prepare(draft, actor: actor);
+    checkDocumentClockGuard(
+      latestActiveDateIso: await _purchases.latestActiveDate(),
+      today: _clock(),
+      actor: actor,
+      confirmClockWarning: confirmClockWarning,
+    );
+
+    final String dateIso = isoDate(prepared.draftDate);
+    final PurchaseInvoiceRow created = await _db.transaction(() async {
+      final String entryNo = await _numbers.next(
+        'purchase',
+        prepared.draftDate,
+      );
+      final PurchaseInvoiceRow purchase = await _purchases.insertPurchase(
+        PurchaseInvoicesCompanion.insert(
+          entryNo: entryNo,
+          supplierId: prepared.supplier.id,
+          supplierInvoiceNo: prepared.supplierInvoiceNo,
+          invoiceDate: dateIso,
+          status: 'active',
+          subtotal: prepared.totals.subtotal,
+          discountTotal: prepared.totals.discountTotal,
+          taxableTotal: prepared.totals.taxableTotal,
+          cgstTotal: prepared.totals.cgst,
+          sgstTotal: prepared.totals.sgst,
+          igstTotal: prepared.totals.igst,
+          roundOff: prepared.totals.roundOff,
+          grandTotal: prepared.totals.grandTotal,
+          notes: prepared.notes,
+          createdBy: actor.id,
+          createdAt: isoTimestamp(_clock()),
+        ),
+      );
+
+      final List<PurchaseInvoiceItemRow> insertedLines =
+          await insertPurchaseLinesAndApplyStock(
+            purchaseRepo: _purchases,
+            stockService: _stock,
+            purchaseId: purchase.id,
+            entryNo: entryNo,
+            dateIso: dateIso,
+            lines: prepared.lines,
+          );
+
+      if (draft.updateItemPrices) {
+        await applyUpdatedItemCosts(
+          itemRepo: _items,
+          audit: _audit,
+          lines: prepared.lines,
+        );
+      }
+
+      await _audit.log(
+        'purchase_created',
+        'purchase_invoices',
+        purchase.id,
+        newJson: jsonEncode(purchaseAuditMap(purchase, insertedLines)),
+      );
+      return purchase;
+    });
+
+    AppLogger.info(
+      'purchases',
+      'Purchase created id=${created.id} lines=${prepared.lines.length}',
+    );
+    return created;
+  }
+
+  Future<PreparedPurchase> _prepare(
+    PurchaseDraft draft, {
+    required AppUser actor,
+  }) => preparePurchaseDraft(
+    draft,
+    actor: actor,
+    today: _clock(),
+    companyService: _company,
+    settingsService: _settings,
+    parties: _parties,
+    items: _items,
+    taxRates: _taxRates,
+    tax: _tax,
+  );
+}

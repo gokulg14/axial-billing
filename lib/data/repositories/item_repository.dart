@@ -134,6 +134,12 @@ class ItemRepository {
         .write(ItemsCompanion(stockQtyMilli: Value<int>(newStockQtyMilli)));
   }
 
+  /// Sets [id]'s `purchase_price` in paise.
+  Future<void> setPurchasePrice(int id, int newPurchasePrice) {
+    return (_db.update(_db.items)..where(($ItemsTable t) => t.id.equals(id)))
+        .write(ItemsCompanion(purchasePrice: Value<int>(newPurchasePrice)));
+  }
+
   /// Searches items by contains on name, prefix on code, and exact match on barcode.
   Future<List<ItemRow>> search(
     String text, {

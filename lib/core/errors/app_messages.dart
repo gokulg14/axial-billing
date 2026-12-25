@@ -138,6 +138,12 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errDateOtherYear;
     case 'errInvoiceNotFound':
       return l10n.errInvoiceNotFound;
+    case 'errPartyNotSupplier':
+      return l10n.errPartyNotSupplier;
+    case 'errSupplierInvoiceRequired':
+      return l10n.errSupplierInvoiceRequired;
+    case 'errEditStockSold':
+      return l10n.errEditStockSold(e.params['item'] ?? '');
     default:
       return e.message;
   }

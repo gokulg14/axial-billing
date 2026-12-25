@@ -375,5 +375,15 @@
         "type": "String"
       }
     }
+  },
+  "errPartyNotSupplier": "Selected party is not a supplier.",
+  "errSupplierInvoiceRequired": "Supplier invoice number (1 to 30 characters) is required.",
+  "errEditStockSold": "Cannot save: stock of {item} would go below zero.",
+  "@errEditStockSold": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
   }
 }

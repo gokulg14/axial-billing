@@ -1951,6 +1951,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'State: {state}'**
   String salesStateBadge(String state);
+
+  /// No description provided for @errPartyNotSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected party is not a supplier.'**
+  String get errPartyNotSupplier;
+
+  /// No description provided for @errSupplierInvoiceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier invoice number (1 to 30 characters) is required.'**
+  String get errSupplierInvoiceRequired;
+
+  /// No description provided for @errEditStockSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot save: stock of {item} would go below zero.'**
+  String errEditStockSold(String item);
 }
 
 class _AppLocalizationsDelegate
