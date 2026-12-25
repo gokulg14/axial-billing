@@ -8,6 +8,7 @@ import '../../features/auth/login_screen.dart';
 import '../../features/items/items_screen.dart';
 import '../../features/owner/owner_tools_screen.dart';
 import '../../features/parties/parties_screen.dart';
+import '../../features/purchases/purchase_entry_screen.dart';
 import '../../features/sales/sales_entry_screen.dart';
 import '../../features/sales/sales_list_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -81,8 +82,21 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         return '/dashboard';
       }
 
-      final bool purchaseByUser =
-          ref.read(purchaseByUserProvider).value ?? false;
+      final AsyncValue<bool> purchaseByUserAsync = ref.read(
+        purchaseByUserProvider,
+      );
+      if (purchaseByUserAsync.isLoading && path.startsWith('/purchases')) {
+        return null;
+      }
+      final bool purchaseByUser = purchaseByUserAsync.value ?? false;
+      if (path == '/purchases' &&
+          !user.role.can(Permission.viewPurchaseRegister) &&
+          user.role.can(
+            Permission.createPurchase,
+            purchaseByUser: purchaseByUser,
+          )) {
+        return '/purchases/new';
+      }
       if (!_isRouteAllowed(user, path, purchaseByUser)) {
         return '/not-allowed';
       }
@@ -142,8 +156,15 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/purchases/new',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.newPurchase,
+                const PurchaseEntryScreen(),
+          ),
+          GoRoute(
+            path: '/purchases/:id/edit',
+            builder: (BuildContext context, GoRouterState state) =>
+                PurchaseEntryScreen(
+                  editPurchaseId: int.tryParse(
+                    state.pathParameters['id'] ?? '',
+                  ),
                 ),
           ),
           GoRoute(
@@ -211,6 +232,9 @@ bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
       Permission.createPurchase,
       purchaseByUser: purchaseByUser,
     );
+  }
+  if (path.startsWith('/purchases/') && path.endsWith('/edit')) {
+    return user.role.can(Permission.editCancelPurchase);
   }
   if (path == '/settings' || path == '/setup') {
     return user.role.can(Permission.editSettings);
