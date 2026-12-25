@@ -1969,6 +1969,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cannot save: stock of {item} would go below zero.'**
   String errEditStockSold(String item);
+
+  /// No description provided for @purchasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchasesTitle;
+
+  /// No description provided for @purchasesNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Purchase'**
+  String get purchasesNewTitle;
+
+  /// No description provided for @purchasesNewBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'New Purchase'**
+  String get purchasesNewBtn;
+
+  /// No description provided for @purchasesEditingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Purchase {number}'**
+  String purchasesEditingTitle(String number);
+
+  /// No description provided for @purchasesEntryNoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry No'**
+  String get purchasesEntryNoLabel;
+
+  /// No description provided for @purchasesSupplierLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get purchasesSupplierLabel;
+
+  /// No description provided for @purchasesSupplierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplier by name or phone...'**
+  String get purchasesSupplierHint;
+
+  /// No description provided for @purchasesAddSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplier'**
+  String get purchasesAddSupplier;
+
+  /// No description provided for @purchasesSupplierInvNoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Invoice No'**
+  String get purchasesSupplierInvNoLabel;
+
+  /// No description provided for @purchasesSupplierInvNoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. INV-2026-042'**
+  String get purchasesSupplierInvNoHint;
+
+  /// No description provided for @purchasesItemSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode or search item by name / code...'**
+  String get purchasesItemSearchHint;
+
+  /// No description provided for @purchasesCostRateColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost rate'**
+  String get purchasesCostRateColumn;
+
+  /// No description provided for @purchasesCostLineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost: {amount}'**
+  String purchasesCostLineHint(String amount);
+
+  /// No description provided for @purchasesUpdateItemPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Update item purchase prices'**
+  String get purchasesUpdateItemPrices;
+
+  /// No description provided for @purchasesUpdateItemPricesEditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Item purchase prices are unchanged when editing.'**
+  String get purchasesUpdateItemPricesEditNote;
+
+  /// No description provided for @purchasesDuplicateSupplierInvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Supplier Invoice'**
+  String get purchasesDuplicateSupplierInvTitle;
+
+  /// No description provided for @purchasesDuplicateSupplierInvConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier invoice {number} was already entered for {supplier}. Save anyway?'**
+  String purchasesDuplicateSupplierInvConfirm(String number, String supplier);
+
+  /// No description provided for @purchasesClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Purchase?'**
+  String get purchasesClearTitle;
+
+  /// No description provided for @purchasesClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the current purchase lines and start over?'**
+  String get purchasesClearConfirm;
+
+  /// No description provided for @purchasesClockWarningConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer date is earlier than the latest saved purchase. Save anyway?'**
+  String get purchasesClockWarningConfirm;
+
+  /// No description provided for @purchasesListSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search entry no, supplier, or supplier invoice no...'**
+  String get purchasesListSearchHint;
+
+  /// No description provided for @purchasesCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Purchase'**
+  String get purchasesCancelTitle;
+
+  /// No description provided for @purchasesCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Purchase'**
+  String get purchasesCancelConfirm;
+
+  /// No description provided for @purchasesCancelledDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase cancelled.'**
+  String get purchasesCancelledDone;
+
+  /// No description provided for @purchasesDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Details'**
+  String get purchasesDetailTitle;
+
+  /// No description provided for @purchasesNoPurchasesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases found.'**
+  String get purchasesNoPurchasesFound;
+
+  /// No description provided for @purchasesListFooterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} purchases'**
+  String purchasesListFooterCount(String count);
+
+  /// No description provided for @purchasesSupplierNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching supplier found'**
+  String get purchasesSupplierNotFound;
 }
 
 class _AppLocalizationsDelegate

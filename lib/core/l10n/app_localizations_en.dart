@@ -1007,4 +1007,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String errEditStockSold(String item) {
     return 'Cannot save: stock of $item would go below zero.';
   }
+
+  @override
+  String get purchasesTitle => 'Purchases';
+
+  @override
+  String get purchasesNewTitle => 'New Purchase';
+
+  @override
+  String get purchasesNewBtn => 'New Purchase';
+
+  @override
+  String purchasesEditingTitle(String number) {
+    return 'Edit Purchase $number';
+  }
+
+  @override
+  String get purchasesEntryNoLabel => 'Entry No';
+
+  @override
+  String get purchasesSupplierLabel => 'Supplier';
+
+  @override
+  String get purchasesSupplierHint => 'Search supplier by name or phone...';
+
+  @override
+  String get purchasesAddSupplier => 'Add Supplier';
+
+  @override
+  String get purchasesSupplierInvNoLabel => 'Supplier Invoice No';
+
+  @override
+  String get purchasesSupplierInvNoHint => 'e.g. INV-2026-042';
+
+  @override
+  String get purchasesItemSearchHint =>
+      'Scan barcode or search item by name / code...';
+
+  @override
+  String get purchasesCostRateColumn => 'Cost rate';
+
+  @override
+  String purchasesCostLineHint(String amount) {
+    return 'Cost: $amount';
+  }
+
+  @override
+  String get purchasesUpdateItemPrices => 'Update item purchase prices';
+
+  @override
+  String get purchasesUpdateItemPricesEditNote =>
+      'Item purchase prices are unchanged when editing.';
+
+  @override
+  String get purchasesDuplicateSupplierInvTitle => 'Duplicate Supplier Invoice';
+
+  @override
+  String purchasesDuplicateSupplierInvConfirm(String number, String supplier) {
+    return 'Supplier invoice $number was already entered for $supplier. Save anyway?';
+  }
+
+  @override
+  String get purchasesClearTitle => 'Clear Purchase?';
+
+  @override
+  String get purchasesClearConfirm =>
+      'Discard the current purchase lines and start over?';
+
+  @override
+  String get purchasesClockWarningConfirm =>
+      'The computer date is earlier than the latest saved purchase. Save anyway?';
+
+  @override
+  String get purchasesListSearchHint =>
+      'Search entry no, supplier, or supplier invoice no...';
+
+  @override
+  String get purchasesCancelTitle => 'Cancel Purchase';
+
+  @override
+  String get purchasesCancelConfirm => 'Cancel Purchase';
+
+  @override
+  String get purchasesCancelledDone => 'Purchase cancelled.';
+
+  @override
+  String get purchasesDetailTitle => 'Purchase Details';
+
+  @override
+  String get purchasesNoPurchasesFound => 'No purchases found.';
+
+  @override
+  String purchasesListFooterCount(String count) {
+    return '$count purchases';
+  }
+
+  @override
+  String get purchasesSupplierNotFound => 'No matching supplier found';
 }

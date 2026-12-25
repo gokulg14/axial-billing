@@ -148,16 +148,30 @@ buildEditDraftLines(
 
 /// Converts stored paise discount into active UI unit (`percentX100` or `paise`).
 int storedDiscountForUi(SalesInvoiceItemRow line, DiscountMode discountMode) {
+  return computeStoredDiscountForUi(
+    qtyMilli: line.qtyMilli,
+    rate: line.rate,
+    discount: line.discount,
+    discountMode: discountMode,
+  );
+}
+
+/// Converts a stored [discount] in paise into UI unit (`percentX100` or `paise`) for [qtyMilli] @ [rate].
+int computeStoredDiscountForUi({
+  required int qtyMilli,
+  required int rate,
+  required int discount,
+  required DiscountMode discountMode,
+}) {
   if (discountMode == DiscountMode.amount) {
-    return line.discount;
+    return discount;
   }
   final BigInt gross =
-      (BigInt.from(line.qtyMilli) * BigInt.from(line.rate)) ~/
-      BigInt.from(1000);
-  if (gross <= BigInt.zero || line.discount <= 0) {
+      (BigInt.from(qtyMilli) * BigInt.from(rate)) ~/ BigInt.from(1000);
+  if (gross <= BigInt.zero || discount <= 0) {
     return 0;
   }
-  final BigInt num = BigInt.from(line.discount) * BigInt.from(10000);
+  final BigInt num = BigInt.from(discount) * BigInt.from(10000);
   final BigInt q = num ~/ gross;
   final BigInt r = num % gross;
   final BigInt pct = r * BigInt.two >= gross ? q + BigInt.one : q;

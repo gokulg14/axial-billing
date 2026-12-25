@@ -385,5 +385,64 @@
         "type": "String"
       }
     }
-  }
+  },
+  "purchasesTitle": "Purchases",
+  "purchasesNewTitle": "New Purchase",
+  "purchasesNewBtn": "New Purchase",
+  "purchasesEditingTitle": "Edit Purchase {number}",
+  "@purchasesEditingTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesEntryNoLabel": "Entry No",
+  "purchasesSupplierLabel": "Supplier",
+  "purchasesSupplierHint": "Search supplier by name or phone...",
+  "purchasesAddSupplier": "Add Supplier",
+  "purchasesSupplierInvNoLabel": "Supplier Invoice No",
+  "purchasesSupplierInvNoHint": "e.g. INV-2026-042",
+  "purchasesItemSearchHint": "Scan barcode or search item by name / code...",
+  "purchasesCostRateColumn": "Cost rate",
+  "purchasesCostLineHint": "Cost: {amount}",
+  "@purchasesCostLineHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesUpdateItemPrices": "Update item purchase prices",
+  "purchasesUpdateItemPricesEditNote": "Item purchase prices are unchanged when editing.",
+  "purchasesDuplicateSupplierInvTitle": "Duplicate Supplier Invoice",
+  "purchasesDuplicateSupplierInvConfirm": "Supplier invoice {number} was already entered for {supplier}. Save anyway?",
+  "@purchasesDuplicateSupplierInvConfirm": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesClearTitle": "Clear Purchase?",
+  "purchasesClearConfirm": "Discard the current purchase lines and start over?",
+  "purchasesClockWarningConfirm": "The computer date is earlier than the latest saved purchase. Save anyway?",
+  "purchasesListSearchHint": "Search entry no, supplier, or supplier invoice no...",
+  "purchasesCancelTitle": "Cancel Purchase",
+  "purchasesCancelConfirm": "Cancel Purchase",
+  "purchasesCancelledDone": "Purchase cancelled.",
+  "purchasesDetailTitle": "Purchase Details",
+  "purchasesNoPurchasesFound": "No purchases found.",
+  "purchasesListFooterCount": "{count} purchases",
+  "@purchasesListFooterCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesSupplierNotFound": "No matching supplier found"
 }

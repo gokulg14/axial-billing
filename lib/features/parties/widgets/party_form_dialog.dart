@@ -17,13 +17,14 @@ Future<PartyRow?> showPartyFormDialog(
   WidgetRef ref, {
   PartyRow? existing,
   String defaultType = 'customer',
+  String? initialType,
 }) async {
   return showDialog<PartyRow?>(
     context: context,
     builder: (BuildContext dialogContext) => _PartyFormDialog(
       ref: ref,
       existing: existing,
-      defaultType: defaultType,
+      defaultType: initialType ?? defaultType,
     ),
   );
 }

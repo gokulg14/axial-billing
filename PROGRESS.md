@@ -40,9 +40,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M6 S2 `PurchaseService.cancel` (`verifyPurchaseCancelStock` summing duplicate lines, `errCancelStockSold`, `allow_negative_stock` override, stock reversal, notes/audit, and tests)
 - M6 S3 `PurchaseService.update` (reverse old lines with `allowNegative: true`, final per-item stock check throwing `errEditStockSold`, same-FY check, price-immutable rule, audit JSON, and rollback tests)
 - M6 S4 `PurchaseService.get`, `list`, and `supplierInvoiceExists` (LIKE-escaped search across entry number/supplier name/supplier invoice number, case-insensitive active duplicate check with `exceptId`, full 3-role x 7-method permission tests)
+- M6 S5 Extracted shared `InvoiceTotalsPanel` and `showCancelDocumentDialog` (with `SalesTotalsPanel`/`CancelInvoiceDialog` delegating), added optional `initialType` on `showPartyFormDialog`, added `purchases*` ARB keys, implemented `PurchaseDraftState` and `PurchaseDraftNotifier`, and added notifier/widget tests
 
 ## Current
-- M6 S4 complete; starting M6 S5 (shared widget extraction & `PurchaseDraftNotifier`)
+- M6 S5 complete; starting M6 S6 (`PurchaseEntryScreen` and `/purchases/new` & `/purchases/:id/edit` routing)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
