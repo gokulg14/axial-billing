@@ -557,5 +557,27 @@
     }
   },
   "reportsEmptyState": "No records found for this date range.",
-  "reportsOpenBtn": "Open"
+  "reportsOpenBtn": "Open",
+  "dashboardTitle": "Dashboard",
+  "dashboardTodaySales": "Today sales",
+  "dashboardMonthSales": "Month sales",
+  "dashboardMonthPurchases": "Month purchases",
+  "dashboardGrossProfit": "Gross profit (month)",
+  "dashboardMargin": "Margin %",
+  "dashboardLowStockCount": "Low stock items",
+  "dashboardInvoicesCount": "{count} invoices",
+  "@dashboardInvoicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLast7Days": "Last 7 days sales",
+  "dashboardTopItems": "Top 5 items (this month)",
+  "dashboardLowStockList": "Low stock",
+  "dashboardOpenItems": "Open Items",
+  "dashboardRefresh": "Refresh",
+  "dashboardNoSalesYet": "No sales recorded this month.",
+  "dashboardAllStockOk": "All active items are above reorder level."
 }

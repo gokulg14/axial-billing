@@ -1244,4 +1244,51 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get reportsOpenBtn => 'Open';
+
+  @override
+  String get dashboardTitle => 'Dashboard';
+
+  @override
+  String get dashboardTodaySales => 'Today sales';
+
+  @override
+  String get dashboardMonthSales => 'Month sales';
+
+  @override
+  String get dashboardMonthPurchases => 'Month purchases';
+
+  @override
+  String get dashboardGrossProfit => 'Gross profit (month)';
+
+  @override
+  String get dashboardMargin => 'Margin %';
+
+  @override
+  String get dashboardLowStockCount => 'Low stock items';
+
+  @override
+  String dashboardInvoicesCount(String count) {
+    return '$count invoices';
+  }
+
+  @override
+  String get dashboardLast7Days => 'Last 7 days sales';
+
+  @override
+  String get dashboardTopItems => 'Top 5 items (this month)';
+
+  @override
+  String get dashboardLowStockList => 'Low stock';
+
+  @override
+  String get dashboardOpenItems => 'Open Items';
+
+  @override
+  String get dashboardRefresh => 'Refresh';
+
+  @override
+  String get dashboardNoSalesYet => 'No sales recorded this month.';
+
+  @override
+  String get dashboardAllStockOk => 'All active items are above reorder level.';
 }

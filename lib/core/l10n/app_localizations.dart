@@ -2401,6 +2401,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get reportsOpenBtn;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardTodaySales.
+  ///
+  /// In en, this message translates to:
+  /// **'Today sales'**
+  String get dashboardTodaySales;
+
+  /// No description provided for @dashboardMonthSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Month sales'**
+  String get dashboardMonthSales;
+
+  /// No description provided for @dashboardMonthPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Month purchases'**
+  String get dashboardMonthPurchases;
+
+  /// No description provided for @dashboardGrossProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross profit (month)'**
+  String get dashboardGrossProfit;
+
+  /// No description provided for @dashboardMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin %'**
+  String get dashboardMargin;
+
+  /// No description provided for @dashboardLowStockCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock items'**
+  String get dashboardLowStockCount;
+
+  /// No description provided for @dashboardInvoicesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} invoices'**
+  String dashboardInvoicesCount(String count);
+
+  /// No description provided for @dashboardLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days sales'**
+  String get dashboardLast7Days;
+
+  /// No description provided for @dashboardTopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 5 items (this month)'**
+  String get dashboardTopItems;
+
+  /// No description provided for @dashboardLowStockList.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get dashboardLowStockList;
+
+  /// No description provided for @dashboardOpenItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Items'**
+  String get dashboardOpenItems;
+
+  /// No description provided for @dashboardRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get dashboardRefresh;
+
+  /// No description provided for @dashboardNoSalesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales recorded this month.'**
+  String get dashboardNoSalesYet;
+
+  /// No description provided for @dashboardAllStockOk.
+  ///
+  /// In en, this message translates to:
+  /// **'All active items are above reorder level.'**
+  String get dashboardAllStockOk;
 }
 
 class _AppLocalizationsDelegate
