@@ -10,6 +10,9 @@ import '../../features/owner/owner_tools_screen.dart';
 import '../../features/parties/parties_screen.dart';
 import '../../features/purchases/purchase_entry_screen.dart';
 import '../../features/purchases/purchases_list_screen.dart';
+import '../../features/reports/providers/report_providers.dart';
+import '../../features/reports/report_screen.dart';
+import '../../features/reports/reports_hub_screen.dart';
 import '../../features/sales/sales_entry_screen.dart';
 import '../../features/sales/sales_list_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -21,6 +24,7 @@ import '../l10n/app_localizations.dart';
 import '../session/app_user.dart';
 import '../session/permission.dart';
 import '../session/session_provider.dart';
+import 'router_pages.dart';
 
 class _RouterRefreshNotifier extends ChangeNotifier {
   void refresh() => notifyListeners();
@@ -126,7 +130,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/dashboard',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
+                RouterPlaceholderPage(
                   title: (AppLocalizations l10n) => l10n.dashboard,
                 ),
           ),
@@ -179,9 +183,12 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/reports',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.reports,
-                ),
+                const ReportsHubScreen(),
+          ),
+          GoRoute(
+            path: '/reports/:id',
+            builder: (BuildContext context, GoRouterState state) =>
+                ReportScreen(reportId: state.pathParameters['id'] ?? ''),
           ),
           GoRoute(
             path: '/settings',
@@ -196,7 +203,9 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/backup',
             builder: (BuildContext context, GoRouterState state) =>
-                _PlaceholderPage(title: (AppLocalizations l10n) => l10n.backup),
+                RouterPlaceholderPage(
+                  title: (AppLocalizations l10n) => l10n.backup,
+                ),
           ),
           GoRoute(
             path: '/owner',
@@ -211,7 +220,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/not-allowed',
             builder: (BuildContext context, GoRouterState state) =>
-                const _NotAllowedPage(),
+                const RouterNotAllowedPage(),
           ),
         ],
       ),
@@ -235,6 +244,11 @@ bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
   if (path.startsWith('/purchases/') && path.endsWith('/edit')) {
     return user.role.can(Permission.editCancelPurchase);
   }
+  if (path.startsWith('/reports/')) {
+    final String reportId = path.substring('/reports/'.length);
+    final Permission? needed = permissionForReportId(reportId);
+    return needed != null && user.role.can(needed);
+  }
   if (path == '/settings' || path == '/setup') {
     return user.role.can(Permission.editSettings);
   }
@@ -248,47 +262,4 @@ bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
     return user.role.can(Permission.ownerTools);
   }
   return true;
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String Function(AppLocalizations l10n) title;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: Center(
-        child: Text(title(l10n), style: Theme.of(context).textTheme.titleLarge),
-      ),
-    );
-  }
-}
-
-class _NotAllowedPage extends StatelessWidget {
-  const _NotAllowedPage();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(l10n.notAllowedTitle, style: textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(l10n.notAllowedMessage, style: textTheme.bodyMedium),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.go('/dashboard'),
-              child: Text(l10n.backToDashboard),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

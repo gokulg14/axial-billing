@@ -2149,6 +2149,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the file. Check folder permissions and try again.'**
   String get errExportFailed;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsSalesRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales Register'**
+  String get reportsSalesRegister;
+
+  /// No description provided for @reportsPurchaseRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Register'**
+  String get reportsPurchaseRegister;
+
+  /// No description provided for @reportsGstSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'GST Summary'**
+  String get reportsGstSummary;
+
+  /// No description provided for @reportsHsnSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN Summary'**
+  String get reportsHsnSummary;
+
+  /// No description provided for @reportsSalesRegisterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Active sales invoices with customer GSTIN and tax breakup.'**
+  String get reportsSalesRegisterDesc;
+
+  /// No description provided for @reportsPurchaseRegisterDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Active purchase entries with supplier bill numbers and input GST.'**
+  String get reportsPurchaseRegisterDesc;
+
+  /// No description provided for @reportsGstSummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Output tax vs input tax comparison across CGST, SGST, and IGST.'**
+  String get reportsGstSummaryDesc;
+
+  /// No description provided for @reportsHsnSummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales quantities, taxable totals, and GST grouped by HSN and rate.'**
+  String get reportsHsnSummaryDesc;
+
+  /// No description provided for @reportsColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get reportsColDate;
+
+  /// No description provided for @reportsColInvoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice no'**
+  String get reportsColInvoiceNo;
+
+  /// No description provided for @reportsColEntryNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry no'**
+  String get reportsColEntryNo;
+
+  /// No description provided for @reportsColCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get reportsColCustomer;
+
+  /// No description provided for @reportsColSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get reportsColSupplier;
+
+  /// No description provided for @reportsColSupplierInvNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier invoice no'**
+  String get reportsColSupplierInvNo;
+
+  /// No description provided for @reportsColGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN'**
+  String get reportsColGstin;
+
+  /// No description provided for @reportsColTaxable.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable'**
+  String get reportsColTaxable;
+
+  /// No description provided for @reportsColCgst.
+  ///
+  /// In en, this message translates to:
+  /// **'CGST'**
+  String get reportsColCgst;
+
+  /// No description provided for @reportsColSgst.
+  ///
+  /// In en, this message translates to:
+  /// **'SGST'**
+  String get reportsColSgst;
+
+  /// No description provided for @reportsColIgst.
+  ///
+  /// In en, this message translates to:
+  /// **'IGST'**
+  String get reportsColIgst;
+
+  /// No description provided for @reportsColTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get reportsColTotal;
+
+  /// No description provided for @reportsColHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Head'**
+  String get reportsColHead;
+
+  /// No description provided for @reportsColOutputTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Output tax'**
+  String get reportsColOutputTax;
+
+  /// No description provided for @reportsColInputTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Input tax'**
+  String get reportsColInputTax;
+
+  /// No description provided for @reportsColNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get reportsColNet;
+
+  /// No description provided for @reportsColHsn.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN'**
+  String get reportsColHsn;
+
+  /// No description provided for @reportsColItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get reportsColItems;
+
+  /// No description provided for @reportsColUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get reportsColUnit;
+
+  /// No description provided for @reportsColTotalQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Total qty'**
+  String get reportsColTotalQty;
+
+  /// No description provided for @reportsColTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate'**
+  String get reportsColTaxRate;
+
+  /// No description provided for @reportsColTotalTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Total tax'**
+  String get reportsColTotalTax;
+
+  /// No description provided for @reportsRangeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get reportsRangeToday;
+
+  /// No description provided for @reportsRangeThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportsRangeThisMonth;
+
+  /// No description provided for @reportsRangeLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get reportsRangeLastMonth;
+
+  /// No description provided for @reportsRangeThisFy.
+  ///
+  /// In en, this message translates to:
+  /// **'This financial year'**
+  String get reportsRangeThisFy;
+
+  /// No description provided for @reportsRangeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get reportsRangeCustom;
+
+  /// No description provided for @reportsShowBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get reportsShowBtn;
+
+  /// No description provided for @reportsExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get reportsExportPdf;
+
+  /// No description provided for @reportsExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get reportsExportCsv;
+
+  /// No description provided for @reportsExportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {file}.'**
+  String reportsExportSuccess(String file);
+
+  /// No description provided for @reportsEmptyState.
+  ///
+  /// In en, this message translates to:
+  /// **'No records found for this date range.'**
+  String get reportsEmptyState;
+
+  /// No description provided for @reportsOpenBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reportsOpenBtn;
 }
 
 class _AppLocalizationsDelegate

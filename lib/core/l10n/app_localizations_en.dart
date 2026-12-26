@@ -1112,4 +1112,136 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errExportFailed =>
       'Could not save the file. Check folder permissions and try again.';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsSalesRegister => 'Sales Register';
+
+  @override
+  String get reportsPurchaseRegister => 'Purchase Register';
+
+  @override
+  String get reportsGstSummary => 'GST Summary';
+
+  @override
+  String get reportsHsnSummary => 'HSN Summary';
+
+  @override
+  String get reportsSalesRegisterDesc =>
+      'Active sales invoices with customer GSTIN and tax breakup.';
+
+  @override
+  String get reportsPurchaseRegisterDesc =>
+      'Active purchase entries with supplier bill numbers and input GST.';
+
+  @override
+  String get reportsGstSummaryDesc =>
+      'Output tax vs input tax comparison across CGST, SGST, and IGST.';
+
+  @override
+  String get reportsHsnSummaryDesc =>
+      'Sales quantities, taxable totals, and GST grouped by HSN and rate.';
+
+  @override
+  String get reportsColDate => 'Date';
+
+  @override
+  String get reportsColInvoiceNo => 'Invoice no';
+
+  @override
+  String get reportsColEntryNo => 'Entry no';
+
+  @override
+  String get reportsColCustomer => 'Customer';
+
+  @override
+  String get reportsColSupplier => 'Supplier';
+
+  @override
+  String get reportsColSupplierInvNo => 'Supplier invoice no';
+
+  @override
+  String get reportsColGstin => 'GSTIN';
+
+  @override
+  String get reportsColTaxable => 'Taxable';
+
+  @override
+  String get reportsColCgst => 'CGST';
+
+  @override
+  String get reportsColSgst => 'SGST';
+
+  @override
+  String get reportsColIgst => 'IGST';
+
+  @override
+  String get reportsColTotal => 'Total';
+
+  @override
+  String get reportsColHead => 'Head';
+
+  @override
+  String get reportsColOutputTax => 'Output tax';
+
+  @override
+  String get reportsColInputTax => 'Input tax';
+
+  @override
+  String get reportsColNet => 'Net';
+
+  @override
+  String get reportsColHsn => 'HSN';
+
+  @override
+  String get reportsColItems => 'Items';
+
+  @override
+  String get reportsColUnit => 'Unit';
+
+  @override
+  String get reportsColTotalQty => 'Total qty';
+
+  @override
+  String get reportsColTaxRate => 'Tax rate';
+
+  @override
+  String get reportsColTotalTax => 'Total tax';
+
+  @override
+  String get reportsRangeToday => 'Today';
+
+  @override
+  String get reportsRangeThisMonth => 'This month';
+
+  @override
+  String get reportsRangeLastMonth => 'Last month';
+
+  @override
+  String get reportsRangeThisFy => 'This financial year';
+
+  @override
+  String get reportsRangeCustom => 'Custom';
+
+  @override
+  String get reportsShowBtn => 'Show';
+
+  @override
+  String get reportsExportPdf => 'Export PDF';
+
+  @override
+  String get reportsExportCsv => 'Export CSV';
+
+  @override
+  String reportsExportSuccess(String file) {
+    return 'Exported $file.';
+  }
+
+  @override
+  String get reportsEmptyState => 'No records found for this date range.';
+
+  @override
+  String get reportsOpenBtn => 'Open';
 }

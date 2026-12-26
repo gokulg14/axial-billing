@@ -48,9 +48,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S2 `ReportRepository` and `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary` with char(31) subquery item-name joining, role checks, ISO range bounds) and tests
 - M7 S3 `DashboardRepository`, `DashboardData`/`DayTotal`/`TopItem`, `DashboardService` (64-bit overflow-safe profit SQL, sign-aware margin, 7-day trend, top 5 items with name tie-break, low stock <= 5, User role null fields), and tests
 - M7 S4 Added `assets/fonts/` to `pubspec.yaml`, implemented `PdfFonts` (with injectable loader), `buildReportPdf` (A4 landscape, repeating headers, bold totals row, Page x of y), `buildReportCsv` (UTF-8 BOM + CRLF + plain values), `ReportExportService`, and tests (real bundled fonts + Malayalam + 300-row multi-page + cancel/write/error)
+- M7 S5 `ReportTableView` (fixed header, `ListView.builder` with `itemExtent: 36`, pinned totals, empty state), `ReportsHubScreen` (role-filtered cards), `ReportScreen` (quick range presets, custom `DateField`s, Show, PDF/CSV export, `reportTableProvider` family), `/reports` and `/reports/:id` guards, `reports*` ARB keys, and widget tests
 
 ## Current
-- M7 S4 complete; starting M7 S5 (`ReportTableView`, `ReportsHubScreen`, `ReportScreen`, routes)
+- M7 S5 complete; starting M7 S6 (`DashboardScreen`, 7-day `fl_chart`, role-filtered cards, top 5, low stock)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
