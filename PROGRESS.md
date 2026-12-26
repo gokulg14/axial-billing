@@ -47,9 +47,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S1 Added 5 `beforeOpen` reporting indexes (`CREATE INDEX IF NOT EXISTS`, `schemaVersion` unchanged at `1`), `DateRange` helpers (`todayRange`, `thisMonthRange`, `lastMonthRange`, `thisFinancialYearRange`, `isValidIsoDate`), `ColType`/`ReportColumn`/`ReportTable`, `errInvalidDateRange`/`errExportFailed`, and unit/index tests
 - M7 S2 `ReportRepository` and `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary` with char(31) subquery item-name joining, role checks, ISO range bounds) and tests
 - M7 S3 `DashboardRepository`, `DashboardData`/`DayTotal`/`TopItem`, `DashboardService` (64-bit overflow-safe profit SQL, sign-aware margin, 7-day trend, top 5 items with name tie-break, low stock <= 5, User role null fields), and tests
+- M7 S4 Added `assets/fonts/` to `pubspec.yaml`, implemented `PdfFonts` (with injectable loader), `buildReportPdf` (A4 landscape, repeating headers, bold totals row, Page x of y), `buildReportCsv` (UTF-8 BOM + CRLF + plain values), `ReportExportService`, and tests (real bundled fonts + Malayalam + 300-row multi-page + cancel/write/error)
 
 ## Current
-- M7 S3 complete; starting M7 S4 (`PdfFonts`, `buildReportPdf`, `buildReportCsv`, `ReportExportService`)
+- M7 S4 complete; starting M7 S5 (`ReportTableView`, `ReportsHubScreen`, `ReportScreen`, routes)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
