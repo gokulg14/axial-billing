@@ -32,3 +32,156 @@ class ReportTable {
   final List<List<Object?>> rows;
   final List<Object?>? totals;
 }
+
+const List<ReportColumn> kSalesRegisterColumns = <ReportColumn>[
+  ReportColumn(header: 'Date', headerKey: 'reportsColDate', type: ColType.date),
+  ReportColumn(
+    header: 'Invoice no',
+    headerKey: 'reportsColInvoiceNo',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'Customer',
+    headerKey: 'reportsColCustomer',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'GSTIN',
+    headerKey: 'reportsColGstin',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'Taxable',
+    headerKey: 'reportsColTaxable',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'CGST',
+    headerKey: 'reportsColCgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'SGST',
+    headerKey: 'reportsColSgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'IGST',
+    headerKey: 'reportsColIgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'Total',
+    headerKey: 'reportsColTotal',
+    type: ColType.money,
+  ),
+];
+
+const List<ReportColumn> kPurchaseRegisterColumns = <ReportColumn>[
+  ReportColumn(header: 'Date', headerKey: 'reportsColDate', type: ColType.date),
+  ReportColumn(
+    header: 'Entry no',
+    headerKey: 'reportsColEntryNo',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'Supplier',
+    headerKey: 'reportsColSupplier',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'Supplier invoice no',
+    headerKey: 'reportsColSupplierInvNo',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'GSTIN',
+    headerKey: 'reportsColGstin',
+    type: ColType.text,
+  ),
+  ReportColumn(
+    header: 'Taxable',
+    headerKey: 'reportsColTaxable',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'CGST',
+    headerKey: 'reportsColCgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'SGST',
+    headerKey: 'reportsColSgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'IGST',
+    headerKey: 'reportsColIgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'Total',
+    headerKey: 'reportsColTotal',
+    type: ColType.money,
+  ),
+];
+
+const List<ReportColumn> kGstSummaryColumns = <ReportColumn>[
+  ReportColumn(header: 'Head', headerKey: 'reportsColHead', type: ColType.text),
+  ReportColumn(
+    header: 'Output tax',
+    headerKey: 'reportsColOutputTax',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'Input tax',
+    headerKey: 'reportsColInputTax',
+    type: ColType.money,
+  ),
+  ReportColumn(header: 'Net', headerKey: 'reportsColNet', type: ColType.money),
+];
+
+const List<ReportColumn> kHsnSummaryColumns = <ReportColumn>[
+  ReportColumn(header: 'HSN', headerKey: 'reportsColHsn', type: ColType.text),
+  ReportColumn(
+    header: 'Items',
+    headerKey: 'reportsColItems',
+    type: ColType.text,
+  ),
+  ReportColumn(header: 'Unit', headerKey: 'reportsColUnit', type: ColType.text),
+  ReportColumn(
+    header: 'Total qty',
+    headerKey: 'reportsColTotalQty',
+    type: ColType.qty,
+  ),
+  ReportColumn(
+    header: 'Tax rate',
+    headerKey: 'reportsColTaxRate',
+    type: ColType.percent,
+  ),
+  ReportColumn(
+    header: 'Taxable',
+    headerKey: 'reportsColTaxable',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'CGST',
+    headerKey: 'reportsColCgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'SGST',
+    headerKey: 'reportsColSgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'IGST',
+    headerKey: 'reportsColIgst',
+    type: ColType.money,
+  ),
+  ReportColumn(
+    header: 'Total tax',
+    headerKey: 'reportsColTotalTax',
+    type: ColType.money,
+  ),
+];

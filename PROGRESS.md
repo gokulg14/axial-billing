@@ -45,9 +45,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M6 S7 `PurchasesListScreen`, `PurchaseDetailDialog`, `PurchasesListFilterBar`/`PurchasesListFooter`, `PurchasesListTable`, `/purchases` route, `AppShell` User-with-`purchase_by_user` sidebar shortcut to `/purchases/new`, Malayalam overflow/list widget tests, and tag `m6-done`
 - M7 Task 0 `PurchaseService.supplierInvoiceExists` allowed for `Permission.createPurchase` (`purchase_by_user == 1`) + removed screen gating, `PurchaseService.preview` works without supplier or `supplierInvoiceNo` (removed `'PREVIEW'` hack), added named `sales_entry_screen_test.dart` stock-warning + edit-allowance test, and added real file-DB end-to-end test `test/integration/file_db_flow_test.dart`
 - M7 S1 Added 5 `beforeOpen` reporting indexes (`CREATE INDEX IF NOT EXISTS`, `schemaVersion` unchanged at `1`), `DateRange` helpers (`todayRange`, `thisMonthRange`, `lastMonthRange`, `thisFinancialYearRange`, `isValidIsoDate`), `ColType`/`ReportColumn`/`ReportTable`, `errInvalidDateRange`/`errExportFailed`, and unit/index tests
+- M7 S2 `ReportRepository` and `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary` with char(31) subquery item-name joining, role checks, ISO range bounds) and tests
 
 ## Current
-- M7 S1 complete; starting M7 S2 (`ReportService` for all 4 reports)
+- M7 S2 complete; starting M7 S3 (`DashboardService` and 64-bit overflow-safe profit calculation)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
