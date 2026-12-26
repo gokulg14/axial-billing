@@ -2137,6 +2137,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching supplier found'**
   String get purchasesSupplierNotFound;
+
+  /// No description provided for @errInvalidDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid start and end date where start is not after end.'**
+  String get errInvalidDateRange;
+
+  /// No description provided for @errExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the file. Check folder permissions and try again.'**
+  String get errExportFailed;
 }
 
 class _AppLocalizationsDelegate

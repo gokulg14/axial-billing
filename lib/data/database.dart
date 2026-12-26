@@ -72,6 +72,7 @@ class AppDatabase extends _$AppDatabase {
       await customStatement('PRAGMA journal_mode = WAL');
       await customStatement('PRAGMA synchronous = FULL');
       await seedDefaults();
+      await _createReportIndexes();
     },
   );
 
@@ -169,6 +170,29 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_parties_phone ON parties(phone)',
+    );
+  }
+
+  Future<void> _createReportIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_items_invoice '
+      'ON sales_invoice_items(invoice_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchase_items_purchase '
+      'ON purchase_invoice_items(purchase_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_status_date '
+      'ON sales_invoices(status, invoice_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchase_status_date '
+      'ON purchase_invoices(status, invoice_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_stock_item_date '
+      'ON stock_movements(item_id, move_date)',
     );
   }
 }

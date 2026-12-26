@@ -506,5 +506,7 @@
       }
     }
   },
-  "purchasesSupplierNotFound": "No matching supplier found"
+  "purchasesSupplierNotFound": "No matching supplier found",
+  "errInvalidDateRange": "Choose a valid start and end date where start is not after end.",
+  "errExportFailed": "Could not save the file. Check folder permissions and try again."
 }

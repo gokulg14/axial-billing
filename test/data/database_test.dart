@@ -69,6 +69,11 @@ void main() {
         'idx_purchase_invoices_date',
         'idx_stock_movements_item',
         'idx_parties_phone',
+        'idx_sales_items_invoice',
+        'idx_purchase_items_purchase',
+        'idx_sales_status_date',
+        'idx_purchase_status_date',
+        'idx_stock_item_date',
       ]),
     );
   });

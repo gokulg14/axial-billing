@@ -144,6 +144,10 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errSupplierInvoiceRequired;
     case 'errEditStockSold':
       return l10n.errEditStockSold(e.params['item'] ?? '');
+    case 'errInvalidDateRange':
+      return l10n.errInvalidDateRange;
+    case 'errExportFailed':
+      return l10n.errExportFailed;
     default:
       return e.message;
   }

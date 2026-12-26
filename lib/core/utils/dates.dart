@@ -44,6 +44,57 @@ DateTime previousFinancialYearStart(DateTime today) {
   return DateTime(currentFyStartYear - 1, 4, 1);
 }
 
+/// Inclusive ISO date range (`YYYY-MM-DD`).
+class DateRange {
+  const DateRange(this.from, this.to);
+
+  final String from;
+  final String to;
+}
+
+/// Validates whether [input] is a strict calendar ISO date `YYYY-MM-DD`.
+bool isValidIsoDate(String input) {
+  final String trimmed = input.trim();
+  final RegExpMatch? match = _isoDatePattern.firstMatch(trimmed);
+  if (match == null) {
+    return false;
+  }
+  final int year = int.parse(match.group(1)!);
+  final int month = int.parse(match.group(2)!);
+  final int day = int.parse(match.group(3)!);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  final DateTime parsed = DateTime(year, month, day);
+  return parsed.year == year && parsed.month == month && parsed.day == day;
+}
+
+/// Returns today's single-day range.
+DateRange todayRange(DateTime today) {
+  final String d = isoDate(today);
+  return DateRange(d, d);
+}
+
+/// Returns the full calendar month range containing [today].
+DateRange thisMonthRange(DateTime today) {
+  final DateTime first = DateTime(today.year, today.month, 1);
+  final DateTime last = DateTime(today.year, today.month + 1, 0);
+  return DateRange(isoDate(first), isoDate(last));
+}
+
+/// Returns the full previous calendar month range (handles January -> previous December).
+DateRange lastMonthRange(DateTime today) {
+  final DateTime first = DateTime(today.year, today.month - 1, 1);
+  final DateTime last = DateTime(today.year, today.month, 0);
+  return DateRange(isoDate(first), isoDate(last));
+}
+
+/// Returns the current Indian financial year range from April 1 up to [today].
+DateRange thisFinancialYearRange(DateTime today) {
+  final int startYear = today.month >= 4 ? today.year : today.year - 1;
+  return DateRange(isoDate(DateTime(startYear, 4, 1)), isoDate(today));
+}
+
 /// Returns the inclusive `(start, end)` calendar bounds of [d]'s Indian financial year.
 ({DateTime start, DateTime end}) financialYearBounds(DateTime d) {
   final int startYear = d.month >= 4 ? d.year : d.year - 1;

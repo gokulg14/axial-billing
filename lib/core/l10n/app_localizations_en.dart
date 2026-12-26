@@ -1104,4 +1104,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesSupplierNotFound => 'No matching supplier found';
+
+  @override
+  String get errInvalidDateRange =>
+      'Choose a valid start and end date where start is not after end.';
+
+  @override
+  String get errExportFailed =>
+      'Could not save the file. Check folder permissions and try again.';
 }
