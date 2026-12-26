@@ -203,7 +203,7 @@ class PurchaseDraftNotifier extends Notifier<PurchaseDraftState> {
     }
   }
 
-  PurchaseDraft _toDraft(int supplierId, String supplierInvoiceNo) =>
+  PurchaseDraft _toDraft(int? supplierId, String supplierInvoiceNo) =>
       PurchaseDraft(
         date: state.date,
         supplierId: supplierId,
@@ -241,18 +241,14 @@ class PurchaseDraftNotifier extends Notifier<PurchaseDraftState> {
 
   Future<void> _recalculatePreview() async {
     final int seq = ++_previewSeq;
-    final PartyRow? supplier = state.supplier;
-    if (state.lines.isEmpty || supplier == null) {
+    if (state.lines.isEmpty) {
       state = state.copyWith(clearPreview: true, clearPreviewError: true);
       return;
     }
     try {
-      final String previewInvNo = state.supplierInvoiceNo.trim().isEmpty
-          ? 'PREVIEW'
-          : state.supplierInvoiceNo;
       final PurchasePreview result = await ref
           .read(purchaseServiceProvider)
-          .preview(_toDraft(supplier.id, previewInvNo));
+          .preview(_toDraft(state.supplier?.id, state.supplierInvoiceNo));
       if (seq != _previewSeq || !ref.mounted) return;
       state = state.copyWith(preview: result, clearPreviewError: true);
     } on AppException catch (e) {

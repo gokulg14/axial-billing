@@ -12,6 +12,7 @@ import '../data/repositories/tax_rate_repository.dart';
 import 'audit_service.dart';
 import 'company_service.dart';
 import 'number_series_service.dart';
+import 'purchase_create_helper.dart';
 import 'purchase_models.dart';
 import 'purchase_preparation.dart';
 import 'purchase_stock_helpers.dart';
@@ -57,7 +58,7 @@ class PurchaseService {
   final TaxRateRepository _taxRates;
   final DateTime Function() _clock;
 
-  /// Validates [draft] and computes GST line and invoice totals without writing.
+  /// Validates [draft] and computes GST line and invoice totals without requiring supplier/invNo or writing.
   /// Needs [Permission.createPurchase] (`purchase_by_user == 1` for User) or [Permission.viewPurchaseRegister].
   Future<PurchasePreview> preview(PurchaseDraft draft) async {
     final AppUser actor = Session.requireUser();
@@ -68,10 +69,16 @@ class PurchaseService {
         purchaseByUser: purchaseByUser,
       );
     }
-    final PreparedPurchase prepared = await _prepare(draft, actor: actor);
-    return PurchasePreview(
-      lines: prepared.lines.map((PreparedPurchaseLine l) => l.result).toList(),
-      totals: prepared.totals,
+    return preparePurchasePreview(
+      draft,
+      actor: actor,
+      today: _clock(),
+      companyService: _company,
+      settingsService: _settings,
+      parties: _parties,
+      items: _items,
+      taxRates: _taxRates,
+      tax: _tax,
     );
   }
 
@@ -246,13 +253,21 @@ class PurchaseService {
     );
   }
 
-  /// Checks whether an active purchase already uses [supplierInvoiceNo]. Needs [Permission.viewPurchaseRegister].
+  /// Checks whether an active purchase already uses [supplierInvoiceNo].
+  /// Needs [Permission.viewPurchaseRegister] or [Permission.createPurchase] (`purchase_by_user == 1` for User).
   Future<bool> supplierInvoiceExists(
     int supplierId,
     String supplierInvoiceNo, {
     int? exceptId,
   }) async {
-    Session.requirePermission(Permission.viewPurchaseRegister);
+    final AppUser actor = Session.requireUser();
+    if (!actor.role.can(Permission.viewPurchaseRegister)) {
+      final bool purchaseByUser = await _settings.getBool('purchase_by_user');
+      Session.requirePermission(
+        Permission.createPurchase,
+        purchaseByUser: purchaseByUser,
+      );
+    }
     return _purchases.supplierInvoiceExists(
       supplierId,
       supplierInvoiceNo,

@@ -182,7 +182,7 @@ void main() {
       );
       expect(priceCb.value, isTrue);
 
-      // Scan barcode -> adds line at purchasePrice (80.00). Save disabled without supplier + inv no.
+      // Scan barcode -> adds line at purchasePrice (80.00) and computes live preview. Save disabled without supplier + inv no.
       final Finder itemSearchInput = find.descendant(
         of: find.byType(SearchField<ItemRow>),
         matching: find.byType(TextField),
@@ -190,7 +190,8 @@ void main() {
       await tester.enterText(itemSearchInput, 'AX00000001');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      expect(find.text('80.00'), findsOneWidget);
+      expect(find.text('80.00'), findsWidgets);
+      expect(find.text('₹94.00'), findsOneWidget);
 
       Finder saveBtnFinder = find.ancestor(
         of: find.text('Save (F5)'),
@@ -340,7 +341,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Quick Supplier'), findsOneWidget);
 
-      // Enter supplier invoice no + scan item + F5 saves without calling supplierInvoiceExists.
+      // Enter supplier invoice no + scan item + F5 saves and triggers duplicate check for User too.
       await tester.enterText(
         find.widgetWithText(TextField, 'Supplier Invoice No'),
         'Q-001',
@@ -355,6 +356,30 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.f5);
       await tester.pumpAndSettle();
       expect(find.text('Saved PUR/2026-27/0001.'), findsOneWidget);
+
+      // Re-entering same supplier + Q-001 as User triggers duplicate warning dialog.
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(SearchField<PartyRow>),
+          matching: find.byType(TextField),
+        ),
+        'Quick Supplier',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quick Supplier').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Supplier Invoice No'),
+        'Q-001',
+      );
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.f5);
+      await tester.pumpAndSettle();
+      expect(find.text('Duplicate Supplier Invoice'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
       final PurchaseDetail saved = await env.container
           .read(purchaseServiceProvider)
           .get(1)

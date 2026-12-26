@@ -183,10 +183,14 @@ void main() {
     expect(init.updateItemPrices, isTrue);
     expect(init.entryNoPreview, 'PUR/2026-27/0001');
 
-    // Adding item without supplier sets line at purchasePrice; no preview until supplier set.
+    // Adding item without supplier sets line at purchasePrice and still previews live CGST/SGST totals.
     notifier.addItem(itemA);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(container.read(purchaseDraftProvider).lines.single.rate, 8000);
-    expect(container.read(purchaseDraftProvider).preview, isNull);
+    expect(
+      container.read(purchaseDraftProvider).preview!.totals.grandTotal,
+      9400,
+    );
 
     // Repeating item increments quantity and triggers preview when supplier set.
     notifier.addItem(itemA);

@@ -285,6 +285,17 @@ void main() {
     expect(preview.totals.igst, 0);
     expect(preview.totals.grandTotal, 29500);
 
+    // preview succeeds without supplier or supplierInvoiceNo.
+    final PurchasePreview anonPreview = await service.preview(
+      PurchaseDraft(
+        date: currentClock,
+        lines: <PurchaseLineInput>[
+          PurchaseLineInput(itemId: itemA.id, qtyMilli: 5000, rate: 5000),
+        ],
+      ),
+    );
+    expect(anonPreview.totals.grandTotal, 29500);
+
     final PurchaseInvoiceRow pur1 = await service.create(draft1);
     expect(pur1.entryNo, 'PUR/2026-27/0001');
     expect(pur1.taxableTotal, 25000);
@@ -1152,19 +1163,22 @@ void main() {
         );
       }
 
-      // User with purchase_by_user == 1 can preview and create, but get/list/update/cancel/supplierInvoiceExists stay denied.
+      // User with purchase_by_user == 1 can preview, create, and check supplierInvoiceExists; get/list/update/cancel stay denied.
       Session.current = adminUser;
       await settingsService.set('purchase_by_user', '1');
       Session.current = staffUser;
       await service.preview(draft());
       final PurchaseInvoiceRow userPur = await service.create(draft());
+      expect(
+        await service.supplierInvoiceExists(keralaSupplies.id, 'PERM-1'),
+        isTrue,
+      );
       for (final Future<Object?> Function() denied
           in <Future<Object?> Function()>[
             () => service.update(userPur.id, draft(qtyMilli: 2000)),
             () => service.cancel(userPur.id, 'Staff void'),
             () => service.get(userPur.id),
             () => service.list(),
-            () => service.supplierInvoiceExists(keralaSupplies.id, 'PERM-1'),
           ]) {
         await expectLater(
           denied(),

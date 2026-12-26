@@ -24,15 +24,15 @@ class PurchaseLineInput {
 class PurchaseDraft {
   const PurchaseDraft({
     required this.date,
-    required this.supplierId,
-    required this.supplierInvoiceNo,
+    this.supplierId,
+    this.supplierInvoiceNo = '',
     required this.lines,
     this.updateItemPrices = true,
     this.notes = '',
   });
 
   final DateTime date;
-  final int supplierId;
+  final int? supplierId;
   final String supplierInvoiceNo;
   final List<PurchaseLineInput> lines;
   final bool updateItemPrices;

@@ -308,4 +308,66 @@ void main() {
       expect(tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed, isNull);
     },
   );
+
+  testWidgets(
+    'stock warning disables Save when quantity exceeds stock and edit-mode allowance lifts it',
+    (WidgetTester tester) async {
+      final env = await pumpSalesNew(tester, actor: adminUser);
+
+      // Save an initial invoice for 6 units -> remaining stock drops from 10 to 4.
+      final Finder itemSearchInput = find.descendant(
+        of: find.byType(SearchField<ItemRow>),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      final Finder qtyFieldNew = find.byType(TextField).at(2);
+      await tester.enterText(qtyFieldNew, '6');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.f5);
+      await tester.pumpAndSettle();
+      expect(find.text('Saved INV/2026-27/0001.'), findsOneWidget);
+
+      // On a new invoice, typing qty 5 > remaining stock 4 shows warning and disables Save.
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      final Finder qtyFieldOver = find.byType(TextField).at(2);
+      await tester.enterText(qtyFieldOver, '5');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Not enough stock for T-A.'), findsOneWidget);
+      Finder saveBtnFinder = find.ancestor(
+        of: find.text('Save (F5)'),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      );
+      expect(tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed, isNull);
+
+      // Edit mode credits the original 6 units back (available = 4 + 6 = 10):
+      // qty 8 shows no warning and keeps Save enabled; qty 11 exceeds 10 and disables Save.
+      env.container.read(appRouterProvider).go('/sales/1/edit');
+      await tester.pumpAndSettle();
+      final Finder qtyFieldEdit = find.byType(TextField).at(2);
+      await tester.enterText(qtyFieldEdit, '8');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Not enough stock for T-A.'), findsNothing);
+      saveBtnFinder = find.ancestor(
+        of: find.text('Save (F5)'),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      );
+      expect(
+        tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed,
+        isNotNull,
+      );
+
+      await tester.enterText(qtyFieldEdit, '11');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Not enough stock for T-A.'), findsOneWidget);
+      expect(tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed, isNull);
+    },
+  );
 }

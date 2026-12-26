@@ -43,9 +43,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M6 S5 Extracted shared `InvoiceTotalsPanel` and `showCancelDocumentDialog` (with `SalesTotalsPanel`/`CancelInvoiceDialog` delegating), added optional `initialType` on `showPartyFormDialog`, added `purchases*` ARB keys, implemented `PurchaseDraftState` and `PurchaseDraftNotifier`, and added notifier/widget tests
 - M6 S6 `PurchaseEntryScreen`, `PurchaseEntryHeader`, `PurchaseEntryWorkspace`/`PurchaseEntryShortcuts`, `/purchases/new` and `/purchases/:id/edit` routes, `/purchases` redirect to `/purchases/new` for `User` with `purchase_by_user == 1`, and widget tests (174 tests)
 - M6 S7 `PurchasesListScreen`, `PurchaseDetailDialog`, `PurchasesListFilterBar`/`PurchasesListFooter`, `PurchasesListTable`, `/purchases` route, `AppShell` User-with-`purchase_by_user` sidebar shortcut to `/purchases/new`, Malayalam overflow/list widget tests, and tag `m6-done`
+- M7 Task 0 `PurchaseService.supplierInvoiceExists` allowed for `Permission.createPurchase` (`purchase_by_user == 1`) + removed screen gating, `PurchaseService.preview` works without supplier or `supplierInvoiceNo` (removed `'PREVIEW'` hack), added named `sales_entry_screen_test.dart` stock-warning + edit-allowance test, and added real file-DB end-to-end test `test/integration/file_db_flow_test.dart`
 
 ## Current
-- M6 Purchase module complete (tagged `m6-done`); ready for M7
+- M7 Task 0 complete; starting M7 S1 (indexes, date helpers, report models)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -97,8 +98,9 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M6 shared widgets & purchase APIs:
   - `InvoiceTotalsPanel` (`lib/widgets/invoice_totals_panel.dart`) and `showCancelDocumentDialog` (`lib/widgets/cancel_document_dialog.dart`): reused by both `SalesTotalsPanel`/`CancelInvoiceDialog` and purchases (`showCancelDocumentDialog` displays `showAppToast(..., isError: true)` as well as dialog `errorText` on `AppException`, leaving the dialog open).
   - `showPartyFormDialog` accepts both `defaultType` and `initialType` (e.g. `'supplier'`).
-  - `PurchaseService` (`lib/services/purchase_service.dart`, `purchase_models.dart`, `purchase_providers.dart`): `preview`, `create` (updates `items.purchase_price` via `divRoundHalfUp(taxable * 1000, qtyMilli)` from the last line per item only when `updateItemPrices == true` and `newCost != existing`, writing `item_cost_updated` audit entries), `update` (same-FY check, final per-item stock check throwing `errEditStockSold`, leaves `purchase_price` untouched), `cancel` (`errCancelStockSold` if reversal would go negative), `get`, `list` (`limit: 200`), and `supplierInvoiceExists` (Admin/Owner only via `Permission.viewPurchaseRegister`, so `PurchaseEntryScreen` skips duplicate check for User).
+  - `PurchaseService` (`lib/services/purchase_service.dart`, `purchase_models.dart`, `purchase_providers.dart`): `preview` (`PurchasePreview`, works without `supplierId` or `supplierInvoiceNo`), `create` (updates `items.purchase_price` via `divRoundHalfUp(taxable * 1000, qtyMilli)` from the last line per item only when `updateItemPrices == true` and `newCost != existing`, writing `item_cost_updated` audit entries; requires valid `supplierId` and `1..30` char `supplierInvoiceNo`), `update` (same-FY check, final per-item stock check throwing `errEditStockSold`, leaves `purchase_price` untouched), `cancel` (`errCancelStockSold` if reversal would go negative), `get` (`PurchaseDetail`), `list` (`List<PurchaseListRow>`, `limit: 200`), and `supplierInvoiceExists` (allowed for `Permission.viewPurchaseRegister` OR `Permission.createPurchase` including `User` when `purchase_by_user == 1`).
   - `AppShell` routes User taps on `Purchases` directly to `/purchases/new` when `purchase_by_user == 1`, and `/purchases` router redirect also sends User with `purchase_by_user == 1` to `/purchases/new`.
+  - Sales & purchase draft notifiers/screens: `PurchaseDraftNotifier` (`purchaseDraftProvider`), `SalesDraftNotifier` (`salesDraftProvider`), `PurchaseEntryScreen` calls `supplierInvoiceExists` for all roles allowed to create purchases.
 
 ### Resolved Package Versions
 
@@ -135,7 +137,7 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - Existing M2 widget tests (`test/widgets/app_shell_test.dart`) seed a company row when testing post-setup `AppShell` routes, because M3 routes incomplete-company Admin/Owner logins to `/setup`.
 - `StockService.applyMovement(...)` takes no `Transaction` parameter (AI Guide section 1); `ItemService.movements(int itemId)` returns `List<StockMovementEntry>` (`movement` + computed `balanceMilli`) instead of bare `StockMovementRow`; `PartyService.findByPhone(String phone, {int? excludeId})` includes an optional `excludeId` and normalizes `+91`/`0` prefixes; `SearchField<T>` defers barcode scanner-speed heuristics to M8.
 - `SalesService.preview` returns `SalesPreview` (both line results and `InvoiceTotals`), `create`/`update` return `SalesInvoiceRow`, `list` returns `List<InvoiceListRow>` (ordered newest first with `limit = 200`, leaving the default current-month date range to the M5b UI filter), and `NumberSeriesService.next` omits the `tx` parameter per AI Guide section 1.
-- M6 mirrors `SalesService`: `PurchaseService.preview` returns `PurchasePreview`, `create`/`update` return `PurchaseInvoiceRow`, `get` returns `PurchaseDetail`, `list` returns `List<PurchaseListRow>` (`limit = 200`), `supplierInvoiceExists` enforces `Permission.viewPurchaseRegister` (Admin/Owner), and `PurchaseDraftNotifier` passes `'PREVIEW'` internally for `supplierInvoiceNo` while computing live preview totals before the user fills in `Supplier Invoice No` (while keeping Save disabled until non-empty).
+- M6 mirrors `SalesService`: `PurchaseService.preview` returns `PurchasePreview`, `create`/`update` return `PurchaseInvoiceRow`, `get` returns `PurchaseDetail`, `list` returns `List<PurchaseListRow>` (`limit = 200`), and `PurchaseService.preview` allows omitted supplier/`supplierInvoiceNo` so live totals update immediately as items are scanned.
 
 ## Known issues
 - none yet

@@ -164,9 +164,7 @@ class _PurchaseEntryScreenState extends ConsumerState<PurchaseEntryScreen> {
     if (supplier == null) return;
     final bool wasEditing = draft.isEditing;
     try {
-      if (!confirmClock &&
-          role.can(Permission.viewPurchaseRegister) &&
-          !await _confirmDuplicateIfNeeded(draft, supplier)) {
+      if (!confirmClock && !await _confirmDuplicateIfNeeded(draft, supplier)) {
         return;
       }
       final PurchaseInvoiceRow saved = await ref

@@ -273,6 +273,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('View').last);
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       expect(find.text('Purchase Details: PUR/2026-27/0001'), findsOneWidget);
       expect(find.text('Supplier Invoice No: KER-101'), findsOneWidget);
       expect(find.text('CGST'), findsWidgets);
