@@ -2497,6 +2497,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many rows for a PDF. Use CSV or choose a shorter date range.'**
   String get errTooManyRowsForPdf;
+
+  /// No description provided for @errInvalidLabelSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Label layout values are outside the allowed range.'**
+  String get errInvalidLabelSetting;
 }
 
 class _AppLocalizationsDelegate

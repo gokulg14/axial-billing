@@ -1,0 +1,254 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+
+import '../core/errors/app_exception.dart';
+import '../core/logging/app_logger.dart';
+import '../core/pdf/pdf_fonts.dart';
+import '../core/session/permission.dart';
+import '../core/session/session.dart';
+import '../data/database.dart';
+import 'company_service.dart';
+import 'item_service.dart';
+import 'print/print_samples.dart';
+import 'print/printer_gateway.dart';
+import 'report_export_service.dart';
+import 'report_models.dart';
+import 'report_pdf_builder.dart' as report_pdf;
+import 'sales_service.dart';
+import 'settings_service.dart';
+
+export 'print/print_models.dart';
+export 'print/printer_gateway.dart';
+
+/// Orchestrates PDF generation, Windows spooler printing, and PDF file saving.
+class PrintService {
+  PrintService(
+    this._gateway,
+    this._sales,
+    this._company,
+    this._settings,
+    this._items, {
+    Future<pw.ThemeData> Function()? themeLoader,
+    Future<Uint8List?> Function(String path)? fileBytesLoader,
+    ReportSavePathPicker? pickPath,
+  }) : _themeLoader = themeLoader ?? PdfFonts.theme,
+       _fileBytesLoader = fileBytesLoader ?? _defaultFileBytesLoader,
+       _pickPath = pickPath ?? _defaultPickPath;
+
+  final PrinterGateway _gateway;
+  // Used by Steps 3-6 invoice, receipt, and label builders.
+  // ignore: unused_field
+  final SalesService _sales;
+  final CompanyService _company;
+  final SettingsService _settings;
+  // Used by Step 5 label sheet builder.
+  // ignore: unused_field
+  final ItemService _items;
+  final Future<pw.ThemeData> Function() _themeLoader;
+  // Used by Step 3 A4 invoice logo loader.
+  // ignore: unused_field
+  final Future<Uint8List?> Function(String path) _fileBytesLoader;
+  final ReportSavePathPicker _pickPath;
+
+  /// Lists installed printer names via the gateway. Needs [Permission.editSettings].
+  Future<List<String>> listPrinters() async {
+    Session.requirePermission(Permission.editSettings);
+    return _gateway.listPrinters();
+  }
+
+  /// Builds an A4 landscape PDF for a report [table].
+  Future<Uint8List> buildReportPdf(
+    ReportTable table,
+    CompanyRow? company,
+    String from,
+    String to,
+  ) async {
+    final pw.ThemeData theme = await _themeLoader();
+    return report_pdf.buildReportPdf(table, company, from, to, theme);
+  }
+
+  /// Sends pre-built PDF [bytes] to [printerName], or opens the print dialog when empty.
+  Future<void> printPdf(
+    Uint8List bytes, {
+    required String jobName,
+    String? printerName,
+    PdfPageFormat? format,
+  }) async {
+    Session.requireUser();
+    final String target = (printerName ?? '').trim();
+    if (target.isEmpty) {
+      await _runPrintOp(
+        jobName,
+        () => _gateway.showPrintDialog(
+          bytes: bytes,
+          jobName: jobName,
+          format: format,
+        ),
+      );
+      return;
+    }
+
+    final List<String> installed = await _runPrintOp(
+      jobName,
+      _gateway.listPrinters,
+    );
+    if (!installed.contains(target)) {
+      throw AppException(
+        'Printer $target was not found. Choose another printer.',
+        key: 'errPrinterMissing',
+        params: <String, String>{'name': target},
+      );
+    }
+
+    final bool ok = await _runPrintOp(
+      jobName,
+      () => _gateway.printDirect(
+        printerName: target,
+        bytes: bytes,
+        jobName: jobName,
+        format: format,
+      ),
+    );
+    if (!ok) {
+      throw const AppException(
+        'Printing failed: Printer rejected the print job.',
+        key: 'errPrintFailed',
+        params: <String, String>{'reason': 'Printer rejected the print job'},
+      );
+    }
+  }
+
+  /// Prints a report table using the configured invoice printer (or dialog when empty).
+  Future<void> printReport(ReportTable table, String from, String to) async {
+    _requireReportPermission(table.id);
+    if (table.rows.length > kMaxPdfReportRows) {
+      throw const AppException(
+        'Too many rows for a PDF. Use CSV or choose a shorter date range.',
+        key: 'errTooManyRowsForPdf',
+      );
+    }
+    final CompanyRow? company = await _company.get();
+    final Uint8List bytes = await buildReportPdf(table, company, from, to);
+    final String printer = await _settings.getString('default_invoice_printer');
+    await printPdf(
+      bytes,
+      jobName: table.title,
+      printerName: printer,
+      format: PdfPageFormat.a4.landscape,
+    );
+  }
+
+  /// Builds and sends a one-page sample print (`a4`, `receipt`, or `label`). Needs [Permission.editSettings].
+  Future<void> testPrint(String printerName, String kind) async {
+    Session.requirePermission(Permission.editSettings);
+    final pw.ThemeData theme = await _themeLoader();
+    final int receiptWidthMm = await _settings.getInt('receipt_width_mm');
+    final ({Uint8List bytes, PdfPageFormat format}) sample =
+        await buildTestSamplePdf(kind, theme, receiptWidthMm: receiptWidthMm);
+    await printPdf(
+      sample.bytes,
+      jobName: 'AXIAL Test ($kind)',
+      printerName: printerName,
+      format: sample.format,
+    );
+  }
+
+  /// Prompts for a destination path and writes PDF [bytes] to disk (`null` if cancelled).
+  Future<File?> savePdf(
+    Uint8List bytes,
+    String suggestedName, {
+    ReportSavePathPicker? pickPath,
+  }) async {
+    Session.requireUser();
+    try {
+      final String? chosenPath = await (pickPath ?? _pickPath)(
+        suggestedName,
+        'pdf',
+      );
+      if (chosenPath == null || chosenPath.trim().isEmpty) {
+        return null;
+      }
+      final File out = File(chosenPath);
+      await out.writeAsBytes(bytes, flush: true);
+      AppLogger.info('print', 'Saved PDF file $suggestedName');
+      return out;
+    } on AppException {
+      rethrow;
+    } catch (e, st) {
+      AppLogger.error('print', 'Saving PDF $suggestedName failed', e, st);
+      throw const AppException(
+        'Could not save the file. Check folder permissions and try again.',
+        key: 'errExportFailed',
+      );
+    }
+  }
+
+  void _requireReportPermission(String reportId) {
+    switch (reportId) {
+      case 'sales-register':
+        Session.requirePermission(Permission.viewSalesRegister);
+      case 'purchase-register':
+        Session.requirePermission(Permission.viewPurchaseRegister);
+      default:
+        Session.requirePermission(Permission.viewGstReports);
+    }
+  }
+
+  Future<T> _runPrintOp<T>(String jobName, Future<T> Function() op) async {
+    try {
+      return await op();
+    } on AppException {
+      rethrow;
+    } catch (e, st) {
+      AppLogger.error('print', 'Print operation failed ($jobName)', e, st);
+      final String reason = e.toString().trim().isEmpty
+          ? 'Unknown printer error'
+          : e.toString().trim();
+      throw AppException(
+        'Printing failed: $reason',
+        key: 'errPrintFailed',
+        params: <String, String>{'reason': reason},
+      );
+    }
+  }
+
+  static Future<Uint8List?> _defaultFileBytesLoader(String path) async {
+    final File f = File(path);
+    if (!await f.exists()) {
+      return null;
+    }
+    final int size = await f.length();
+    if (size <= 0 || size > 1024 * 1024) {
+      return null;
+    }
+    return f.readAsBytes();
+  }
+
+  static Future<String?> _defaultPickPath(
+    String suggestedName,
+    String extension,
+  ) async {
+    final Uri? uri = await FilePicker.saveFile(
+      dialogTitle: 'Save $suggestedName',
+      fileName: suggestedName,
+      bytes: Uint8List(0),
+    );
+    return uri?.toFilePath();
+  }
+}
+
+/// Provides the application [PrintService].
+final Provider<PrintService> printServiceProvider = Provider<PrintService>(
+  (Ref ref) => PrintService(
+    ref.watch(printerGatewayProvider),
+    ref.watch(salesServiceProvider),
+    ref.watch(companyServiceProvider),
+    ref.watch(settingsServiceProvider),
+    ref.watch(itemServiceProvider),
+  ),
+);

@@ -274,4 +274,62 @@ void main() {
     final Map<String, String> updated = await nextEmission;
     expect(updated['sales_prefix'], 'BILL');
   });
+
+  test('validates print_after_save_type, invoice_language, and M8 label settings ranges and decimals', () async {
+    await service.set('print_after_save_type', 'receipt');
+    await service.set('print_after_save_type', 'a4');
+    await service.set('invoice_language', 'ml');
+    await service.set('invoice_language', 'en');
+    await service.set('label_columns', '10');
+    await service.set('label_rows', '20');
+    await service.set('label_width_mm', '20');
+    await service.set('label_height_mm', '10.5');
+    await service.set('label_margin_top_mm', '4.5');
+    await service.set('label_gap_x_mm', '50');
+
+    for (final (String key, String bad) in <(String, String)>[
+      ('print_after_save_type', 'thermal'),
+      ('print_after_save_type', 'none'),
+      ('invoice_language', 'hi'),
+      ('receipt_width_mm', '72'),
+    ]) {
+      await expectLater(
+        service.set(key, bad),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errInvalidSettingValue',
+          ),
+        ),
+      );
+    }
+
+    for (final (String key, String bad) in <(String, String)>[
+      ('label_columns', '0'),
+      ('label_columns', '11'),
+      ('label_rows', '0'),
+      ('label_rows', '21'),
+      ('label_width_mm', '19.9'),
+      ('label_width_mm', '210.1'),
+      ('label_width_mm', '70.12'),
+      ('label_height_mm', '9.9'),
+      ('label_height_mm', '297.1'),
+      ('label_margin_top_mm', '-1'),
+      ('label_margin_left_mm', '50.1'),
+      ('label_gap_x_mm', '4.55'),
+      ('label_gap_y_mm', '51'),
+    ]) {
+      await expectLater(
+        service.set(key, bad),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errInvalidLabelSetting',
+          ),
+        ),
+      );
+    }
+  });
 }

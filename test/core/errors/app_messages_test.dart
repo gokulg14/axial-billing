@@ -85,6 +85,7 @@ void main() {
           'errInvalidDateRange': <String, String>{},
           'errExportFailed': <String, String>{},
           'errTooManyRowsForPdf': <String, String>{},
+          'errInvalidLabelSetting': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

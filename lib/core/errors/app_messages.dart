@@ -150,6 +150,8 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errExportFailed;
     case 'errTooManyRowsForPdf':
       return l10n.errTooManyRowsForPdf;
+    case 'errInvalidLabelSetting':
+      return l10n.errInvalidLabelSetting;
     default:
       return e.message;
   }
