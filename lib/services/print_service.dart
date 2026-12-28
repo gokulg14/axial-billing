@@ -21,6 +21,8 @@ import 'print/invoice_pdf.dart';
 import 'print/print_models.dart';
 import 'print/print_samples.dart';
 import 'print/printer_gateway.dart';
+import 'print/receipt_layout.dart';
+import 'print/receipt_pdf.dart';
 import 'report_export_service.dart';
 import 'report_models.dart';
 import 'report_pdf_builder.dart' as report_pdf;
@@ -86,6 +88,23 @@ class PrintService {
     return buildInvoiceA4Pdf(layout, theme, logoBytes: logoBytes);
   }
 
+  /// Builds a 58 mm or 80 mm thermal receipt PDF for [invoiceId]. Needs [Permission.viewSalesRegister].
+  Future<Uint8List> buildReceipt(int invoiceId) async {
+    Session.requirePermission(Permission.viewSalesRegister);
+    final InvoiceDetail detail = await _sales.get(invoiceId);
+    final CompanyRow company = await _requireCompany();
+    final int widthMm = await _settings.getInt('receipt_width_mm');
+    final String lang = await _settings.getString('invoice_language');
+    final ReceiptLayout layout = ReceiptLayoutBuilder.fromDetail(
+      detail,
+      company,
+      PrintStrings.forLanguage(lang),
+      widthMm: widthMm,
+    );
+    final pw.ThemeData theme = await _themeLoader();
+    return buildReceiptPdf(layout, theme);
+  }
+
   /// Builds and sends invoice [invoiceId] to the configured [kind] printer. Needs [Permission.viewSalesRegister].
   Future<void> printInvoice(int invoiceId, PrintKind kind) async {
     Session.requirePermission(Permission.viewSalesRegister);
@@ -102,7 +121,15 @@ class PrintService {
       );
       return;
     }
-    throw UnimplementedError('Receipt printing implemented in M8 Step 4.');
+    final int widthMm = await _settings.getInt('receipt_width_mm');
+    final Uint8List bytes = await buildReceipt(invoiceId);
+    final String printer = await _settings.getString('default_receipt_printer');
+    await printPdf(
+      bytes,
+      jobName: 'Receipt #$invoiceId',
+      printerName: printer,
+      format: receiptPageFormat(widthMm),
+    );
   }
 
   Future<CompanyRow> _requireCompany() async {
