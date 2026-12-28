@@ -148,6 +148,8 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errInvalidDateRange;
     case 'errExportFailed':
       return l10n.errExportFailed;
+    case 'errTooManyRowsForPdf':
+      return l10n.errTooManyRowsForPdf;
     default:
       return e.message;
   }

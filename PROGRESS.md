@@ -51,9 +51,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S5 `ReportTableView` (fixed header, `ListView.builder` with `itemExtent: 36`, pinned totals, empty state), `ReportsHubScreen` (role-filtered cards), `ReportScreen` (quick range presets, custom `DateField`s, Show, PDF/CSV export, `reportTableProvider` family), `/reports` and `/reports/:id` guards, `reports*` ARB keys, and widget tests
 - M7 S6 `DashboardScreen` (`dashboardDataProvider.autoDispose`, 6 role-filtered KPI cards in 24 pt bold tabular figures, 7-day `fl_chart` `BarChart` with `DD/MM` labels and rupee tooltips, Top 5 items & Low stock lists, New Sale/New Purchase/Refresh shortcuts), `dashboard*` ARB keys, `/dashboard` route, and widget tests (commit 325a013)
 - M7 S7 Performance test (`test/perf/reports_perf_test.dart`, `@Tags(['perf'])`: 20k sales / 60k lines + 5k purchases + 2k-row PDF), optimized `buildReportPdf` (`pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, `maxPages: 500`; 2,000-row PDF dropped from 54.0 s to 8.96 s standalone / 10.61 s full-suite), polish checks, and tag `m7-done`
+- M7 export safety (`chore(m7): export safety`): exposed `buildReportPdfHeaderRow` (`repeat: true`) + 120-row multi-page verification, enforced `kMaxPdfReportRows = 5000` (`errTooManyRowsForPdf`) on PDF export while keeping CSV unlimited, and recorded M7 facts
 
 ## Current
-- M7 complete (Steps 1–7, tag `m7-done`, 196 tests including `@Tags(['perf'])`)
+- M8 started (Task 0 complete; starting M8 Step 1)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -109,9 +110,9 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
   - `AppShell` routes User taps on `Purchases` directly to `/purchases/new` when `purchase_by_user == 1`, and `/purchases` router redirect also sends User with `purchase_by_user == 1` to `/purchases/new`.
   - Sales & purchase draft notifiers/screens: `PurchaseDraftNotifier` (`purchaseDraftProvider`), `SalesDraftNotifier` (`salesDraftProvider`), `PurchaseEntryScreen` calls `supplierInvoiceExists` for all roles allowed to create purchases.
 - M7 shared models, PDF, reporting & dashboard APIs:
-  - `ColType`, `ReportColumn`, `ReportTable`, and column constants (`kSalesRegisterColumns`, `kPurchaseRegisterColumns`, `kGstSummaryColumns`, `kHsnSummaryColumns`) in `lib/services/report_models.dart`.
+  - `ColType`, `ReportColumn`, `ReportTable`, `kReportDescriptors`, the 4 report IDs (`sales-register`, `purchase-register`, `gst-summary`, `hsn-summary`), and column constants (`kSalesRegisterColumns`, `kPurchaseRegisterColumns`, `kGstSummaryColumns`, `kHsnSummaryColumns`) in `lib/services/report_models.dart`.
   - `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary`) & `DashboardService` (`load()`, `DashboardData`, `DayTotal`, `TopItem`), plus `reportTableProvider` family (`(String id, String from, String to)`) and `dashboardDataProvider.autoDispose`.
-  - `PdfFonts.theme({loader})` (`lib/core/pdf/pdf_fonts.dart`), `buildReportPdf` (`lib/services/report_pdf_builder.dart`, A4 landscape, `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, & `maxPages: 500`), `buildReportCsv` (`lib/services/report_csv.dart`, BOM + CRLF), `ReportExportService` (`lib/services/report_export_service.dart`, passes `bytes: Uint8List(0)` to `FilePicker.saveFile` and writes bytes with `File.writeAsBytes`).
+  - `PdfFonts.theme({loader})` (`lib/core/pdf/pdf_fonts.dart`), `buildReportPdf` (`lib/services/report_pdf_builder.dart`, A4 landscape, `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, repeating `buildReportPdfHeaderRow`, & `maxPages: 500`), `buildReportCsv` (`lib/services/report_csv.dart`, BOM + CRLF), `ReportExportService` (`lib/services/report_export_service.dart`, passes `bytes: Uint8List(0)` to `FilePicker.saveFile`, writes bytes with `File.writeAsBytes`, injectable `pickPath`, enforces `kMaxPdfReportRows = 5000` with `errTooManyRowsForPdf`).
   - Shared `ReportTableView` (`lib/widgets/report_table_view.dart`), `todayRange`/`thisMonthRange`/`lastMonthRange`/`thisFinancialYearRange`/`isValidIsoDate` (`lib/core/utils/dates.dart`), plus 5 `beforeOpen` reporting indexes (`schemaVersion` stays `1`).
 
 ### Resolved Package Versions

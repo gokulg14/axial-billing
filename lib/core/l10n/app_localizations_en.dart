@@ -1291,4 +1291,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardAllStockOk => 'All active items are above reorder level.';
+
+  @override
+  String get errTooManyRowsForPdf =>
+      'Too many rows for a PDF. Use CSV or choose a shorter date range.';
 }

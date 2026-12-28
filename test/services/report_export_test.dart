@@ -245,4 +245,133 @@ void main() {
       ),
     );
   });
+
+  test('buildReportPdf sets repeat: true on table header row and paginates a 120-row table', () async {
+    final pw.TableRow headerRow = buildReportPdfHeaderRow(
+      kSalesRegisterColumns,
+    );
+    expect(headerRow.repeat, isTrue);
+
+    final pw.ThemeData theme = await PdfFonts.theme(
+      loader: (String assetPath) async {
+        final Uint8List bytes = await File(assetPath).readAsBytes();
+        return ByteData.sublistView(bytes);
+      },
+    );
+    final ReportTable table120 = ReportTable(
+      id: 'sales-register',
+      title: 'Sales Register',
+      titleKey: 'reportsSalesRegister',
+      columns: kSalesRegisterColumns,
+      rows: List<List<Object?>>.generate(
+        120,
+        (int i) => <Object?>[
+          '2026-11-10',
+          'INV/2026-27/${(i + 1).toString().padLeft(4, '0')}',
+          'Customer $i',
+          '',
+          10000,
+          900,
+          900,
+          0,
+          11800,
+        ],
+      ),
+    );
+    final Uint8List pdfBytes = await buildReportPdf(
+      table120,
+      company,
+      '2026-11-01',
+      '2026-11-30',
+      theme,
+    );
+    final String rawPdf = latin1.decode(pdfBytes);
+    final int pageCount = RegExp(r'/Type\s*/Page\b').allMatches(rawPdf).length;
+    expect(pageCount, greaterThan(1));
+  });
+
+  test('ReportExportService allows 5000 rows for PDF, refuses 5001 with errTooManyRowsForPdf, and allows 5001 for CSV', () async {
+    final Directory tempDir = await Directory.systemTemp.createTemp(
+      'axial_export_limit_',
+    );
+    addTearDown(() async {
+      if (await tempDir.exists()) {
+        await tempDir.delete(recursive: true);
+      }
+    });
+
+    List<Object?> makeRow(int i) => <Object?>[
+      '2026-11-10',
+      'INV/2026-27/${(i + 1).toString().padLeft(4, '0')}',
+      'Customer $i',
+      '',
+      10000,
+      900,
+      900,
+      0,
+      11800,
+    ];
+
+    final ReportTable table5000 = ReportTable(
+      id: 'sales-register',
+      title: 'Sales Register',
+      titleKey: 'reportsSalesRegister',
+      columns: kSalesRegisterColumns,
+      rows: List<List<Object?>>.generate(5000, makeRow),
+    );
+    final ReportTable table5001 = ReportTable(
+      id: 'sales-register',
+      title: 'Sales Register',
+      titleKey: 'reportsSalesRegister',
+      columns: kSalesRegisterColumns,
+      rows: List<List<Object?>>.generate(5001, makeRow),
+    );
+
+    final ReportExportService exporter = ReportExportService(
+      themeLoader: () => PdfFonts.theme(
+        loader: (String assetPath) async {
+          final Uint8List bytes = await File(assetPath).readAsBytes();
+          return ByteData.sublistView(bytes);
+        },
+      ),
+    );
+
+    // 5000 rows passes the limit check (cancelling picker cleanly returns null without throwing).
+    final File? allowed = await exporter.exportPdf(
+      table5000,
+      company,
+      '2026-11-01',
+      '2026-11-30',
+      pickPath: (_, _) async => null,
+    );
+    expect(allowed, isNull);
+
+    // 5001 rows throws errTooManyRowsForPdf immediately.
+    await expectLater(
+      exporter.exportPdf(
+        table5001,
+        company,
+        '2026-11-01',
+        '2026-11-30',
+        pickPath: (String name, _) async => p.join(tempDir.path, name),
+      ),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errTooManyRowsForPdf',
+        ),
+      ),
+    );
+
+    // CSV export has no row limit and still succeeds for 5001 rows.
+    final File? csvOut = await exporter.exportCsv(
+      table5001,
+      '2026-11-01',
+      '2026-11-30',
+      pickPath: (String name, _) async => p.join(tempDir.path, name),
+    );
+    expect(csvOut, isNotNull);
+    expect(await csvOut!.exists(), isTrue);
+  });
 }

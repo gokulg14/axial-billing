@@ -20,6 +20,9 @@ typedef ReportSavePathPicker = Future<String?> Function(
   String extension,
 );
 
+/// Maximum number of data rows permitted in a PDF report export.
+const int kMaxPdfReportRows = 5000;
+
 /// Exports [ReportTable] to A4 PDF and Excel-ready UTF-8 BOM CSV files.
 class ReportExportService {
   ReportExportService({
@@ -39,6 +42,12 @@ class ReportExportService {
     String to, {
     ReportSavePathPicker? pickPath,
   }) async {
+    if (table.rows.length > kMaxPdfReportRows) {
+      throw const AppException(
+        'Too many rows for a PDF. Use CSV or choose a shorter date range.',
+        key: 'errTooManyRowsForPdf',
+      );
+    }
     try {
       final String suggested = _suggestedFileName(table.id, from, to, 'pdf');
       final String? chosenPath = await (pickPath ?? _pickPath)(
@@ -60,6 +69,8 @@ class ReportExportService {
       await out.writeAsBytes(bytes, flush: true);
       AppLogger.info('reports', 'Exported PDF report id=${table.id}');
       return out;
+    } on AppException {
+      rethrow;
     } catch (e, st) {
       AppLogger.error('reports', 'PDF export failed for ${table.id}', e, st);
       throw const AppException(

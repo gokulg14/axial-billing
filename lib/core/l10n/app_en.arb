@@ -579,5 +579,6 @@
   "dashboardOpenItems": "Open Items",
   "dashboardRefresh": "Refresh",
   "dashboardNoSalesYet": "No sales recorded this month.",
-  "dashboardAllStockOk": "All active items are above reorder level."
+  "dashboardAllStockOk": "All active items are above reorder level.",
+  "errTooManyRowsForPdf": "Too many rows for a PDF. Use CSV or choose a shorter date range."
 }

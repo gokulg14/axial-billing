@@ -377,4 +377,99 @@ void main() {
       }
     },
   );
+
+  testWidgets(
+    'ReportScreen shows errTooManyRowsForPdf error toast when exporting >5000 rows to PDF',
+    (WidgetTester tester) async {
+      final ReportTable hugeTable = ReportTable(
+        id: 'sales-register',
+        title: 'Sales Register',
+        titleKey: 'reportsSalesRegister',
+        columns: kSalesRegisterColumns,
+        rows: List<List<Object?>>.generate(
+          5001,
+          (int i) => <Object?>[
+            '2026-11-10',
+            'INV/$i',
+            'Customer',
+            '',
+            10000,
+            900,
+            900,
+            0,
+            11800,
+          ],
+        ),
+      );
+
+      tester.view.physicalSize = const Size(1366, 768);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final AppDatabase db = AppDatabase(NativeDatabase.memory());
+      addTearDown(() async {
+        Session.current = null;
+        await db.close();
+      });
+
+      final ProviderContainer container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(() => DateTime(2026, 11, 23, 10, 0)),
+          passwordHasherProvider.overrideWithValue(
+            const PasswordHasher(iterations: 10, useIsolate: false),
+          ),
+          reportTableProvider.overrideWith(
+            (Ref ref, ReportQuery q) async => hugeTable,
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container
+          .read(authServiceProvider)
+          .createFirstAdmin('admin1', 'Shop Admin', 'pass1234');
+      Session.current = adminUser;
+      await container
+          .read(companyServiceProvider)
+          .save(
+            const CompanyRow(
+              id: 1,
+              name: 'Test Shop',
+              address: 'Kochi',
+              phone: '',
+              email: '',
+              gstin: '32AAAAA0000A1Z5',
+              stateCode: '32',
+              stateName: 'Kerala',
+              logoPath: null,
+              invoiceFooter: '',
+              appName: 'AXIAL',
+              appLogoPath: null,
+            ),
+          );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const AxialApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      container.read(sessionProvider.notifier).setUser(adminUser);
+      await tester.pumpAndSettle();
+      container.read(appRouterProvider).go('/reports/sales-register');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Export PDF'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Too many rows for a PDF. Use CSV or choose a shorter date range.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 }

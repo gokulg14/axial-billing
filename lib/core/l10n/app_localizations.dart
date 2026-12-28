@@ -2491,6 +2491,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All active items are above reorder level.'**
   String get dashboardAllStockOk;
+
+  /// No description provided for @errTooManyRowsForPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many rows for a PDF. Use CSV or choose a shorter date range.'**
+  String get errTooManyRowsForPdf;
 }
 
 class _AppLocalizationsDelegate

@@ -84,6 +84,7 @@ void main() {
           'errEditStockSold': <String, String>{'item': 'Rice'},
           'errInvalidDateRange': <String, String>{},
           'errExportFailed': <String, String>{},
+          'errTooManyRowsForPdf': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

@@ -110,6 +110,40 @@ Future<Uint8List> buildReportPdf(
   return doc.save();
 }
 
+/// Builds the repeating header row used at the top of every report PDF page.
+pw.TableRow buildReportPdfHeaderRow(
+  List<ReportColumn> cols, {
+  pw.EdgeInsets cellPad = const pw.EdgeInsets.symmetric(
+    horizontal: 5,
+    vertical: 4,
+  ),
+  pw.TextStyle headerStyle = const pw.TextStyle(
+    fontSize: 9,
+    fontWeight: pw.FontWeight.bold,
+  ),
+}) {
+  const pw.BoxDecoration headerDeco = pw.BoxDecoration(
+    color: PdfColors.grey200,
+  );
+  return pw.TableRow(
+    repeat: true,
+    decoration: headerDeco,
+    children: <pw.Widget>[
+      for (final ReportColumn col in cols)
+        pw.Padding(
+          padding: cellPad,
+          child: pw.Text(
+            col.header,
+            style: headerStyle,
+            textAlign: _isNumericCol(col.type)
+                ? pw.TextAlign.right
+                : pw.TextAlign.left,
+          ),
+        ),
+    ],
+  );
+}
+
 List<pw.TableRow> _buildTableRows({
   required List<ReportColumn> cols,
   required List<List<String>> rowsData,
@@ -125,21 +159,7 @@ List<pw.TableRow> _buildTableRows({
   );
   const pw.BoxDecoration oddDeco = pw.BoxDecoration(color: PdfColors.grey50);
   final List<pw.TableRow> result = <pw.TableRow>[
-    pw.TableRow(
-      repeat: true,
-      decoration: headerDeco,
-      children: <pw.Widget>[
-        for (int c = 0; c < cols.length; c++)
-          pw.Padding(
-            padding: cellPad,
-            child: pw.Text(
-              cols[c].header,
-              style: headerStyle,
-              textAlign: textAligns[c],
-            ),
-          ),
-      ],
-    ),
+    buildReportPdfHeaderRow(cols, cellPad: cellPad, headerStyle: headerStyle),
   ];
   for (int r = 0; r < rowsData.length; r++) {
     final int rowNum = r + 1;
