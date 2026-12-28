@@ -49,10 +49,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S3 `DashboardRepository`, `DashboardData`/`DayTotal`/`TopItem`, `DashboardService` (64-bit overflow-safe profit SQL, sign-aware margin, 7-day trend, top 5 items with name tie-break, low stock <= 5, User role null fields), and tests
 - M7 S4 Added `assets/fonts/` to `pubspec.yaml`, implemented `PdfFonts` (with injectable loader), `buildReportPdf` (A4 landscape, repeating headers, bold totals row, Page x of y), `buildReportCsv` (UTF-8 BOM + CRLF + plain values), `ReportExportService`, and tests (real bundled fonts + Malayalam + 300-row multi-page + cancel/write/error)
 - M7 S5 `ReportTableView` (fixed header, `ListView.builder` with `itemExtent: 36`, pinned totals, empty state), `ReportsHubScreen` (role-filtered cards), `ReportScreen` (quick range presets, custom `DateField`s, Show, PDF/CSV export, `reportTableProvider` family), `/reports` and `/reports/:id` guards, `reports*` ARB keys, and widget tests
-- M7 S6 `DashboardScreen` (`dashboardDataProvider.autoDispose`, 6 role-filtered KPI cards in 24 pt bold tabular figures, 7-day `fl_chart` `BarChart` with `DD/MM` labels and rupee tooltips, Top 5 items & Low stock lists, New Sale/New Purchase/Refresh shortcuts), `dashboard*` ARB keys, `/dashboard` route, and widget tests
+- M7 S6 `DashboardScreen` (`dashboardDataProvider.autoDispose`, 6 role-filtered KPI cards in 24 pt bold tabular figures, 7-day `fl_chart` `BarChart` with `DD/MM` labels and rupee tooltips, Top 5 items & Low stock lists, New Sale/New Purchase/Refresh shortcuts), `dashboard*` ARB keys, `/dashboard` route, and widget tests (commit 325a013)
+- M7 S7 Performance test (`test/perf/reports_perf_test.dart`, `@Tags(['perf'])`: 20k sales / 60k lines + 5k purchases + 2k-row PDF), optimized `buildReportPdf` (`pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, `maxPages: 500`; 2,000-row PDF dropped from 54.0 s to 8.96 s standalone / 10.61 s full-suite), polish checks, and tag `m7-done`
 
 ## Current
-- M7 S6 complete; starting M7 S7 (20k/5k performance benchmark + 2k-row PDF test, polish, and tag `m7-done`)
+- M7 complete (Steps 1–7, tag `m7-done`, 196 tests including `@Tags(['perf'])`)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -107,6 +108,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
   - `PurchaseService` (`lib/services/purchase_service.dart`, `purchase_models.dart`, `purchase_providers.dart`): `preview` (`PurchasePreview`, works without `supplierId` or `supplierInvoiceNo`), `create` (updates `items.purchase_price` via `divRoundHalfUp(taxable * 1000, qtyMilli)` from the last line per item only when `updateItemPrices == true` and `newCost != existing`, writing `item_cost_updated` audit entries; requires valid `supplierId` and `1..30` char `supplierInvoiceNo`), `update` (same-FY check, final per-item stock check throwing `errEditStockSold`, leaves `purchase_price` untouched), `cancel` (`errCancelStockSold` if reversal would go negative), `get` (`PurchaseDetail`), `list` (`List<PurchaseListRow>`, `limit: 200`), and `supplierInvoiceExists` (allowed for `Permission.viewPurchaseRegister` OR `Permission.createPurchase` including `User` when `purchase_by_user == 1`).
   - `AppShell` routes User taps on `Purchases` directly to `/purchases/new` when `purchase_by_user == 1`, and `/purchases` router redirect also sends User with `purchase_by_user == 1` to `/purchases/new`.
   - Sales & purchase draft notifiers/screens: `PurchaseDraftNotifier` (`purchaseDraftProvider`), `SalesDraftNotifier` (`salesDraftProvider`), `PurchaseEntryScreen` calls `supplierInvoiceExists` for all roles allowed to create purchases.
+- M7 shared models, PDF, reporting & dashboard APIs:
+  - `ColType`, `ReportColumn`, `ReportTable`, and column constants (`kSalesRegisterColumns`, `kPurchaseRegisterColumns`, `kGstSummaryColumns`, `kHsnSummaryColumns`) in `lib/services/report_models.dart`.
+  - `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary`) & `DashboardService` (`load()`, `DashboardData`, `DayTotal`, `TopItem`), plus `reportTableProvider` family (`(String id, String from, String to)`) and `dashboardDataProvider.autoDispose`.
+  - `PdfFonts.theme({loader})` (`lib/core/pdf/pdf_fonts.dart`), `buildReportPdf` (`lib/services/report_pdf_builder.dart`, A4 landscape, `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, & `maxPages: 500`), `buildReportCsv` (`lib/services/report_csv.dart`, BOM + CRLF), `ReportExportService` (`lib/services/report_export_service.dart`, passes `bytes: Uint8List(0)` to `FilePicker.saveFile` and writes bytes with `File.writeAsBytes`).
+  - Shared `ReportTableView` (`lib/widgets/report_table_view.dart`), `todayRange`/`thisMonthRange`/`lastMonthRange`/`thisFinancialYearRange`/`isValidIsoDate` (`lib/core/utils/dates.dart`), plus 5 `beforeOpen` reporting indexes (`schemaVersion` stays `1`).
 
 ### Resolved Package Versions
 
@@ -144,6 +150,8 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - `StockService.applyMovement(...)` takes no `Transaction` parameter (AI Guide section 1); `ItemService.movements(int itemId)` returns `List<StockMovementEntry>` (`movement` + computed `balanceMilli`) instead of bare `StockMovementRow`; `PartyService.findByPhone(String phone, {int? excludeId})` includes an optional `excludeId` and normalizes `+91`/`0` prefixes; `SearchField<T>` defers barcode scanner-speed heuristics to M8.
 - `SalesService.preview` returns `SalesPreview` (both line results and `InvoiceTotals`), `create`/`update` return `SalesInvoiceRow`, `list` returns `List<InvoiceListRow>` (ordered newest first with `limit = 200`, leaving the default current-month date range to the M5b UI filter), and `NumberSeriesService.next` omits the `tx` parameter per AI Guide section 1.
 - M6 mirrors `SalesService`: `PurchaseService.preview` returns `PurchasePreview`, `create`/`update` return `PurchaseInvoiceRow`, `get` returns `PurchaseDetail`, `list` returns `List<PurchaseListRow>` (`limit = 200`), and `PurchaseService.preview` allows omitted supplier/`supplierInvoiceNo` so live totals update immediately as items are scanned.
+
+- M7 `ReportExportService` passes `bytes: Uint8List(0)` in `FilePicker.saveFile` because `file_picker` `13.4.1` makes `bytes` a required parameter and deprecates `type`/`allowedExtensions`, then writes the real bytes with `File.writeAsBytes`; `buildReportPdf` uses `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, and `maxPages: 500` instead of `TableHelper.fromTextArray` (`defaultVerticalAlignment: .full` + `IntrinsicColumnWidth` took 54 s for 2,000 rows vs 8.96 s).
 
 ## Known issues
 - none yet

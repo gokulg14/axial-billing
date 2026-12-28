@@ -20,12 +20,6 @@ Future<Uint8List> buildReportPdf(
 ) async {
   final pw.Document doc = pw.Document(theme: theme);
   final List<ReportColumn> cols = table.columns;
-  final Map<int, pw.AlignmentGeometry> alignments = <int, pw.AlignmentGeometry>{
-    for (int i = 0; i < cols.length; i++)
-      i: _isNumericCol(cols[i].type)
-          ? pw.Alignment.centerRight
-          : pw.Alignment.centerLeft,
-  };
 
   final List<List<String>> rowsData = <List<String>>[
     for (final List<Object?> row in table.rows)
@@ -56,10 +50,34 @@ Future<Uint8List> buildReportPdf(
     fontWeight: pw.FontWeight.bold,
   );
 
+  final Map<int, pw.TableColumnWidth> colWidths = <int, pw.TableColumnWidth>{
+    for (int i = 0; i < cols.length; i++)
+      i: pw.FlexColumnWidth(_colFlex(cols[i])),
+  };
+  final List<pw.TextAlign> textAligns = <pw.TextAlign>[
+    for (final ReportColumn col in cols)
+      _isNumericCol(col.type) ? pw.TextAlign.right : pw.TextAlign.left,
+  ];
+  const pw.EdgeInsets cellPad = pw.EdgeInsets.symmetric(
+    horizontal: 5,
+    vertical: 4,
+  );
+  final List<pw.TableRow> tableRows = _buildTableRows(
+    cols: cols,
+    rowsData: rowsData,
+    totalsRowIndex: totalsRowIndex,
+    textAligns: textAligns,
+    cellPad: cellPad,
+    headerStyle: headerStyle,
+    cellStyle: cellStyle,
+    totalStyle: totalStyle,
+  );
+
   doc.addPage(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4.landscape,
       margin: const pw.EdgeInsets.all(24),
+      maxPages: 500,
       header: (pw.Context ctx) => _buildPageHeader(table, company, from, to),
       footer: (pw.Context ctx) => pw.Container(
         padding: const pw.EdgeInsets.only(top: 6),
@@ -78,39 +96,73 @@ Future<Uint8List> buildReportPdf(
         ),
       ),
       build: (pw.Context ctx) => <pw.Widget>[
-        pw.TableHelper.fromTextArray(
-          context: ctx,
-          headers: cols.map((ReportColumn c) => c.header).toList(),
-          data: rowsData,
-          cellAlignments: alignments,
-          headerAlignments: alignments,
-          headerStyle: headerStyle,
-          cellStyle: cellStyle,
-          headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
-          oddRowDecoration: const pw.BoxDecoration(color: PdfColors.grey50),
+        pw.Table(
           border: pw.TableBorder.all(color: PdfColors.grey400, width: 0.5),
-          cellPadding: const pw.EdgeInsets.symmetric(
-            horizontal: 5,
-            vertical: 4,
-          ),
-          textStyleBuilder: (int col, dynamic data, int rowNum) {
-            if (totalsRowIndex != null && rowNum == totalsRowIndex) {
-              return totalStyle;
-            }
-            return cellStyle;
-          },
-          cellDecoration: (int col, dynamic data, int rowNum) {
-            if (totalsRowIndex != null && rowNum == totalsRowIndex) {
-              return const pw.BoxDecoration(color: PdfColors.grey200);
-            }
-            return const pw.BoxDecoration();
-          },
+          columnWidths: colWidths,
+          defaultColumnWidth: const pw.FlexColumnWidth(1.0),
+          defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
+          children: tableRows,
         ),
       ],
     ),
   );
 
   return doc.save();
+}
+
+List<pw.TableRow> _buildTableRows({
+  required List<ReportColumn> cols,
+  required List<List<String>> rowsData,
+  required int? totalsRowIndex,
+  required List<pw.TextAlign> textAligns,
+  required pw.EdgeInsets cellPad,
+  required pw.TextStyle headerStyle,
+  required pw.TextStyle cellStyle,
+  required pw.TextStyle totalStyle,
+}) {
+  const pw.BoxDecoration headerDeco = pw.BoxDecoration(
+    color: PdfColors.grey200,
+  );
+  const pw.BoxDecoration oddDeco = pw.BoxDecoration(color: PdfColors.grey50);
+  final List<pw.TableRow> result = <pw.TableRow>[
+    pw.TableRow(
+      repeat: true,
+      decoration: headerDeco,
+      children: <pw.Widget>[
+        for (int c = 0; c < cols.length; c++)
+          pw.Padding(
+            padding: cellPad,
+            child: pw.Text(
+              cols[c].header,
+              style: headerStyle,
+              textAlign: textAligns[c],
+            ),
+          ),
+      ],
+    ),
+  ];
+  for (int r = 0; r < rowsData.length; r++) {
+    final int rowNum = r + 1;
+    final bool isTotal = totalsRowIndex != null && rowNum == totalsRowIndex;
+    final pw.TextStyle style = isTotal ? totalStyle : cellStyle;
+    final pw.BoxDecoration? deco = isTotal
+        ? headerDeco
+        : (r.isOdd ? oddDeco : null);
+    final List<String> row = rowsData[r];
+    result.add(
+      pw.TableRow(
+        decoration: deco,
+        children: <pw.Widget>[
+          for (int c = 0; c < cols.length; c++)
+            pw.Padding(
+              padding: cellPad,
+              child: pw.Text(row[c], style: style, textAlign: textAligns[c]),
+            ),
+        ],
+      ),
+    );
+  }
+  return result;
 }
 
 pw.Widget _buildPageHeader(
@@ -177,6 +229,23 @@ bool _isNumericCol(ColType type) =>
     type == ColType.qty ||
     type == ColType.integer ||
     type == ColType.percent;
+
+double _colFlex(ReportColumn col) {
+  switch (col.type) {
+    case ColType.date:
+      return 1.05;
+    case ColType.money:
+      return 1.25;
+    case ColType.qty:
+      return 0.95;
+    case ColType.integer:
+      return 0.8;
+    case ColType.percent:
+      return 0.85;
+    case ColType.text:
+      return 1.6;
+  }
+}
 
 String _formatPdfCell(Object? value, ColType type) {
   if (value == null) {
