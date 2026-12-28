@@ -51,10 +51,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S5 `ReportTableView` (fixed header, `ListView.builder` with `itemExtent: 36`, pinned totals, empty state), `ReportsHubScreen` (role-filtered cards), `ReportScreen` (quick range presets, custom `DateField`s, Show, PDF/CSV export, `reportTableProvider` family), `/reports` and `/reports/:id` guards, `reports*` ARB keys, and widget tests
 - M7 S6 `DashboardScreen` (`dashboardDataProvider.autoDispose`, 6 role-filtered KPI cards in 24 pt bold tabular figures, 7-day `fl_chart` `BarChart` with `DD/MM` labels and rupee tooltips, Top 5 items & Low stock lists, New Sale/New Purchase/Refresh shortcuts), `dashboard*` ARB keys, `/dashboard` route, and widget tests (commit 325a013)
 - M7 S7 Performance test (`test/perf/reports_perf_test.dart`, `@Tags(['perf'])`: 20k sales / 60k lines + 5k purchases + 2k-row PDF), optimized `buildReportPdf` (`pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, `maxPages: 500`; 2,000-row PDF dropped from 54.0 s to 8.96 s standalone / 10.61 s full-suite), polish checks, and tag `m7-done`
-- M7 export safety (`chore(m7): export safety`): exposed `buildReportPdfHeaderRow` (`repeat: true`) + 120-row multi-page verification, enforced `kMaxPdfReportRows = 5000` (`errTooManyRowsForPdf`) on PDF export while keeping CSV unlimited, and recorded M7 facts
+- M7 export safety (`chore(m7): export safety`): exposed `buildReportPdfHeaderRow` (`repeat: true`) + 120-row multi-page verification, enforced `kMaxPdfReportRows = 5000` (`errTooManyRowsForPdf`) on PDF export while keeping CSV unlimited, and recorded M7 facts (commit c86ee43)
+- M8 S1 `amountInWords` (`0`..`1000` crore Indian numbering), `PrintStrings` (`en`/`ml` 33-key print bundle), `InvoiceLayoutBuilder` (`InvoiceLayout`), `ReceiptLayoutBuilder` (`ReceiptLayout`), and tests
 
 ## Current
-- M8 started (Task 0 complete; starting M8 Step 1)
+- M8 S1 complete; starting M8 S2 (`PrinterGateway`, `PrintService` core, settings validation, providers)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
