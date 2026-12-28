@@ -7,13 +7,18 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../core/errors/app_exception.dart';
+import '../core/india/states.dart';
 import '../core/logging/app_logger.dart';
 import '../core/pdf/pdf_fonts.dart';
+import '../core/pdf/print_strings.dart';
 import '../core/session/permission.dart';
 import '../core/session/session.dart';
 import '../data/database.dart';
 import 'company_service.dart';
 import 'item_service.dart';
+import 'print/invoice_layout.dart';
+import 'print/invoice_pdf.dart';
+import 'print/print_models.dart';
 import 'print/print_samples.dart';
 import 'print/printer_gateway.dart';
 import 'report_export_service.dart';
@@ -41,8 +46,6 @@ class PrintService {
        _pickPath = pickPath ?? _defaultPickPath;
 
   final PrinterGateway _gateway;
-  // Used by Steps 3-6 invoice, receipt, and label builders.
-  // ignore: unused_field
   final SalesService _sales;
   final CompanyService _company;
   final SettingsService _settings;
@@ -50,8 +53,6 @@ class PrintService {
   // ignore: unused_field
   final ItemService _items;
   final Future<pw.ThemeData> Function() _themeLoader;
-  // Used by Step 3 A4 invoice logo loader.
-  // ignore: unused_field
   final Future<Uint8List?> Function(String path) _fileBytesLoader;
   final ReportSavePathPicker _pickPath;
 
@@ -59,6 +60,60 @@ class PrintService {
   Future<List<String>> listPrinters() async {
     Session.requirePermission(Permission.editSettings);
     return _gateway.listPrinters();
+  }
+
+  /// Builds an A4 tax invoice PDF for [invoiceId]. Needs [Permission.viewSalesRegister].
+  Future<Uint8List> buildInvoiceA4(int invoiceId) async {
+    Session.requirePermission(Permission.viewSalesRegister);
+    final InvoiceDetail detail = await _sales.get(invoiceId);
+    final CompanyRow company = await _requireCompany();
+    final String lang = await _settings.getString('invoice_language');
+    final PrintStrings strings = PrintStrings.forLanguage(lang);
+    final String companyState =
+        kIndianStates[company.stateCode] ?? company.stateCode;
+    final InvoiceLayout layout = InvoiceLayoutBuilder.fromDetail(
+      detail,
+      company,
+      companyState,
+      strings,
+    );
+    final String? logoPath = layout.logoPath;
+    Uint8List? logoBytes;
+    if (logoPath != null && logoPath.trim().isNotEmpty) {
+      logoBytes = await _fileBytesLoader(logoPath);
+    }
+    final pw.ThemeData theme = await _themeLoader();
+    return buildInvoiceA4Pdf(layout, theme, logoBytes: logoBytes);
+  }
+
+  /// Builds and sends invoice [invoiceId] to the configured [kind] printer. Needs [Permission.viewSalesRegister].
+  Future<void> printInvoice(int invoiceId, PrintKind kind) async {
+    Session.requirePermission(Permission.viewSalesRegister);
+    if (kind == PrintKind.a4) {
+      final Uint8List bytes = await buildInvoiceA4(invoiceId);
+      final String printer = await _settings.getString(
+        'default_invoice_printer',
+      );
+      await printPdf(
+        bytes,
+        jobName: 'Invoice #$invoiceId',
+        printerName: printer,
+        format: PdfPageFormat.a4,
+      );
+      return;
+    }
+    throw UnimplementedError('Receipt printing implemented in M8 Step 4.');
+  }
+
+  Future<CompanyRow> _requireCompany() async {
+    final CompanyRow? company = await _company.get();
+    if (!CompanyService.isSetupComplete(company)) {
+      throw const AppException(
+        'Complete the company setup first.',
+        key: 'errCompanySetup',
+      );
+    }
+    return company!;
   }
 
   /// Builds an A4 landscape PDF for a report [table].

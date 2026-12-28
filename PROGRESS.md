@@ -53,10 +53,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M7 S7 Performance test (`test/perf/reports_perf_test.dart`, `@Tags(['perf'])`: 20k sales / 60k lines + 5k purchases + 2k-row PDF), optimized `buildReportPdf` (`pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, `maxPages: 500`; 2,000-row PDF dropped from 54.0 s to 8.96 s standalone / 10.61 s full-suite), polish checks, and tag `m7-done`
 - M7 export safety (`chore(m7): export safety`): exposed `buildReportPdfHeaderRow` (`repeat: true`) + 120-row multi-page verification, enforced `kMaxPdfReportRows = 5000` (`errTooManyRowsForPdf`) on PDF export while keeping CSV unlimited, and recorded M7 facts (commit c86ee43)
 - M8 S1 `amountInWords` (`0`..`1000` crore Indian numbering), `PrintStrings` (`en`/`ml` 33-key print bundle), `InvoiceLayoutBuilder` (`InvoiceLayout`), `ReceiptLayoutBuilder` (`ReceiptLayout`), and tests (commit cf15545)
-- M8 S2 `PrinterGateway` (`PrintingGateway` + `printerGatewayProvider`), `PrintService` core (`listPrinters`, `printPdf`, `savePdf`, `testPrint`, `printReport`, `buildReportPdf`), `SettingsService` M8 key validation (`errInvalidLabelSetting`), `FakePrinterGateway`, and tests
+- M8 S2 `PrinterGateway` (`PrintingGateway` + `printerGatewayProvider`), `PrintService` core (`listPrinters`, `printPdf`, `savePdf`, `testPrint`, `printReport`, `buildReportPdf`), `SettingsService` M8 key validation (`errInvalidLabelSetting`), `FakePrinterGateway`, and tests (commit 624f520)
+- M8 S3 `buildInvoiceA4Pdf` (`invoice_pdf.dart`, `invoice_pdf_sections.dart`, `invoice_pdf_totals.dart`), `PrintService.buildInvoiceA4` & `printInvoice(PrintKind.a4)` with repeating items header, tax summary, amount in words, logo safety, `Page x of y`, diagonal `CANCELLED` watermark, and tests
 
 ## Current
-- M8 S2 complete; starting M8 S3 (A4 invoice PDF & `PrintService.buildInvoiceA4`)
+- M8 S3 complete; starting M8 S4 (`buildReceipt` & 80/58 mm thermal receipt PDF)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
