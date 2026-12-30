@@ -68,10 +68,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M9 S5 (`feat(m9): owner tools, diagnostics export, and demo data`): `OwnerToolsService`, `DemoDataService` (40 items incl. 4 Malayalam / 10 customers / 5 suppliers / 4 purchases / 30 sales), `OwnerToolsScreen` cards, `demo_safety_path` setting, and tests (commit 763ea00)
 - M9 S6 (`feat(m9): malayalam batch 1`..`batch 9`): Malayalam ARB translation (529 keys), `PrintStrings._ml`, `CsvReader`, `tool/export_translation_sheet.dart` (`docs/TRANSLATION_REVIEW.csv`), `tool/import_translation_sheet.dart`, placeholder & glossary tests, and `ItemsScreen` Wrap overflow fix (commit f711109)
 - M9 S7 (`feat(m9): installer, windows metadata, and release build verification`): Windows installer (`installer/axial_setup.iss`, `build.bat`, `installer/README.md`), `Runner.rc`/`main.cpp` AXIAL Billing branding, `README.md`, `CHANGELOG.md`, `assets/branding/README.txt`, `.iss` verification test, and single release build (`43,312,283` bytes / `41.31 MB` in `build\windows\x64\runner\Release\`) (commit 43a65da)
-- M9 S8 QA regression suite (`T1`–`T20` in `test/qa/qa_regression_test.dart`), canonical `kAllShellSweepRoutes`/`isAppRouteAllowed` (`lib/core/router/app_routes.dart`), and `test/qa/screen_sweep_test.dart` covering all roles (`owner`, `admin`, `user`) in `en` and `ml` at `1366x768`
+- M9 S8 (`feat(m9): qa regression suite and en-ml screen sweep`): QA regression suite (`T1`–`T20` in `test/qa/qa_regression_test.dart`), canonical `kAllShellSweepRoutes`/`isAppRouteAllowed` (`lib/core/router/app_routes.dart`), and `test/qa/screen_sweep_test.dart` covering all roles (`owner`, `admin`, `user`) in `en` and `ml` at `1366x768` (commit 954c40e)
+- M9 S9 Documentation (`Docs/USER_GUIDE_EN.md`, `Docs/DEMO_SCRIPT.md`, `Docs/APPROVAL_SHEET.md`, `Docs/QA_MANUAL.md`, `docs/QA_MANUAL.md`), final full test run (including `perf` tag), and tag `m9-done`
 
 ## Current
-- M9 S9 User/Demo/Approval/QA documentation in `Docs/` & `docs/`, `PROGRESS.md` completion, final full test run (including `perf`), and tag `m9-done` next
+- Module M9 complete (Prototype build verified through `m9-done`)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
