@@ -490,4 +490,14 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'Admin Malayalam SalesEntryScreen renders at 1366x768 without overflow',
+    (WidgetTester tester) async {
+      await pumpSalesNew(tester, actor: adminUser, locale: const Locale('ml'));
+      expect(tester.takeException(), isNull);
+      expect(find.text('INV/2026-27/0001'), findsOneWidget);
+      expect(find.text('Save & Print (F8)'), findsOneWidget);
+    },
+  );
 }

@@ -208,9 +208,9 @@ class PrintService {
     required String jobName,
     String? printerName,
     PdfPageFormat? format,
-  }) {
+  }) async {
     Session.requireUser();
-    return dispatchPrintPdf(
+    await dispatchPrintPdf(
       _gateway,
       bytes,
       jobName: jobName,
@@ -259,7 +259,7 @@ class PrintService {
     Uint8List bytes,
     String suggestedName, {
     ReportSavePathPicker? pickPath,
-  }) {
+  }) async {
     Session.requireUser();
     return writeSavedPdfFile(bytes, suggestedName, pickPath ?? _pickPath);
   }

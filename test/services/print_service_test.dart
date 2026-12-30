@@ -3,14 +3,19 @@ import 'dart:io';
 
 import 'package:axial_billing/core/errors/app_exception.dart';
 import 'package:axial_billing/core/pdf/pdf_fonts.dart';
+import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/session/app_user.dart';
 import 'package:axial_billing/core/session/role.dart';
 import 'package:axial_billing/core/session/session.dart';
 import 'package:axial_billing/data/database.dart';
 import 'package:axial_billing/data/providers.dart';
+import 'package:axial_billing/services/auth_service.dart';
 import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/item_service.dart';
+import 'package:axial_billing/services/party_service.dart';
+import 'package:axial_billing/services/password_hasher.dart';
 import 'package:axial_billing/services/print_service.dart';
+import 'package:axial_billing/services/report_models.dart';
 import 'package:axial_billing/services/sales_service.dart';
 import 'package:axial_billing/services/settings_service.dart';
 import 'package:drift/native.dart';
@@ -208,4 +213,181 @@ void main() {
       expect(await saved!.readAsBytes(), pdfBytes);
     },
   );
+
+  test('enforces role permissions across all PrintService methods', () async {
+    const AppUser ownerUser = AppUser(
+      id: 3,
+      username: 'owner',
+      fullName: 'Owner',
+      role: Role.owner,
+      mustChangePassword: false,
+    );
+    final DateTime fixedClock = DateTime(2026, 11, 23, 10, 0);
+    final ProviderContainer scoped = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(() => fixedClock),
+        printerGatewayProvider.overrideWithValue(gateway),
+        passwordHasherProvider.overrideWithValue(
+          const PasswordHasher(iterations: 10, useIsolate: false),
+        ),
+      ],
+    );
+    addTearDown(scoped.dispose);
+
+    await scoped
+        .read(authServiceProvider)
+        .createFirstAdmin('admin', 'Admin', 'AdminPass@1');
+    Session.current = adminUser;
+    await scoped
+        .read(companyServiceProvider)
+        .save(
+          const CompanyRow(
+            id: 1,
+            name: 'Test Shop',
+            address: 'Kochi',
+            phone: '',
+            email: '',
+            gstin: '32AAAAA0000A1Z5',
+            stateCode: '32',
+            stateName: 'Kerala',
+            logoPath: null,
+            invoiceFooter: '',
+            appName: 'AXIAL',
+            appLogoPath: null,
+          ),
+        );
+    final ItemRow item = await scoped
+        .read(itemServiceProvider)
+        .create(
+          const ItemInput(
+            name: 'T-A',
+            hsn: '1234',
+            unit: 'Nos',
+            purchasePrice: 5000,
+            sellingPrice: 10000,
+            mrp: 10000,
+            taxRateId: 3,
+            openingStockMilli: 10000,
+          ),
+        );
+    final PartyRow walkIn = await scoped.read(partyServiceProvider).walkIn();
+    final SalesInvoiceRow inv = await scoped
+        .read(salesServiceProvider)
+        .create(
+          SalesDraft(
+            date: fixedClock,
+            partyId: walkIn.id,
+            lines: <SalesLineInput>[
+              SalesLineInput(itemId: item.id, qtyMilli: 1000, rate: 10000),
+            ],
+          ),
+        );
+    final PrintService scopedPrint = PrintService(
+      gateway,
+      scoped.read(salesServiceProvider),
+      scoped.read(companyServiceProvider),
+      scoped.read(settingsServiceProvider),
+      scoped.read(itemServiceProvider),
+      themeLoader: () => PdfFonts.theme(
+        loader: (String assetPath) async {
+          final Uint8List bytes = await File(assetPath).readAsBytes();
+          return ByteData.sublistView(bytes);
+        },
+      ),
+    );
+    const LabelLayout layout = LabelLayout(
+      columns: 3,
+      rows: 8,
+      labelWidthMm: 70,
+      labelHeightMm: 37,
+      marginTopMm: 0,
+      marginLeftMm: 0,
+      gapXMm: 0,
+      gapYMm: 0,
+    );
+    const ReportTable gstReport = ReportTable(
+      id: 'gst-summary',
+      title: 'GST Summary',
+      titleKey: 'reportsGstSummary',
+      columns: kGstSummaryColumns,
+      rows: <List<Object?>>[],
+    );
+    const ReportTable salesReport = ReportTable(
+      id: 'sales-register',
+      title: 'Sales Register',
+      titleKey: 'reportsSalesRegister',
+      columns: kSalesRegisterColumns,
+      rows: <List<Object?>>[],
+    );
+
+    // Admin and Owner succeed on every PrintService method.
+    for (final AppUser actor in <AppUser>[adminUser, ownerUser]) {
+      Session.current = actor;
+      await scopedPrint.listPrinters();
+      await scopedPrint.testPrint('HP LaserJet', 'a4');
+      await scopedPrint.buildInvoiceA4(inv.id);
+      await scopedPrint.buildReceipt(inv.id);
+      await scopedPrint.printInvoice(inv.id, PrintKind.a4);
+      await scopedPrint.buildLabelSheet(<LabelRequest>[
+        LabelRequest(itemId: item.id, copies: 1),
+      ], layout);
+      await scopedPrint.printLabels(<LabelRequest>[
+        LabelRequest(itemId: item.id, copies: 1),
+      ], layout);
+      await scopedPrint.printReport(gstReport, '2026-11-01', '2026-11-30');
+    }
+
+    // User can print invoices and Sales Register, but cannot listPrinters, testPrint, labels, or GST report.
+    Session.current = staffUser;
+    await scopedPrint.buildInvoiceA4(inv.id);
+    await scopedPrint.buildReceipt(inv.id);
+    await scopedPrint.printInvoice(inv.id, PrintKind.a4);
+    await scopedPrint.printReport(salesReport, '2026-11-01', '2026-11-30');
+
+    for (final Future<Object?> Function() denied
+        in <Future<Object?> Function()>[
+          () => scopedPrint.listPrinters(),
+          () => scopedPrint.testPrint('HP LaserJet', 'a4'),
+          () => scopedPrint.buildLabelSheet(<LabelRequest>[
+            LabelRequest(itemId: item.id, copies: 1),
+          ], layout),
+          () => scopedPrint.printLabels(<LabelRequest>[
+            LabelRequest(itemId: item.id, copies: 1),
+          ], layout),
+          () => scopedPrint.printReport(gstReport, '2026-11-01', '2026-11-30'),
+        ]) {
+      await expectLater(
+        denied(),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errNotAllowed',
+          ),
+        ),
+      );
+    }
+
+    // Null session denied everywhere.
+    Session.current = null;
+    for (final Future<Object?> Function() denied
+        in <Future<Object?> Function()>[
+          () => scopedPrint.listPrinters(),
+          () => scopedPrint.buildInvoiceA4(inv.id),
+          () => scopedPrint.printPdf(Uint8List(0), jobName: 'X'),
+          () => scopedPrint.savePdf(Uint8List(0), 'x.pdf'),
+        ]) {
+      await expectLater(
+        denied(),
+        throwsA(
+          isA<AppException>().having(
+            (AppException e) => e.key,
+            'key',
+            'errNotAllowed',
+          ),
+        ),
+      );
+    }
+  });
 }

@@ -58,10 +58,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M8 S4 `buildReceiptPdf` (`receipt_pdf.dart`), `PrintService.buildReceipt` & `printInvoice(PrintKind.receipt)` on `PdfPageFormat.roll80`/`roll57` with 3 mm margins, 2-line items, Code 128 barcode, and tests (commit f61380d)
 - M8 S5 `LabelRequest`/`LabelLayout`/`labelSlots` (`label_models.dart`), `buildLabelSheetPdf` (`label_pdf.dart`), `ItemRepository.findByIds`/`ItemService.getByIds`, `PrintService.buildLabelSheet`/`printLabels`, `errLabelLayoutTooBig`/`errTooManyLabels`/`errNoBarcodeItems`, and tests (commit eae2ac5)
 - M8 S6 `PrintersTab` (`PrintersLabelGridSection`/`PrinterPickerRow`/`PrinterFormatControls`), `LanguageTab` invoice language, `PrintPreviewDialog` (`pdfPreviewBuilderProvider`), `showAppToast` action parameter, `SalesEntryScreen` Save & Print (`F8` + Retry dialog + one-off format override), `SalesListTable`/`InvoiceDetailDialog` Print & Preview menus, `ReportScreen` Print button & `ReportExportService` delegation to `PrintService.buildReportPdf`, and tests (commit a14d15e)
-- M8 S7 `ItemsScreen` & `ItemsTable` selection checkboxes + Admin/Owner `Print labels` button, `LabelPrintDialog` (`label_print_dialog_rows.dart`), `ScanDetector` (`scan_detector.dart`), scanner-hardened `SearchField` (`Tab`/`Enter` without overlay, focus retention), `initialBarcode` on `ItemFormDialog`/`ItemFormFields`, repeat-scan notifier tests, and widget tests
+- M8 S7 `ItemsScreen` & `ItemsTable` selection checkboxes + Admin/Owner `Print labels` button, `LabelPrintDialog` (`label_print_dialog_rows.dart`), `ScanDetector` (`scan_detector.dart`), scanner-hardened `SearchField` (`Tab`/`Enter` without overlay, focus retention), `initialBarcode` on `ItemFormDialog`/`ItemFormFields`, repeat-scan notifier tests, and widget tests (commit c04c7ea)
+- M8 S8 Full `PrintService` role permission matrix test, Malayalam overflow verification across printing screens, `PROGRESS.md` facts & deviations update, and tag `m8-done`
 
 ## Current
-- M8 S7 complete; starting M8 S8 (polish, role-permission & overflow verification, `PROGRESS.md` update, tag `m8-done`)
+- M8 complete (Steps 1–8, tag `m8-done`, all unit/widget/perf tests passing)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
@@ -121,6 +122,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
   - `ReportService` (`salesRegister`, `purchaseRegister`, `gstSummary`, `hsnSummary`) & `DashboardService` (`load()`, `DashboardData`, `DayTotal`, `TopItem`), plus `reportTableProvider` family (`(String id, String from, String to)`) and `dashboardDataProvider.autoDispose`.
   - `PdfFonts.theme({loader})` (`lib/core/pdf/pdf_fonts.dart`), `buildReportPdf` (`lib/services/report_pdf_builder.dart`, A4 landscape, `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, repeating `buildReportPdfHeaderRow`, & `maxPages: 500`), `buildReportCsv` (`lib/services/report_csv.dart`, BOM + CRLF), `ReportExportService` (`lib/services/report_export_service.dart`, passes `bytes: Uint8List(0)` to `FilePicker.saveFile`, writes bytes with `File.writeAsBytes`, injectable `pickPath`, enforces `kMaxPdfReportRows = 5000` with `errTooManyRowsForPdf`).
   - Shared `ReportTableView` (`lib/widgets/report_table_view.dart`), `todayRange`/`thisMonthRange`/`lastMonthRange`/`thisFinancialYearRange`/`isValidIsoDate` (`lib/core/utils/dates.dart`), plus 5 `beforeOpen` reporting indexes (`schemaVersion` stays `1`).
+- M8 printing, labels & scanner APIs:
+  - `amountInWords(int paise)` (`lib/core/utils/amount_in_words.dart`, `0..1000000000000` paise), `PrintStrings.forLanguage` (`lib/core/pdf/print_strings.dart`), `ScanDetector` (`lib/core/utils/scan_detector.dart`, `onChanged`, `isScan`, `reset`, `cleanBarcode`), `showAppToast(..., actionLabel:, onAction:)`.
+  - Pure layout models: `InvoiceLayoutBuilder.fromDetail` (`lib/services/print/invoice_layout.dart`) and `ReceiptLayoutBuilder.fromDetail` (`lib/services/print/receipt_layout.dart`), strictly reading stored document/line columns.
+  - `PrinterGateway` / `PrintingGateway` / `printerGatewayProvider` (`lib/services/print/printer_gateway.dart`), `PrintService` (`lib/services/print_service.dart` + `print_dispatcher.dart` + `invoice_pdf.dart` + `receipt_pdf.dart` + `label_models.dart` + `label_pdf.dart`), `ItemService.getByIds`, and `ReportExportService` delegating report PDF rendering to `PrintService.buildReportPdf`.
+  - UI & hardening: `PrintersTab`, `LanguageTab` (`invoice_language`), `PrintPreviewDialog` (`pdfPreviewBuilderProvider`), `SalesEntryScreen` Save & Print (`F8`) with Retry/Close dialog & one-off format choice, `SalesListTable` / `InvoiceDetailDialog` Print & Preview menus, `ReportScreen` Print button, `LabelPrintDialog`, `ItemsScreen` checkboxes + `Print labels`, `SearchField` scan mode (`Tab`/`Enter` without overlay), `initialBarcode` on `showItemFormDialog`/`ItemFormFields`.
 
 ### Resolved Package Versions
 
@@ -160,6 +166,8 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M6 mirrors `SalesService`: `PurchaseService.preview` returns `PurchasePreview`, `create`/`update` return `PurchaseInvoiceRow`, `get` returns `PurchaseDetail`, `list` returns `List<PurchaseListRow>` (`limit = 200`), and `PurchaseService.preview` allows omitted supplier/`supplierInvoiceNo` so live totals update immediately as items are scanned.
 
 - M7 `ReportExportService` passes `bytes: Uint8List(0)` in `FilePicker.saveFile` because `file_picker` `13.4.1` makes `bytes` a required parameter and deprecates `type`/`allowedExtensions`, then writes the real bytes with `File.writeAsBytes`; `buildReportPdf` uses `pw.Table` with `FlexColumnWidth`, `TableCellVerticalAlignment.middle`, and `maxPages: 500` instead of `TableHelper.fromTextArray` (`defaultVerticalAlignment: .full` + `IntrinsicColumnWidth` took 54 s for 2,000 rows vs 8.96 s).
+- M8 thermal receipts use endless continuous roll height (`PdfPageFormat.roll80` / `PdfPageFormat.roll57` with `height: double.infinity` and `3 mm` margins) as `pdf` `3.13.1` natively resolves `Page` height to laid-out column size; fallback fixed page calculation is not needed unless an individual Windows driver rejects infinite roll height during hardware testing.
+- M8 `SearchField` (`lib/widgets/search_field.dart`) keeps its optional `VoidCallback? onNotFound` callback alongside the new `ValueChanged<String>? onBarcodeNotFound` and `DateTime Function()? clock` parameters so existing search call sites and tests keep working unchanged.
 
 ## Known issues
 - none yet
