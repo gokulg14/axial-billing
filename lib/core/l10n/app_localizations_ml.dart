@@ -1460,165 +1460,168 @@ class AppLocalizationsMl extends AppLocalizations {
   String get itemsSelectAll => 'എല്ലാം തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get itemsAddWithBarcode => 'Add item with this barcode';
+  String get itemsAddWithBarcode => 'ഈ barcode ഉപയോഗിച്ച് ഇനം ചേർക്കുക';
 
   @override
   String errPrinterOffline(String name) {
-    return 'Printer $name is offline or not ready.';
+    return '$name പ്രിന്റർ ഓഫ്‌ലൈനിലാണ് അല്ലെങ്കിൽ തയ്യാറല്ല.';
   }
 
   @override
   String printPrinterOfflineOption(String name) {
-    return '$name (offline)';
+    return '$name (ഓഫ്‌ലൈൻ)';
   }
 
   @override
-  String get errBackupFolder => 'Could not create or access the backup folder.';
+  String get errBackupFolder =>
+      'ബാക്കപ്പ് ഫോൾഡർ സൃഷ്ടിക്കാനോ തുറക്കാനോ കഴിഞ്ഞില്ല.';
 
   @override
-  String get errRestoreConfirm => 'Type RESTORE in capitals to confirm.';
+  String get errRestoreConfirm =>
+      'സ്ഥിരീകരിക്കാൻ വലിയക്ഷരത്തിൽ RESTORE എന്ന് ടൈപ്പ് ചെയ്യുക.';
 
   @override
-  String get restoreCompletedToast => 'Database restored from backup.';
+  String get restoreCompletedToast =>
+      'ബാക്കപ്പിൽ നിന്ന് ഡാറ്റാബേസ് പുനഃസ്ഥാപിച്ചു.';
 
   @override
   String get restoreFailedToast =>
-      'Restore failed. Your previous data was kept.';
+      'പുനഃസ്ഥാപിക്കൽ പരാജയപ്പെട്ടു. പഴയ ഡാറ്റ സൂക്ഷിച്ചിട്ടുണ്ട്.';
 
   @override
-  String get backupTitle => 'Backup & Restore';
+  String get backupTitle => 'ബാക്കപ്പും പുനഃസ്ഥാപിക്കലും';
 
   @override
-  String get backupNoBackupYet => 'No backup yet';
+  String get backupNoBackupYet => 'ഇതുവരെ ബാക്കപ്പില്ല';
 
   @override
-  String get backupLastBackupLabel => 'Last successful backup';
+  String get backupLastBackupLabel => 'അവസാന വിജയകരമായ ബാക്കപ്പ്';
 
   @override
-  String get backupFolderLabel => 'Backup folder';
+  String get backupFolderLabel => 'ബാക്കപ്പ് ഫോൾഡർ';
 
   @override
-  String get backupChooseFolder => 'Choose folder';
+  String get backupChooseFolder => 'ഫോൾഡർ തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'ഇപ്പോൾ ബാക്കപ്പ് എടുക്കുക';
 
   @override
-  String get backupUsbDrivesLabel => 'Detected USB / drives';
+  String get backupUsbDrivesLabel => 'കണ്ടെത്തിയ USB / ഡ്രൈവുകൾ';
 
   @override
-  String get backupRestoreButton => 'Restore from file';
+  String get backupRestoreButton => 'ഫയലിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക';
 
   @override
   String get backupUnencryptedNote =>
-      'Backups are not encrypted. You can copy backup files to a USB drive or another PC — keep them in a safe place.';
+      'ബാക്കപ്പുകൾ എൻക്രിപ്റ്റ് ചെയ്തതല്ല. USB ഡ്രൈവിലോ മറ്റൊരു PC-യിലോ സുരക്ഷിതമായി സൂക്ഷിക്കുക.';
 
   @override
-  String get backupRecentTitle => 'Recent backups';
+  String get backupRecentTitle => 'സമീപകാല ബാക്കപ്പുകൾ';
 
   @override
-  String get backupNoHistoryYet => 'No backups recorded yet.';
+  String get backupNoHistoryYet => 'ഇതുവരെ ബാക്കപ്പുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.';
 
   @override
-  String get backupColTime => 'Time';
+  String get backupColTime => 'സമയം';
 
   @override
-  String get backupColType => 'Type';
+  String get backupColType => 'തരം';
 
   @override
-  String get backupColStatus => 'Status';
+  String get backupColStatus => 'നില';
 
   @override
-  String get backupColPath => 'File path';
+  String get backupColPath => 'ഫയൽ പാത്ത്';
 
   @override
-  String get backupStatusOk => 'OK';
+  String get backupStatusOk => 'ശരി';
 
   @override
-  String get backupStatusFailed => 'Failed';
+  String get backupStatusFailed => 'പരാജയപ്പെട്ടു';
 
   @override
-  String get backupTypeManual => 'Manual';
+  String get backupTypeManual => 'മാനുവൽ';
 
   @override
-  String get backupTypePreRestore => 'Pre-restore';
+  String get backupTypePreRestore => 'റീസ്റ്റോറിന് മുമ്പ്';
 
   @override
-  String get backupRestoreConfirmTitle => 'Restore Backup?';
+  String get backupRestoreConfirmTitle => 'ബാക്കപ്പ് പുനഃസ്ഥാപിക്കണോ?';
 
   @override
   String get backupRestoreWarning =>
-      'All current data entered after this backup will be replaced when the app restarts.';
+      'ആപ്പ് റീസ്റ്റാർട്ട് ചെയ്യുമ്പോൾ ഈ ബാക്കപ്പിന് ശേഷം നൽകിയ എല്ലാ ഡാറ്റയും മാറും.';
 
   @override
-  String get backupRestoreFileName => 'File';
+  String get backupRestoreFileName => 'ഫയൽ';
 
   @override
-  String get backupRestoreFileSize => 'Size';
+  String get backupRestoreFileSize => 'വലിപ്പം';
 
   @override
-  String get backupRestoreInvoiceCount => 'Sales invoices';
+  String get backupRestoreInvoiceCount => 'വിൽപ്പന ഇൻവോയ്സുകൾ';
 
   @override
-  String get backupRestoreFileDate => 'File date';
+  String get backupRestoreFileDate => 'ഫയൽ തീയതി';
 
   @override
-  String get backupRestoreTypeLabel => 'Type RESTORE to confirm';
+  String get backupRestoreTypeLabel =>
+      'സ്ഥിരീകരിക്കാൻ RESTORE എന്ന് ടൈപ്പ് ചെയ്യുക';
 
   @override
-  String get backupRestoreAction => 'Restore & Restart';
+  String get backupRestoreAction => 'പുനഃസ്ഥാപിച്ച് റീസ്റ്റാർട്ട് ചെയ്യുക';
 
   @override
   String get backupReminderNone =>
-      'No backup has been taken yet. Back up your shop data regularly.';
+      'ഇതുവരെ ബാക്കപ്പ് എടുത്തിട്ടില്ല. കടയിലെ ഡാറ്റ പതിവായി ബാക്കപ്പ് ചെയ്യുക.';
 
   @override
   String backupReminderOld(String days) {
-    return 'Last backup was $days days ago. Back up your shop data regularly.';
+    return 'അവസാന ബാക്കപ്പ് എടുത്തിട്ട് $days ദിവസമായി. പതിവായി ബാക്കപ്പ് ചെയ്യുക.';
   }
 
   @override
-  String get backupReminderAction => 'Back up now';
+  String get backupReminderAction => 'ഇപ്പോൾ ബാക്കപ്പ് എടുക്കുക';
 
   @override
-  String get auditLogNav => 'Audit Log';
+  String get auditLogNav => 'ഓഡിറ്റ് ലോഗ്';
 
   @override
-  String get auditTitle => 'Audit Log';
+  String get auditTitle => 'ഓഡിറ്റ് ലോഗ്';
 
   @override
-  String get auditFilterUser => 'User';
+  String get auditFilterUser => 'ഉപയോക്താവ്';
 
   @override
-  String get auditAllUsers => 'All users';
+  String get auditAllUsers => 'എല്ലാ ഉപയോക്താക്കളും';
 
   @override
-  String get auditClearFilters => 'Clear filters';
+  String get auditClearFilters => 'ഫിൽട്ടർ മായ്ക്കുക';
 
   @override
-  String get auditLimitNote => 'Showing up to 500 newest entries.';
+  String get auditLimitNote => 'ഏറ്റവും പുതിയ 500 എൻട്രികൾ വരെ കാണിക്കുന്നു.';
 
   @override
-  String get auditNoEntries =>
-      'No audit entries found for the selected filter.';
+  String get auditNoEntries => 'തിരഞ്ഞെടുത്ത ഫിൽട്ടറിൽ ഓഡിറ്റ് എൻട്രികളില്ല.';
 
   @override
-  String get auditColTime => 'Time';
+  String get auditColTime => 'സമയം';
 
   @override
-  String get auditColUser => 'User';
+  String get auditColUser => 'ഉപയോക്താവ്';
 
   @override
-  String get auditColAction => 'Action';
+  String get auditColAction => 'പ്രവർത്തി';
 
   @override
-  String get auditColEntity => 'Entity';
+  String get auditColEntity => 'ഘടകം';
 
   @override
   String get auditColEntityId => 'ID';
 
   @override
-  String get auditSystemUser => 'System';
+  String get auditSystemUser => 'സിസ്റ്റം';
 
   @override
   String get auditDetailTitle => 'Audit Entry Details';
