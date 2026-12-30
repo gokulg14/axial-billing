@@ -683,5 +683,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errBackupFolder": "Could not create or access the backup folder.",
+  "errRestoreConfirm": "Type RESTORE in capitals to confirm."
 }

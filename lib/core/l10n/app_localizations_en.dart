@@ -1466,4 +1466,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String printPrinterOfflineOption(String name) {
     return '$name (offline)';
   }
+
+  @override
+  String get errBackupFolder => 'Could not create or access the backup folder.';
+
+  @override
+  String get errRestoreConfirm => 'Type RESTORE in capitals to confirm.';
 }

@@ -90,6 +90,8 @@ void main() {
           'errTooManyLabels': <String, String>{},
           'errNoBarcodeItems': <String, String>{},
           'errPrinterOffline': <String, String>{'name': 'Canon'},
+          'errBackupFolder': <String, String>{},
+          'errRestoreConfirm': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

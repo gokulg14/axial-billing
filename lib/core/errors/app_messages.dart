@@ -44,10 +44,14 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errCancelStockSold(e.params['item'] ?? '');
     case 'errBackupFailed':
       return l10n.errBackupFailed(e.params['reason'] ?? '');
+    case 'errBackupFolder':
+      return l10n.errBackupFolder;
     case 'errRestoreInvalid':
       return l10n.errRestoreInvalid;
     case 'errRestoreNewer':
       return l10n.errRestoreNewer;
+    case 'errRestoreConfirm':
+      return l10n.errRestoreConfirm;
     case 'errPrintFailed':
       return l10n.errPrintFailed(e.params['reason'] ?? '');
     case 'errPrinterMissing':

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'database.dart';
@@ -10,3 +12,7 @@ final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((
   ref.onDispose(db.close);
   return db;
 });
+
+/// Provides the local AXIAL data directory resolver (overridable in tests).
+final Provider<Future<Directory> Function()> axialDataDirProvider =
+    Provider<Future<Directory> Function()>((Ref _) => axialDataDir);

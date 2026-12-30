@@ -2803,6 +2803,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} (offline)'**
   String printPrinterOfflineOption(String name);
+
+  /// No description provided for @errBackupFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create or access the backup folder.'**
+  String get errBackupFolder;
+
+  /// No description provided for @errRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type RESTORE in capitals to confirm.'**
+  String get errRestoreConfirm;
 }
 
 class _AppLocalizationsDelegate
