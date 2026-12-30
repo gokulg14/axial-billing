@@ -3007,6 +3007,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back up now'**
   String get backupReminderAction;
+
+  /// No description provided for @auditLogNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Log'**
+  String get auditLogNav;
+
+  /// No description provided for @auditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Log'**
+  String get auditTitle;
+
+  /// No description provided for @auditFilterUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get auditFilterUser;
+
+  /// No description provided for @auditAllUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'All users'**
+  String get auditAllUsers;
+
+  /// No description provided for @auditClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get auditClearFilters;
+
+  /// No description provided for @auditLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing up to 500 newest entries.'**
+  String get auditLimitNote;
+
+  /// No description provided for @auditNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No audit entries found for the selected filter.'**
+  String get auditNoEntries;
+
+  /// No description provided for @auditColTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get auditColTime;
+
+  /// No description provided for @auditColUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get auditColUser;
+
+  /// No description provided for @auditColAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get auditColAction;
+
+  /// No description provided for @auditColEntity.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity'**
+  String get auditColEntity;
+
+  /// No description provided for @auditColEntityId.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get auditColEntityId;
+
+  /// No description provided for @auditSystemUser.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get auditSystemUser;
+
+  /// No description provided for @auditDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Entry Details'**
+  String get auditDetailTitle;
+
+  /// No description provided for @auditOldData.
+  ///
+  /// In en, this message translates to:
+  /// **'Before (old JSON)'**
+  String get auditOldData;
+
+  /// No description provided for @auditNewData.
+  ///
+  /// In en, this message translates to:
+  /// **'After (new JSON)'**
+  String get auditNewData;
+
+  /// No description provided for @auditNoJsonData.
+  ///
+  /// In en, this message translates to:
+  /// **'(none)'**
+  String get auditNoJsonData;
+
+  /// No description provided for @aboutNav.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutNav;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About AXIAL'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get aboutVersionLabel;
+
+  /// No description provided for @aboutSchemaVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Database schema version'**
+  String get aboutSchemaVersionLabel;
+
+  /// No description provided for @aboutDataFolderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Data folder'**
+  String get aboutDataFolderLabel;
+
+  /// No description provided for @aboutSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Axial support contact'**
+  String get aboutSupportTitle;
+
+  /// No description provided for @aboutSupportName.
+  ///
+  /// In en, this message translates to:
+  /// **'Support contact name'**
+  String get aboutSupportName;
+
+  /// No description provided for @aboutSupportPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Support phone'**
+  String get aboutSupportPhone;
+
+  /// No description provided for @aboutSupportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get aboutSupportEmpty;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

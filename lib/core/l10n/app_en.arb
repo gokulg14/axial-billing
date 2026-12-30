@@ -724,5 +724,32 @@
       }
     }
   },
-  "backupReminderAction": "Back up now"
+  "backupReminderAction": "Back up now",
+  "auditLogNav": "Audit Log",
+  "auditTitle": "Audit Log",
+  "auditFilterUser": "User",
+  "auditAllUsers": "All users",
+  "auditClearFilters": "Clear filters",
+  "auditLimitNote": "Showing up to 500 newest entries.",
+  "auditNoEntries": "No audit entries found for the selected filter.",
+  "auditColTime": "Time",
+  "auditColUser": "User",
+  "auditColAction": "Action",
+  "auditColEntity": "Entity",
+  "auditColEntityId": "ID",
+  "auditSystemUser": "System",
+  "auditDetailTitle": "Audit Entry Details",
+  "auditOldData": "Before (old JSON)",
+  "auditNewData": "After (new JSON)",
+  "auditNoJsonData": "(none)",
+  "aboutNav": "About",
+  "aboutTitle": "About AXIAL",
+  "aboutVersionLabel": "Version",
+  "aboutSchemaVersionLabel": "Database schema version",
+  "aboutDataFolderLabel": "Data folder",
+  "aboutSupportTitle": "Axial support contact",
+  "aboutSupportName": "Support contact name",
+  "aboutSupportPhone": "Support phone",
+  "aboutSupportEmpty": "Not configured",
+  "close": "Close"
 }

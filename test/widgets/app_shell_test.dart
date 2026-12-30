@@ -150,6 +150,8 @@ void main() {
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Users'), findsOneWidget);
       expect(find.text('Backup'), findsOneWidget);
+      expect(find.text('Audit Log'), findsOneWidget);
+      expect(find.text('About'), findsOneWidget);
       expect(find.text('Owner Tools'), findsNothing);
 
       await tester.tap(find.text('Items'));
@@ -203,7 +205,9 @@ void main() {
       expect(find.text('Settings'), findsNothing);
       expect(find.text('Users'), findsNothing);
       expect(find.text('Backup'), findsNothing);
+      expect(find.text('Audit Log'), findsNothing);
       expect(find.text('Owner Tools'), findsNothing);
+      expect(find.text('About'), findsOneWidget);
 
       container.read(appRouterProvider).go('/users');
       await tester.pumpAndSettle();

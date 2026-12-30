@@ -97,10 +97,22 @@ final List<_NavItem> _navItems = <_NavItem>[
     isVisible: (Role role, _) => role.can(Permission.backupRestore),
   ),
   _NavItem(
+    route: '/audit',
+    icon: Icons.history_outlined,
+    label: (AppLocalizations l10n) => l10n.auditLogNav,
+    isVisible: (Role role, _) => role.can(Permission.viewAuditLog),
+  ),
+  _NavItem(
     route: '/owner',
     icon: Icons.admin_panel_settings_outlined,
     label: (AppLocalizations l10n) => l10n.ownerTools,
     isVisible: (Role role, _) => role.can(Permission.ownerTools),
+  ),
+  _NavItem(
+    route: '/about',
+    icon: Icons.info_outline,
+    label: (AppLocalizations l10n) => l10n.aboutNav,
+    isVisible: (_, _) => true,
   ),
 ];
 

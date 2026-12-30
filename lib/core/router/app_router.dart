@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/about/about_screen.dart';
+import '../../features/audit/audit_log_screen.dart';
 import '../../features/auth/change_password_screen.dart';
 import '../../features/auth/first_run_screen.dart';
 import '../../features/auth/login_screen.dart';
@@ -205,9 +207,19 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
                 const BackupScreen(),
           ),
           GoRoute(
+            path: '/audit',
+            builder: (BuildContext context, GoRouterState state) =>
+                const AuditLogScreen(),
+          ),
+          GoRoute(
             path: '/owner',
             builder: (BuildContext context, GoRouterState state) =>
                 const OwnerToolsScreen(),
+          ),
+          GoRoute(
+            path: '/about',
+            builder: (BuildContext context, GoRouterState state) =>
+                const AboutScreen(),
           ),
           GoRoute(
             path: '/setup',
@@ -254,6 +266,9 @@ bool _isRouteAllowed(AppUser user, String path, bool purchaseByUser) {
   }
   if (path == '/backup') {
     return user.role.can(Permission.backupRestore);
+  }
+  if (path == '/audit') {
+    return user.role.can(Permission.viewAuditLog);
   }
   if (path == '/owner') {
     return user.role.can(Permission.ownerTools);

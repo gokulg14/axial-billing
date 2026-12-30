@@ -1574,4 +1574,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupReminderAction => 'Back up now';
+
+  @override
+  String get auditLogNav => 'Audit Log';
+
+  @override
+  String get auditTitle => 'Audit Log';
+
+  @override
+  String get auditFilterUser => 'User';
+
+  @override
+  String get auditAllUsers => 'All users';
+
+  @override
+  String get auditClearFilters => 'Clear filters';
+
+  @override
+  String get auditLimitNote => 'Showing up to 500 newest entries.';
+
+  @override
+  String get auditNoEntries =>
+      'No audit entries found for the selected filter.';
+
+  @override
+  String get auditColTime => 'Time';
+
+  @override
+  String get auditColUser => 'User';
+
+  @override
+  String get auditColAction => 'Action';
+
+  @override
+  String get auditColEntity => 'Entity';
+
+  @override
+  String get auditColEntityId => 'ID';
+
+  @override
+  String get auditSystemUser => 'System';
+
+  @override
+  String get auditDetailTitle => 'Audit Entry Details';
+
+  @override
+  String get auditOldData => 'Before (old JSON)';
+
+  @override
+  String get auditNewData => 'After (new JSON)';
+
+  @override
+  String get auditNoJsonData => '(none)';
+
+  @override
+  String get aboutNav => 'About';
+
+  @override
+  String get aboutTitle => 'About AXIAL';
+
+  @override
+  String get aboutVersionLabel => 'Version';
+
+  @override
+  String get aboutSchemaVersionLabel => 'Database schema version';
+
+  @override
+  String get aboutDataFolderLabel => 'Data folder';
+
+  @override
+  String get aboutSupportTitle => 'Axial support contact';
+
+  @override
+  String get aboutSupportName => 'Support contact name';
+
+  @override
+  String get aboutSupportPhone => 'Support phone';
+
+  @override
+  String get aboutSupportEmpty => 'Not configured';
+
+  @override
+  String get close => 'Close';
 }

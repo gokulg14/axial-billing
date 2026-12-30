@@ -17,6 +17,7 @@ enum Permission {
   editSettings,
   manageUsers,
   backupRestore,
+  viewAuditLog,
   ownerTools,
 }
 
@@ -48,6 +49,7 @@ extension RolePermissions on Role {
           case Permission.editSettings:
           case Permission.manageUsers:
           case Permission.backupRestore:
+          case Permission.viewAuditLog:
           case Permission.ownerTools:
             return false;
         }

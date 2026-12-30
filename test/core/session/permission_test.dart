@@ -28,6 +28,7 @@ void main() {
       Permission.editSettings: (owner: true, admin: true, user: false),
       Permission.manageUsers: (owner: true, admin: true, user: false),
       Permission.backupRestore: (owner: true, admin: true, user: false),
+      Permission.viewAuditLog: (owner: true, admin: true, user: false),
       Permission.ownerTools: (owner: true, admin: false, user: false),
     };
 

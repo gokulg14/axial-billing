@@ -21,10 +21,20 @@ class LanguageTab extends ConsumerStatefulWidget {
 
 /// Public state exposing [save] for the setup wizard Finish button.
 class LanguageTabState extends ConsumerState<LanguageTab> {
+  final TextEditingController _supportNameCtrl = TextEditingController();
+  final TextEditingController _supportPhoneCtrl = TextEditingController();
   String? _selectedCode;
   String? _selectedInvoiceCode;
+  bool _supportLoaded = false;
   bool _saving = false;
   String? _errorText;
+
+  @override
+  void dispose() {
+    _supportNameCtrl.dispose();
+    _supportPhoneCtrl.dispose();
+    super.dispose();
+  }
 
   Future<void> _select(String code) async {
     setState(() {
@@ -33,6 +43,34 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
     });
     if (widget.showSaveButton) {
       await save(showSavedToast: true);
+    }
+  }
+
+  Future<void> _saveSupportContact() async {
+    if (_saving) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    setState(() {
+      _saving = true;
+      _errorText = null;
+    });
+    try {
+      final SettingsService settings = ref.read(settingsServiceProvider);
+      await settings.set('support_name', _supportNameCtrl.text);
+      await settings.set('support_phone', _supportPhoneCtrl.text);
+      if (mounted) {
+        showAppToast(context, l10n.infoSaved);
+      }
+    } on AppException catch (e) {
+      if (mounted) {
+        setState(() => _errorText = localizedMessage(l10n, e));
+      }
+    } catch (e, st) {
+      AppLogger.error('settings', 'Failed saving support contact', e, st);
+      if (mounted) {
+        setState(() => _errorText = l10n.errUnexpected);
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -108,6 +146,11 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
         _selectedCode ?? ref.watch(localeProvider).languageCode;
     final Map<String, String> allSettings =
         ref.watch(allSettingsProvider).value ?? const <String, String>{};
+    if (!_supportLoaded && allSettings.isNotEmpty) {
+      _supportLoaded = true;
+      _supportNameCtrl.text = allSettings['support_name'] ?? '';
+      _supportPhoneCtrl.text = allSettings['support_phone'] ?? '';
+    }
     final String currentInvoiceCode =
         _selectedInvoiceCode ??
         (allSettings['invoice_language'] == 'ml' ? 'ml' : 'en');
@@ -165,6 +208,28 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
                 ],
               ),
             ),
+            if (widget.showSaveButton) ...<Widget>[
+              const Divider(height: 28),
+              Text(
+                l10n.aboutSupportTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _supportNameCtrl,
+                decoration: InputDecoration(labelText: l10n.aboutSupportName),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _supportPhoneCtrl,
+                decoration: InputDecoration(labelText: l10n.aboutSupportPhone),
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: _saving ? null : _saveSupportContact,
+                child: Text(l10n.save),
+              ),
+            ],
             if (_errorText != null) ...<Widget>[
               const SizedBox(height: 16),
               Text(_errorText!, style: TextStyle(color: colors.error)),
