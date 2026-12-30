@@ -205,200 +205,201 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String errPrinterMissing(String name) {
-    return 'Printer $name was not found. Choose another printer.';
+    return '$name പ്രിന്റർ കണ്ടെത്തിയില്ല. മറ്റൊരു പ്രിന്റർ തിരഞ്ഞെടുക്കുക.';
   }
 
   @override
-  String get errBarcodeNotFound => 'Barcode not found.';
+  String get errBarcodeNotFound => 'barcode കണ്ടെത്തിയില്ല.';
 
   @override
-  String get errAlreadyRunning => 'AXIAL is already running on this computer.';
+  String get errAlreadyRunning =>
+      'AXIAL ഈ കമ്പ്യൂട്ടറിൽ ഇതിനകം പ്രവർത്തിക്കുന്നു.';
 
   @override
   String get errUnexpected =>
-      'Something went wrong. Nothing was saved. Please try again.';
+      'എന്തോ പിശക് സംഭവിച്ചു. ഒന്നും സേവ് ചെയ്തില്ല. വീണ്ടും ശ്രമിക്കുക.';
 
   @override
-  String get infoSaved => 'Saved.';
+  String get infoSaved => 'സേവ് ചെയ്തു.';
 
   @override
   String infoBackupDone(String file) {
-    return 'Backup saved: $file';
+    return 'ബാക്കപ്പ് സേവ് ചെയ്തു: $file';
   }
 
   @override
   String errTooManyLogins(String seconds) {
-    return 'Too many failed login attempts. Try again in $seconds seconds.';
+    return 'ലോഗിൻ ശ്രമങ്ങൾ കൂടുതലായി. $seconds സെക്കൻഡിന് ശേഷം ശ്രമിക്കുക.';
   }
 
   @override
   String get errInvalidUsername =>
-      'Username must be 3 to 30 characters (letters, digits, dot, dash, underscore).';
+      'ഉപയോക്തൃനാമം 3 മുതൽ 30 വരെ അക്ഷരങ്ങൾ വേണം (a-z, 0-9, ., -, _).';
 
   @override
-  String get errDuplicateUsername => 'This username is already taken.';
+  String get errDuplicateUsername => 'ഈ ഉപയോക്തൃനാമം ഇതിനകം ഉപയോഗിക്കുന്നു.';
 
   @override
-  String get errPasswordLong => 'Password must be at most 64 characters.';
+  String get errPasswordLong => 'പാസ്‌വേഡ് പരമാവധി 64 അക്ഷരങ്ങളായിരിക്കണം.';
 
   @override
-  String get errInvalidOldPassword => 'Current password is incorrect.';
+  String get errInvalidOldPassword => 'നിലവിലെ പാസ്‌വേഡ് തെറ്റാണ്.';
 
   @override
-  String get errCannotDisableSelf => 'You cannot disable your own account.';
+  String get errCannotDisableSelf =>
+      'സ്വന്തം അക്കൗണ്ട് പ്രവർത്തനരഹിതമാക്കാനാകില്ല.';
 
   @override
-  String get errLastAdmin => 'The last active admin cannot be disabled.';
+  String get errLastAdmin => 'അവസാന സജീവ അഡ്മിനെ നിർത്താനാകില്ല.';
 
   @override
-  String get errNameTooLong => 'Name must be at most 100 characters.';
+  String get errNameTooLong => 'പേര് പരമാവധി 100 അക്ഷരങ്ങളായിരിക്കണം.';
 
   @override
-  String get loginSubtitle => 'Sign in to continue';
+  String get loginSubtitle => 'തുടരാൻ ലോഗിൻ ചെയ്യുക';
 
   @override
-  String get showPassword => 'Show password';
+  String get showPassword => 'പാസ്‌വേഡ് കാണിക്കുക';
 
   @override
-  String get hidePassword => 'Hide password';
+  String get hidePassword => 'പാസ്‌വേഡ് മറയ്ക്കുക';
 
   @override
-  String get firstRunTitle => 'First-Time Setup';
+  String get firstRunTitle => 'പ്രാരംഭ സജ്ജീകരണം';
 
   @override
-  String get firstRunSubtitle => 'Create the administrator account to begin.';
+  String get firstRunSubtitle =>
+      'തുടങ്ങാൻ അഡ്മിനിസ്ട്രേറ്റർ അക്കൗണ്ട് സൃഷ്ടിക്കുക.';
 
   @override
-  String get fullName => 'Full name';
+  String get fullName => 'മുഴുവൻ പേര്';
 
   @override
-  String get confirmPassword => 'Confirm password';
+  String get confirmPassword => 'പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക';
 
   @override
-  String get createAdmin => 'Create Admin Account';
+  String get createAdmin => 'അഡ്മിൻ അക്കൗണ്ട് സൃഷ്ടിക്കുക';
 
   @override
-  String get changePasswordTitle => 'Change Password';
+  String get changePasswordTitle => 'പാസ്‌വേഡ് മാറ്റുക';
 
   @override
-  String get changePasswordRequired =>
-      'You must change your password before continuing.';
+  String get changePasswordRequired => 'തുടരുന്നതിന് മുമ്പ് പാസ്‌വേഡ് മാറ്റണം.';
 
   @override
-  String get oldPassword => 'Current password';
+  String get oldPassword => 'നിലവിലെ പാസ്‌വേഡ്';
 
   @override
-  String get newPassword => 'New password';
+  String get newPassword => 'പുതിയ പാസ്‌വേഡ്';
 
   @override
-  String get updatePassword => 'Update Password';
+  String get updatePassword => 'പാസ്‌വേഡ് പുതുക്കുക';
 
   @override
-  String get logout => 'Logout';
+  String get logout => 'ലോഗൗട്ട്';
 
   @override
-  String get notAllowedTitle => 'Not Allowed';
+  String get notAllowedTitle => 'അനുമതിയില്ല';
 
   @override
-  String get notAllowedMessage =>
-      'You do not have permission to view this page.';
+  String get notAllowedMessage => 'ഈ പേജ് കാണാൻ നിങ്ങൾക്ക് അനുമതിയില്ല.';
 
   @override
-  String get backToDashboard => 'Back to Dashboard';
+  String get backToDashboard => 'ഡാഷ്ബോർഡിലേക്ക് മടങ്ങുക';
 
   @override
-  String get addUser => 'Add User';
+  String get addUser => 'ഉപയോക്താവിനെ ചേർക്കുക';
 
   @override
-  String get resetPassword => 'Reset Password';
+  String get resetPassword => 'പാസ്‌വേഡ് റീസെറ്റ്';
 
   @override
-  String get disableUser => 'Disable';
+  String get disableUser => 'നിർത്തുക';
 
   @override
-  String get enableUser => 'Enable';
+  String get enableUser => 'സജീവമാക്കുക';
 
   @override
-  String get role => 'Role';
+  String get role => 'റോൾ';
 
   @override
-  String get roleOwner => 'Owner';
+  String get roleOwner => 'ഉടമ';
 
   @override
-  String get roleAdmin => 'Admin';
+  String get roleAdmin => 'അഡ്മിൻ';
 
   @override
-  String get roleUser => 'User';
+  String get roleUser => 'ഉപയോക്താവ്';
 
   @override
-  String get status => 'Status';
+  String get status => 'നില';
 
   @override
-  String get active => 'Active';
+  String get active => 'സജീവം';
 
   @override
-  String get inactive => 'Inactive';
+  String get inactive => 'നിഷ്ക്രിയം';
 
   @override
-  String get lastLogin => 'Last Login';
+  String get lastLogin => 'അവസാന ലോഗിൻ';
 
   @override
-  String get never => 'Never';
+  String get never => 'ഒരിക്കലുമില്ല';
 
   @override
-  String get actions => 'Actions';
+  String get actions => 'നടപടികൾ';
 
   @override
-  String get noUsersFound => 'No users found.';
+  String get noUsersFound => 'ഉപയോക്താക്കളെ കണ്ടെത്തിയില്ല.';
 
   @override
-  String get userCreated => 'User created.';
+  String get userCreated => 'ഉപയോക്താവിനെ ചേർത്തു.';
 
   @override
   String get passwordResetDone =>
-      'Password reset. User must change it at next login.';
+      'പാസ്‌വേഡ് റീസെറ്റ് ചെയ്തു. അടുത്ത ലോഗിനിൽ മാറ്റണം.';
 
   @override
-  String get userEnabled => 'User enabled.';
+  String get userEnabled => 'ഉപയോക്താവിനെ സജീവമാക്കി.';
 
   @override
-  String get userDisabled => 'User disabled.';
+  String get userDisabled => 'ഉപയോക്താവിനെ നിർത്തി.';
 
   @override
-  String get errInvalidState => 'Please select a valid state.';
+  String get errInvalidState => 'സാധുവായ ഒരു സംസ്ഥാനം തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get errLogoTooLarge => 'Logo file must be 1 MB or smaller.';
+  String get errLogoTooLarge => 'ലോഗോ ഫയൽ 1 MB അല്ലെങ്കിൽ കുറവായിരിക്കണം.';
 
   @override
-  String get errLogoType => 'Logo must be a PNG or JPG image.';
+  String get errLogoType => 'ലോഗോ PNG അല്ലെങ്കിൽ JPG ചിത്രമായിരിക്കണം.';
 
   @override
   String get errDuplicateTaxRate =>
-      'An active tax rate with this percentage already exists.';
+      'ഈ ശതമാനമുള്ള സജീവ നികുതി നിരക്ക് നിലവിലുണ്ട്.';
 
   @override
-  String get errLastTaxRate => 'The last active tax rate cannot be disabled.';
+  String get errLastTaxRate => 'അവസാന സജീവ നികുതി നിരക്ക് നിർത്താനാകില്ല.';
 
   @override
   String get errInvalidPrefix =>
-      'Prefix must be 1 to 10 characters (A-Z, 0-9, or -).';
+      'പ്രിഫിക്സ് 1 മുതൽ 10 അക്ഷരങ്ങൾ വേണം (A-Z, 0-9, അല്ലെങ്കിൽ -).';
 
   @override
-  String get errUnknownSetting => 'Unknown setting key.';
+  String get errUnknownSetting => 'അജ്ഞാതമായ ക്രമീകരണ കീ.';
 
   @override
-  String get errInvalidSettingValue => 'Invalid value for this setting.';
+  String get errInvalidSettingValue => 'ഈ ക്രമീകരണത്തിന് തെറ്റായ മൂല്യം.';
 
   @override
-  String get errInvalidPhone => 'Phone must have 10 to 15 digits.';
+  String get errInvalidPhone => 'ഫോൺ നമ്പറിൽ 10 മുതൽ 15 അക്കങ്ങൾ വേണം.';
 
   @override
-  String get errInvalidEmail => 'Enter a valid email address.';
+  String get errInvalidEmail => 'സാധുവായ ഇമെയിൽ വിലാസം നൽകുക.';
 
   @override
   String errTextTooLong(String field) {
-    return '$field must be at most 500 characters.';
+    return '$field പരമാവധി 500 അക്ഷരങ്ങളായിരിക്കണം.';
   }
 
   @override
