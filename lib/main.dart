@@ -12,15 +12,12 @@ import 'core/l10n/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/logging/app_logger.dart';
 import 'core/single_instance.dart';
+import 'core/startup_restore.dart';
 import 'core/theme/app_theme.dart';
 import 'data/database.dart';
 import 'data/providers.dart';
 
-// Kept open at process scope to hold the single-instance OS file lock until exit.
-// ignore: unused_element
-RandomAccessFile? _instanceLock;
-
-Future<void> main() async {
+Future<void> main(List<String> args) async {
   await runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
@@ -43,16 +40,29 @@ Future<void> main() async {
         return true;
       };
 
-      final RandomAccessFile? lock = await acquireSingleInstanceLock(dataDir);
+      final bool restarted = args.contains('--restarted');
+      final RandomAccessFile? lock = await acquireSingleInstanceLock(
+        dataDir,
+        maxAttempts: restarted ? 20 : 1,
+        retryDelay: const Duration(milliseconds: 500),
+      );
       if (lock == null) {
         runApp(const _AlreadyRunningApp());
         _scheduleWindowSetup(maximize: false);
         return;
       }
-      _instanceLock = lock;
+      final SingleInstanceLockHolder lockHolder = SingleInstanceLockHolder(
+        lock,
+      );
+
+      await applyPendingRestore(dataDir);
 
       final AppDatabase db = AppDatabase(openAxialConnection());
       final Locale initialLocale = await loadSavedLocale(db);
+      final RestoreOutcome? restoreOutcome = await consumeRestoreResult(
+        db,
+        dataDir,
+      );
 
       AppLogger.info('app', 'AXIAL started');
       runApp(
@@ -63,6 +73,8 @@ Future<void> main() async {
               return db;
             }),
             initialLocaleProvider.overrideWithValue(initialLocale),
+            singleInstanceLockProvider.overrideWithValue(lockHolder),
+            initialRestoreOutcomeProvider.overrideWithValue(restoreOutcome),
           ],
           child: const AxialApp(),
         ),

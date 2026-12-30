@@ -685,5 +685,7 @@
     }
   },
   "errBackupFolder": "Could not create or access the backup folder.",
-  "errRestoreConfirm": "Type RESTORE in capitals to confirm."
+  "errRestoreConfirm": "Type RESTORE in capitals to confirm.",
+  "restoreCompletedToast": "Database restored from backup.",
+  "restoreFailedToast": "Restore failed. Your previous data was kept."
 }

@@ -1472,4 +1472,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errRestoreConfirm => 'Type RESTORE in capitals to confirm.';
+
+  @override
+  String get restoreCompletedToast => 'Database restored from backup.';
+
+  @override
+  String get restoreFailedToast =>
+      'Restore failed. Your previous data was kept.';
 }

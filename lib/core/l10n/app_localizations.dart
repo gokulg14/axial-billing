@@ -2815,6 +2815,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type RESTORE in capitals to confirm.'**
   String get errRestoreConfirm;
+
+  /// No description provided for @restoreCompletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Database restored from backup.'**
+  String get restoreCompletedToast;
+
+  /// No description provided for @restoreFailedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed. Your previous data was kept.'**
+  String get restoreFailedToast;
 }
 
 class _AppLocalizationsDelegate

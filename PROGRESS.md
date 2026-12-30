@@ -61,9 +61,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M8 S7 `ItemsScreen` & `ItemsTable` selection checkboxes + Admin/Owner `Print labels` button, `LabelPrintDialog` (`label_print_dialog_rows.dart`), `ScanDetector` (`scan_detector.dart`), scanner-hardened `SearchField` (`Tab`/`Enter` without overlay, focus retention), `initialBarcode` on `ItemFormDialog`/`ItemFormFields`, repeat-scan notifier tests, and widget tests (commit c04c7ea)
 - M8 S8 Full `PrintService` role permission matrix test, Malayalam overflow verification across printing screens, `PROGRESS.md` facts & deviations update, and tag `m8-done`
 - M8 Task 0 (`chore(m8): coverage and printer list`): added Malayalam label PDF test, AppLogger failure assertion in `print_service_test`, English PrintPreviewDialog overflow test, `PrinterInfo` / `listPrinterInfo()` / `errPrinterOffline` offline printer support, and expanded M8 facts
+- M9 S1 (`feat(m9): backup service, inspection, and safety staging`): `BackupService` (`backupTo` via `VACUUM INTO` + read-only sqlite3 verification, `validateBackup`, `history`, `lastBackup`, `usbDriveCandidates`, `requestRestore` with `RESTORE` check + 10-file safety retention + `pending_restore.json`) (commit d03a235)
 
 ## Current
-- M9 Task 0 & Step 1 (BackupService) in progress
+- M9 S2 (startup restore, `--restarted` lock retry, `main.dart`, and restore result toast) in progress
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
