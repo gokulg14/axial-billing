@@ -52,6 +52,8 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errPrintFailed(e.params['reason'] ?? '');
     case 'errPrinterMissing':
       return l10n.errPrinterMissing(e.params['name'] ?? '');
+    case 'errPrinterOffline':
+      return l10n.errPrinterOffline(e.params['name'] ?? '');
     case 'errBarcodeNotFound':
       return l10n.errBarcodeNotFound;
     case 'errAlreadyRunning':

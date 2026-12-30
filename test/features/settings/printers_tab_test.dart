@@ -191,4 +191,29 @@ void main() {
     await pumpSettingsPrinters(tester, locale: const Locale('ml'));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'PrintersTab labels offline printers with (offline) and saves them',
+    (WidgetTester tester) async {
+      final env = await pumpSettingsPrinters(tester);
+      env.gateway.printers = <String>['HP LaserJet', 'Canon Offline'];
+      env.gateway.offlinePrinters = <String>{'Canon Offline'};
+
+      await tester.tap(find.text('Refresh printers'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Canon Offline (offline)'), findsWidgets);
+      await tester.tap(find.text('Canon Offline (offline)').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(
+        await env.container
+            .read(settingsServiceProvider)
+            .getString('default_invoice_printer'),
+        'Canon Offline',
+      );
+    },
+  );
 }

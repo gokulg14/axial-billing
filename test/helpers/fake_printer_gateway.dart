@@ -24,11 +24,13 @@ class RecordedPrintCall {
 class FakePrinterGateway implements PrinterGateway {
   FakePrinterGateway({
     this.printers = const <String>['HP LaserJet', 'EPSON TM-T82'],
+    this.offlinePrinters = const <String>{},
     this.directResult = true,
     this.errorToThrow,
   });
 
   List<String> printers;
+  Set<String> offlinePrinters;
   bool directResult;
   Object? errorToThrow;
   final List<RecordedPrintCall> calls = <RecordedPrintCall>[];
@@ -37,6 +39,15 @@ class FakePrinterGateway implements PrinterGateway {
   Future<List<String>> listPrinters() async {
     if (errorToThrow != null) throw errorToThrow!;
     return List<String>.from(printers);
+  }
+
+  @override
+  Future<List<PrinterInfo>> listPrinterInfo() async {
+    if (errorToThrow != null) throw errorToThrow!;
+    return <PrinterInfo>[
+      for (final String name in printers)
+        PrinterInfo(name: name, available: !offlinePrinters.contains(name)),
+    ];
   }
 
   @override

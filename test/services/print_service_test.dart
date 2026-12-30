@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:axial_billing/core/errors/app_exception.dart';
+import 'package:axial_billing/core/logging/app_logger.dart';
 import 'package:axial_billing/core/pdf/pdf_fonts.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/session/app_user.dart';
@@ -79,29 +80,60 @@ void main() {
     await db.close();
   });
 
-  test(
-    'listPrinters requires Permission.editSettings and returns gateway names',
-    () async {
-      expect(await service.listPrinters(), <String>[
-        'HP LaserJet',
-        'EPSON TM-T82',
-      ]);
+  test('listPrinters and listPrinterInfo include offline printers and require Permission.editSettings', () async {
+    gateway.printers = <String>['HP LaserJet', 'EPSON TM-T82', 'Canon Offline'];
+    gateway.offlinePrinters = <String>{'Canon Offline'};
 
-      Session.current = staffUser;
-      await expectLater(
-        service.listPrinters(),
-        throwsA(
-          isA<AppException>().having(
-            (AppException e) => e.key,
-            'key',
-            'errNotAllowed',
-          ),
+    expect(await service.listPrinters(), <String>[
+      'HP LaserJet',
+      'EPSON TM-T82',
+      'Canon Offline',
+    ]);
+    final List<PrinterInfo> infos = await service.listPrinterInfo();
+    expect(
+      infos.map((PrinterInfo p) => (p.name, p.available)).toList(),
+      <(String, bool)>[
+        ('HP LaserJet', true),
+        ('EPSON TM-T82', true),
+        ('Canon Offline', false),
+      ],
+    );
+
+    Session.current = staffUser;
+    await expectLater(
+      service.listPrinters(),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
         ),
-      );
-    },
-  );
+      ),
+    );
+    await expectLater(
+      service.listPrinterInfo(),
+      throwsA(
+        isA<AppException>().having(
+          (AppException e) => e.key,
+          'key',
+          'errNotAllowed',
+        ),
+      ),
+    );
+  });
 
-  test('printPdf handles empty name, installed name, missing printer, false result, and thrown exception', () async {
+  test('printPdf handles empty name, installed name, offline printer, missing printer, false result, and logs thrown exception', () async {
+    final Directory logDir = await Directory.systemTemp.createTemp(
+      'axial_print_log_',
+    );
+    AppLogger.init(logDir);
+    addTearDown(() async {
+      AppLogger.reset();
+      if (await logDir.exists()) {
+        await logDir.delete(recursive: true);
+      }
+    });
+
     final Uint8List dummyPdf = Uint8List.fromList(<int>[1, 2, 3]);
 
     // Empty printer name opens dialog.
@@ -109,7 +141,7 @@ void main() {
     expect(gateway.calls.single.kind, 'dialog');
     expect(gateway.calls.single.jobName, 'Job 1');
 
-    // Installed printer calls printDirect.
+    // Installed available printer calls printDirect.
     gateway.calls.clear();
     await service.printPdf(
       dummyPdf,
@@ -120,6 +152,28 @@ void main() {
     expect(gateway.calls.single.kind, 'direct');
     expect(gateway.calls.single.printerName, 'HP LaserJet');
     expect(gateway.calls.single.format, PdfPageFormat.a4);
+
+    // Installed but offline printer throws errPrinterOffline without calling printDirect.
+    gateway.calls.clear();
+    gateway.printers = <String>['HP LaserJet', 'EPSON TM-T82', 'Canon Offline'];
+    gateway.offlinePrinters = <String>{'Canon Offline'};
+    await expectLater(
+      service.printPdf(
+        dummyPdf,
+        jobName: 'Job Offline',
+        printerName: 'Canon Offline',
+      ),
+      throwsA(
+        isA<AppException>()
+            .having((AppException e) => e.key, 'key', 'errPrinterOffline')
+            .having(
+              (AppException e) => e.params['name'],
+              'name',
+              'Canon Offline',
+            ),
+      ),
+    );
+    expect(gateway.calls, isEmpty);
 
     // Missing printer throws errPrinterMissing with printer name.
     await expectLater(
@@ -161,6 +215,10 @@ void main() {
         ),
       ),
     );
+    final String logText = await File(p.join(logDir.path, 'app.log'))
+        .readAsString();
+    expect(logText, contains('[ERROR] print: Print operation failed (Job 5)'));
+    expect(logText, contains('Spooler offline'));
   });
 
   test('testPrint enforces Permission.editSettings and sends valid %PDF- bytes for a4, receipt, and label', () async {
@@ -325,6 +383,7 @@ void main() {
     for (final AppUser actor in <AppUser>[adminUser, ownerUser]) {
       Session.current = actor;
       await scopedPrint.listPrinters();
+      await scopedPrint.listPrinterInfo();
       await scopedPrint.testPrint('HP LaserJet', 'a4');
       await scopedPrint.buildInvoiceA4(inv.id);
       await scopedPrint.buildReceipt(inv.id);
@@ -348,6 +407,7 @@ void main() {
     for (final Future<Object?> Function() denied
         in <Future<Object?> Function()>[
           () => scopedPrint.listPrinters(),
+          () => scopedPrint.listPrinterInfo(),
           () => scopedPrint.testPrint('HP LaserJet', 'a4'),
           () => scopedPrint.buildLabelSheet(<LabelRequest>[
             LabelRequest(itemId: item.id, copies: 1),

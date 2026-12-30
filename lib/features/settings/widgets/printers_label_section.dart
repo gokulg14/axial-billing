@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../services/print/printer_gateway.dart';
 
 /// Holds text controllers for the barcode label grid dimensions on [PrintersTab].
 class LabelGridControllers {
@@ -124,7 +125,7 @@ class PrinterPickerRow extends StatelessWidget {
 
   final String label;
   final String value;
-  final List<String> installedPrinters;
+  final List<PrinterInfo> installedPrinters;
   final bool testing;
   final ValueChanged<String> onChanged;
   final VoidCallback onTestPrint;
@@ -133,7 +134,8 @@ class PrinterPickerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool missingSaved =
-        value.isNotEmpty && !installedPrinters.contains(value);
+        value.isNotEmpty &&
+        !installedPrinters.any((PrinterInfo info) => info.name == value);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: <Widget>[
@@ -147,8 +149,15 @@ class PrinterPickerRow extends StatelessWidget {
                 value: '',
                 child: Text(l10n.printAskEveryTime),
               ),
-              for (final String name in installedPrinters)
-                DropdownMenuItem<String>(value: name, child: Text(name)),
+              for (final PrinterInfo info in installedPrinters)
+                DropdownMenuItem<String>(
+                  value: info.name,
+                  child: Text(
+                    info.available
+                        ? info.name
+                        : l10n.printPrinterOfflineOption(info.name),
+                  ),
+                ),
               if (missingSaved)
                 DropdownMenuItem<String>(
                   value: value,

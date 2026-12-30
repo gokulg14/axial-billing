@@ -89,6 +89,7 @@ void main() {
           'errLabelLayoutTooBig': <String, String>{},
           'errTooManyLabels': <String, String>{},
           'errNoBarcodeItems': <String, String>{},
+          'errPrinterOffline': <String, String>{'name': 'Canon'},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

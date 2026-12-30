@@ -198,4 +198,51 @@ void main() {
       expect(find.text('Printing failed: Offline'), findsOneWidget);
     },
   );
+
+  testWidgets('PrintPreviewDialog has zero overflow in English at 1366x768', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final ProviderContainer container = ProviderContainer(
+      overrides: [
+        pdfPreviewBuilderProvider.overrideWithValue(
+          (_) => const Center(child: Text('FAKE_PREVIEW_EN')),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (BuildContext context) => ElevatedButton(
+                onPressed: () => PrintPreviewDialog.show(
+                  context,
+                  build: () async => Uint8List.fromList(<int>[37, 80, 68, 70]),
+                  title: 'INV/2026-27/0001',
+                  suggestedFileName: 'inv_1.pdf',
+                ),
+                child: const Text('Open EN Preview'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open EN Preview'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('FAKE_PREVIEW_EN'), findsOneWidget);
+  });
 }

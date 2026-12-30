@@ -30,14 +30,24 @@ Future<void> dispatchPrintPdf(
     return;
   }
 
-  final List<String> installed = await runPrintOp(
+  final List<PrinterInfo> installed = await runPrintOp(
     jobName,
-    gateway.listPrinters,
+    gateway.listPrinterInfo,
   );
-  if (!installed.contains(target)) {
+  final List<PrinterInfo> matching = installed
+      .where((PrinterInfo info) => info.name == target)
+      .toList();
+  if (matching.isEmpty) {
     throw AppException(
       'Printer $target was not found. Choose another printer.',
       key: 'errPrinterMissing',
+      params: <String, String>{'name': target},
+    );
+  }
+  if (!matching.any((PrinterInfo info) => info.available)) {
+    throw AppException(
+      'Printer $target is offline or not ready.',
+      key: 'errPrinterOffline',
       params: <String, String>{'name': target},
     );
   }

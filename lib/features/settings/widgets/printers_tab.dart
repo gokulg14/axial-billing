@@ -26,7 +26,7 @@ class _PrintersTabState extends ConsumerState<PrintersTab> {
   String _labelPrinter = '';
   String _receiptWidthMm = '80';
   String _afterSaveType = 'a4';
-  List<String> _installedPrinters = <String>[];
+  List<PrinterInfo> _installedPrinters = <PrinterInfo>[];
   bool _loadingPrinters = false;
   bool _initialized = false;
   bool _saving = false;
@@ -61,11 +61,11 @@ class _PrintersTabState extends ConsumerState<PrintersTab> {
   Future<void> _refreshPrinters() async {
     setState(() => _loadingPrinters = true);
     try {
-      final List<String> names = await ref
+      final List<PrinterInfo> printers = await ref
           .read(printServiceProvider)
-          .listPrinters();
+          .listPrinterInfo();
       if (mounted) {
-        setState(() => _installedPrinters = names);
+        setState(() => _installedPrinters = printers);
       }
     } catch (e, st) {
       AppLogger.error('settings', 'Listing printers failed', e, st);

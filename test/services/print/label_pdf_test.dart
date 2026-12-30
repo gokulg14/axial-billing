@@ -165,6 +165,31 @@ void main() {
       ),
     );
 
+    // Malayalam item names render cleanly on label sheet with bundled NotoSansMalayalam font.
+    const ItemRow mlItem = ItemRow(
+      id: 3,
+      name: 'അരി പഞ്ചസാര',
+      code: 'ML1',
+      barcode: 'AX00000099',
+      hsn: '1234',
+      unit: 'Kg',
+      purchasePrice: 5000,
+      sellingPrice: 10000,
+      mrp: 12000,
+      taxRateId: 3,
+      stockQtyMilli: 5000,
+      reorderLevelMilli: 0,
+      isActive: 1,
+      createdAt: '2026-11-23T10:00:00',
+    );
+    final LabelBuildResult mlResult = await buildLabelSheetPdf(
+      entries: <ResolvedLabelItem>[(item: mlItem, copies: 2, useMrp: false)],
+      layout: layoutStart5,
+      theme: theme,
+    );
+    expect(ascii.decode(mlResult.bytes.sublist(0, 5)), '%PDF-');
+    expect(mlResult.skippedItemNames, isEmpty);
+
     // > 500 copies per item throws errInvalidLabelSetting; > 5000 total throws errTooManyLabels.
     await expectLater(
       buildLabelSheetPdf(

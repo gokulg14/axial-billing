@@ -58,10 +58,16 @@ class PrintService {
   final Future<Uint8List?> Function(String path) _fileBytesLoader;
   final ReportSavePathPicker _pickPath;
 
-  /// Lists installed printer names via the gateway. Needs [Permission.editSettings].
+  /// Lists all installed printer names (including offline). Needs [Permission.editSettings].
   Future<List<String>> listPrinters() async {
     Session.requirePermission(Permission.editSettings);
     return _gateway.listPrinters();
+  }
+
+  /// Lists installed printers with availability flags. Needs [Permission.editSettings].
+  Future<List<PrinterInfo>> listPrinterInfo() async {
+    Session.requirePermission(Permission.editSettings);
+    return _gateway.listPrinterInfo();
   }
 
   /// Builds an A4 tax invoice PDF for [invoiceId]. Needs [Permission.viewSalesRegister].

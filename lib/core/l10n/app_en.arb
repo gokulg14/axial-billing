@@ -667,5 +667,21 @@
     }
   },
   "itemsSelectAll": "Select all",
-  "itemsAddWithBarcode": "Add item with this barcode"
+  "itemsAddWithBarcode": "Add item with this barcode",
+  "errPrinterOffline": "Printer {name} is offline or not ready.",
+  "@errPrinterOffline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printPrinterOfflineOption": "{name} (offline)",
+  "@printPrinterOfflineOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

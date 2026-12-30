@@ -6,10 +6,21 @@ import 'package:printing/printing.dart';
 
 import '../../core/errors/app_exception.dart';
 
+/// Availability status of an installed OS printer.
+class PrinterInfo {
+  const PrinterInfo({required this.name, required this.available});
+
+  final String name;
+  final bool available;
+}
+
 /// Abstraction over OS printer discovery, direct printing, and native print dialog.
 abstract class PrinterGateway {
-  /// Returns installed printer names.
+  /// Returns all installed printer names, including offline ones.
   Future<List<String>> listPrinters();
+
+  /// Returns installed printers with availability flags.
+  Future<List<PrinterInfo>> listPrinterInfo();
 
   /// Sends [bytes] directly to [printerName] without a UI dialog; returns whether accepted.
   Future<bool> printDirect({
@@ -34,9 +45,14 @@ class PrintingGateway implements PrinterGateway {
   @override
   Future<List<String>> listPrinters() async {
     final List<Printer> printers = await Printing.listPrinters();
+    return printers.map((Printer p) => p.name).toList();
+  }
+
+  @override
+  Future<List<PrinterInfo>> listPrinterInfo() async {
+    final List<Printer> printers = await Printing.listPrinters();
     return printers
-        .where((Printer p) => p.isAvailable)
-        .map((Printer p) => p.name)
+        .map((Printer p) => PrinterInfo(name: p.name, available: p.isAvailable))
         .toList();
   }
 
@@ -50,7 +66,7 @@ class PrintingGateway implements PrinterGateway {
     final List<Printer> printers = await Printing.listPrinters();
     Printer? target;
     for (final Printer p in printers) {
-      if (p.isAvailable && p.name == printerName) {
+      if (p.name == printerName) {
         target = p;
         break;
       }
@@ -59,6 +75,13 @@ class PrintingGateway implements PrinterGateway {
       throw AppException(
         'Printer $printerName was not found. Choose another printer.',
         key: 'errPrinterMissing',
+        params: <String, String>{'name': printerName},
+      );
+    }
+    if (!target.isAvailable) {
+      throw AppException(
+        'Printer $printerName is offline or not ready.',
+        key: 'errPrinterOffline',
         params: <String, String>{'name': printerName},
       );
     }

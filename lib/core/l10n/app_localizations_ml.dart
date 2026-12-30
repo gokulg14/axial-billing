@@ -1456,4 +1456,14 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get itemsAddWithBarcode => 'Add item with this barcode';
+
+  @override
+  String errPrinterOffline(String name) {
+    return 'Printer $name is offline or not ready.';
+  }
+
+  @override
+  String printPrinterOfflineOption(String name) {
+    return '$name (offline)';
+  }
 }

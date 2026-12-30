@@ -2791,6 +2791,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add item with this barcode'**
   String get itemsAddWithBarcode;
+
+  /// No description provided for @errPrinterOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer {name} is offline or not ready.'**
+  String errPrinterOffline(String name);
+
+  /// No description provided for @printPrinterOfflineOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (offline)'**
+  String printPrinterOfflineOption(String name);
 }
 
 class _AppLocalizationsDelegate
