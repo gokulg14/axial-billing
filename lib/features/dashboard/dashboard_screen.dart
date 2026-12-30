@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/errors/app_messages.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/providers/clock_provider.dart';
 import '../../core/session/permission.dart';
 import '../../core/session/role.dart';
 import '../../core/session/session_provider.dart';
 import '../../services/dashboard_models.dart';
 import '../../widgets/app_shell.dart';
+import '../backup/providers/backup_providers.dart';
 import 'providers/dashboard_provider.dart';
 import 'widgets/dashboard_cards.dart';
 import 'widgets/dashboard_panels.dart';
@@ -30,6 +32,11 @@ class DashboardScreen extends ConsumerWidget {
       Permission.createPurchase,
       purchaseByUser: purchaseByUser,
     );
+    final bool canBackup = role.can(Permission.backupRestore);
+    final AsyncValue<DateTime?> lastBackupAsync = canBackup
+        ? ref.watch(lastBackupProvider)
+        : const AsyncData<DateTime?>(null);
+    final DateTime now = ref.watch(clockProvider)();
     final AsyncValue<DashboardData> asyncData = ref.watch(
       dashboardDataProvider,
     );
@@ -48,7 +55,10 @@ class DashboardScreen extends ConsumerWidget {
                 ),
                 const Spacer(),
                 OutlinedButton.icon(
-                  onPressed: () => ref.invalidate(dashboardDataProvider),
+                  onPressed: () {
+                    ref.invalidate(dashboardDataProvider);
+                    if (canBackup) ref.invalidate(lastBackupProvider);
+                  },
                   icon: const Icon(Icons.refresh, size: 18),
                   label: Text(l10n.dashboardRefresh),
                 ),
@@ -95,6 +105,12 @@ class DashboardScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
+                      if (canBackup && lastBackupAsync.hasValue)
+                        DashboardBackupReminderBanner(
+                          lastBackup: lastBackupAsync.value,
+                          now: now,
+                          onOpenBackup: () => context.go('/backup'),
+                        ),
                       DashboardSummaryCards(data: data),
                       const SizedBox(height: 16),
                       DashboardSalesChartCard(days: data.last7Days),

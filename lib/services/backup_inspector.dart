@@ -144,14 +144,14 @@ BackupCheck inspectSqliteBackupFile(
 }
 
 /// Deletes older safety copies in [safetyDir], keeping only the [keep] newest files.
-Future<void> pruneOldSafetyCopies(
+void pruneOldSafetyCopies(
   Directory safetyDir, {
   String prefix = 'before_restore_',
   int keep = 10,
-}) async {
-  if (!await safetyDir.exists()) return;
+}) {
+  if (!safetyDir.existsSync()) return;
   final List<File> matching = <File>[];
-  await for (final FileSystemEntity entity in safetyDir.list()) {
+  for (final FileSystemEntity entity in safetyDir.listSync()) {
     if (entity is File) {
       final String name = p.basename(entity.path);
       if (name.startsWith(prefix) && name.endsWith('.db')) {
@@ -163,8 +163,8 @@ Future<void> pruneOldSafetyCopies(
     (File a, File b) => p.basename(b.path).compareTo(p.basename(a.path)),
   );
   for (int i = keep; i < matching.length; i++) {
-    if (await matching[i].exists()) {
-      await matching[i].delete();
+    if (matching[i].existsSync()) {
+      matching[i].deleteSync();
     }
   }
 }

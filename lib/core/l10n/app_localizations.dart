@@ -2827,6 +2827,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore failed. Your previous data was kept.'**
   String get restoreFailedToast;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupNoBackupYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNoBackupYet;
+
+  /// No description provided for @backupLastBackupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last successful backup'**
+  String get backupLastBackupLabel;
+
+  /// No description provided for @backupFolderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup folder'**
+  String get backupFolderLabel;
+
+  /// No description provided for @backupChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get backupChooseFolder;
+
+  /// No description provided for @backupNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNowButton;
+
+  /// No description provided for @backupUsbDrivesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected USB / drives'**
+  String get backupUsbDrivesLabel;
+
+  /// No description provided for @backupRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from file'**
+  String get backupRestoreButton;
+
+  /// No description provided for @backupUnencryptedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups are not encrypted. You can copy backup files to a USB drive or another PC — keep them in a safe place.'**
+  String get backupUnencryptedNote;
+
+  /// No description provided for @backupRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent backups'**
+  String get backupRecentTitle;
+
+  /// No description provided for @backupNoHistoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups recorded yet.'**
+  String get backupNoHistoryYet;
+
+  /// No description provided for @backupColTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get backupColTime;
+
+  /// No description provided for @backupColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get backupColType;
+
+  /// No description provided for @backupColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get backupColStatus;
+
+  /// No description provided for @backupColPath.
+  ///
+  /// In en, this message translates to:
+  /// **'File path'**
+  String get backupColPath;
+
+  /// No description provided for @backupStatusOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get backupStatusOk;
+
+  /// No description provided for @backupStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get backupStatusFailed;
+
+  /// No description provided for @backupTypeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get backupTypeManual;
+
+  /// No description provided for @backupTypePreRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-restore'**
+  String get backupTypePreRestore;
+
+  /// No description provided for @backupRestoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Backup?'**
+  String get backupRestoreConfirmTitle;
+
+  /// No description provided for @backupRestoreWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'All current data entered after this backup will be replaced when the app restarts.'**
+  String get backupRestoreWarning;
+
+  /// No description provided for @backupRestoreFileName.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get backupRestoreFileName;
+
+  /// No description provided for @backupRestoreFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get backupRestoreFileSize;
+
+  /// No description provided for @backupRestoreInvoiceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales invoices'**
+  String get backupRestoreInvoiceCount;
+
+  /// No description provided for @backupRestoreFileDate.
+  ///
+  /// In en, this message translates to:
+  /// **'File date'**
+  String get backupRestoreFileDate;
+
+  /// No description provided for @backupRestoreTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type RESTORE to confirm'**
+  String get backupRestoreTypeLabel;
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore & Restart'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupReminderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup has been taken yet. Back up your shop data regularly.'**
+  String get backupReminderNone;
+
+  /// No description provided for @backupReminderOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup was {days} days ago. Back up your shop data regularly.'**
+  String backupReminderOld(String days);
+
+  /// No description provided for @backupReminderAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupReminderAction;
 }
 
 class _AppLocalizationsDelegate

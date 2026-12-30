@@ -56,8 +56,8 @@ class BackupService {
     Session.requirePermission(Permission.backupRestore);
     final DateTime now = _clock();
     try {
-      if (!await folder.exists()) {
-        await folder.create(recursive: true);
+      if (!folder.existsSync()) {
+        folder.createSync(recursive: true);
       }
     } catch (e, st) {
       AppLogger.error('backup', 'Cannot create backup folder', e, st);
@@ -67,7 +67,7 @@ class BackupService {
       );
     }
 
-    final File target = await _resolveBackupFile(folder, now);
+    final File target = _resolveBackupFile(folder, now);
     final String createdAt = localIsoTimestamp(now);
     try {
       // Run outside any transaction so SQLite allows VACUUM INTO.
@@ -76,7 +76,7 @@ class BackupService {
       );
       final BackupCheck check = _inspector(target, _db.schemaVersion);
       if (!check.ok) {
-        await _deleteQuietly(target);
+        _deleteQuietly(target);
         final String reason = check.reason ?? 'Verification failed.';
         await _tryLogFailed(target.path, type, createdAt);
         throw AppException(
@@ -107,7 +107,7 @@ class BackupService {
     } on AppException {
       rethrow;
     } catch (e, st) {
-      await _deleteQuietly(target);
+      _deleteQuietly(target);
       AppLogger.error('backup', 'Backup creation failed', e, st);
       final String reason = e.toString().trim().isEmpty
           ? 'Could not write backup.'
@@ -181,14 +181,14 @@ class BackupService {
     final DateTime now = _clock();
     final Directory dataDir = await _dataDir();
     final Directory safetyDir = Directory(p.join(dataDir.path, 'safety'));
-    if (!await safetyDir.exists()) {
-      await safetyDir.create(recursive: true);
+    if (!safetyDir.existsSync()) {
+      safetyDir.createSync(recursive: true);
     }
-    final File safetyFile = await _uniqueSafetyFile(safetyDir, now);
+    final File safetyFile = _uniqueSafetyFile(safetyDir, now);
     await _db.customStatement(
       "VACUUM INTO '${escapeSqlLiteral(safetyFile.path)}'",
     );
-    await pruneOldSafetyCopies(safetyDir, prefix: 'before_restore_', keep: 10);
+    pruneOldSafetyCopies(safetyDir, prefix: 'before_restore_', keep: 10);
 
     final File marker = File(p.join(dataDir.path, 'pending_restore.json'));
     final String requestedAt = localIsoTimestamp(now);
@@ -199,7 +199,7 @@ class BackupService {
       'requestedByName': user.fullName,
       'requestedAt': requestedAt,
     };
-    await marker.writeAsString(jsonEncode(payload), flush: true);
+    marker.writeAsStringSync(jsonEncode(payload), flush: true);
 
     await _audit.log(
       'restore_requested',
@@ -213,16 +213,16 @@ class BackupService {
     AppLogger.info('backup', 'Staged restore from ${backup.path}');
   }
 
-  Future<File> _resolveBackupFile(Directory folder, DateTime now) async {
+  File _resolveBackupFile(Directory folder, DateTime now) {
     final File first = File(
       p.join(folder.path, 'axial_${minuteTimestamp(now)}.db'),
     );
-    if (!await first.exists()) {
+    if (!first.existsSync()) {
       return first;
     }
     final String withSecondsBase = 'axial_${compactTimestamp(now)}';
     final File second = File(p.join(folder.path, '$withSecondsBase.db'));
-    if (!await second.exists()) {
+    if (!second.existsSync()) {
       return second;
     }
     int suffix = 2;
@@ -230,21 +230,21 @@ class BackupService {
       final File candidate = File(
         p.join(folder.path, '${withSecondsBase}_$suffix.db'),
       );
-      if (!await candidate.exists()) {
+      if (!candidate.existsSync()) {
         return candidate;
       }
       suffix++;
     }
   }
 
-  Future<File> _uniqueSafetyFile(Directory safetyDir, DateTime now) async {
+  File _uniqueSafetyFile(Directory safetyDir, DateTime now) {
     final String base = 'before_restore_${compactTimestamp(now)}';
     final File first = File(p.join(safetyDir.path, '$base.db'));
-    if (!await first.exists()) return first;
+    if (!first.existsSync()) return first;
     int suffix = 2;
     while (true) {
       final File next = File(p.join(safetyDir.path, '${base}_$suffix.db'));
-      if (!await next.exists()) return next;
+      if (!next.existsSync()) return next;
       suffix++;
     }
   }
@@ -262,10 +262,10 @@ class BackupService {
     }
   }
 
-  Future<void> _deleteQuietly(File file) async {
+  void _deleteQuietly(File file) {
     try {
-      if (await file.exists()) {
-        await file.delete();
+      if (file.existsSync()) {
+        file.deleteSync();
       }
     } catch (_) {
       // Ignore cleanup failure after failed backup.

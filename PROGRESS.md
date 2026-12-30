@@ -62,9 +62,10 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M8 S8 Full `PrintService` role permission matrix test, Malayalam overflow verification across printing screens, `PROGRESS.md` facts & deviations update, and tag `m8-done`
 - M8 Task 0 (`chore(m8): coverage and printer list`): added Malayalam label PDF test, AppLogger failure assertion in `print_service_test`, English PrintPreviewDialog overflow test, `PrinterInfo` / `listPrinterInfo()` / `errPrinterOffline` offline printer support, and expanded M8 facts
 - M9 S1 (`feat(m9): backup service, inspection, and safety staging`): `BackupService` (`backupTo` via `VACUUM INTO` + read-only sqlite3 verification, `validateBackup`, `history`, `lastBackup`, `usbDriveCandidates`, `requestRestore` with `RESTORE` check + 10-file safety retention + `pending_restore.json`) (commit d03a235)
+- M9 S2 (`feat(m9): startup restore, lock retry, and result audit`): `applyPendingRestore`, `consumeRestoreResult`, `restartApp`, `--restarted` lock retry in `single_instance.dart`, `main.dart` startup order, `AxialApp` startup toast (commit 5ee2f07)
 
 ## Current
-- M9 S2 (startup restore, `--restarted` lock retry, `main.dart`, and restore result toast) in progress
+- M9 S3 (`BackupScreen`, USB drive chips, `BackupRestoreConfirmDialog`, Dashboard backup reminder, and `/backup` route) in progress
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

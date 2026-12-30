@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/change_password_screen.dart';
 import '../../features/auth/first_run_screen.dart';
 import '../../features/auth/login_screen.dart';
+import '../../features/backup/backup_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/items/items_screen.dart';
 import '../../features/owner/owner_tools_screen.dart';
@@ -21,7 +22,6 @@ import '../../features/setup/setup_wizard_screen.dart';
 import '../../features/users/users_screen.dart';
 import '../../services/company_service.dart';
 import '../../widgets/app_shell.dart';
-import '../l10n/app_localizations.dart';
 import '../session/app_user.dart';
 import '../session/permission.dart';
 import '../session/session_provider.dart';
@@ -202,9 +202,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: '/backup',
             builder: (BuildContext context, GoRouterState state) =>
-                RouterPlaceholderPage(
-                  title: (AppLocalizations l10n) => l10n.backup,
-                ),
+                const BackupScreen(),
           ),
           GoRoute(
             path: '/owner',

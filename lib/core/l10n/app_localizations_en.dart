@@ -1479,4 +1479,99 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restoreFailedToast =>
       'Restore failed. Your previous data was kept.';
+
+  @override
+  String get backupTitle => 'Backup & Restore';
+
+  @override
+  String get backupNoBackupYet => 'No backup yet';
+
+  @override
+  String get backupLastBackupLabel => 'Last successful backup';
+
+  @override
+  String get backupFolderLabel => 'Backup folder';
+
+  @override
+  String get backupChooseFolder => 'Choose folder';
+
+  @override
+  String get backupNowButton => 'Back up now';
+
+  @override
+  String get backupUsbDrivesLabel => 'Detected USB / drives';
+
+  @override
+  String get backupRestoreButton => 'Restore from file';
+
+  @override
+  String get backupUnencryptedNote =>
+      'Backups are not encrypted. You can copy backup files to a USB drive or another PC — keep them in a safe place.';
+
+  @override
+  String get backupRecentTitle => 'Recent backups';
+
+  @override
+  String get backupNoHistoryYet => 'No backups recorded yet.';
+
+  @override
+  String get backupColTime => 'Time';
+
+  @override
+  String get backupColType => 'Type';
+
+  @override
+  String get backupColStatus => 'Status';
+
+  @override
+  String get backupColPath => 'File path';
+
+  @override
+  String get backupStatusOk => 'OK';
+
+  @override
+  String get backupStatusFailed => 'Failed';
+
+  @override
+  String get backupTypeManual => 'Manual';
+
+  @override
+  String get backupTypePreRestore => 'Pre-restore';
+
+  @override
+  String get backupRestoreConfirmTitle => 'Restore Backup?';
+
+  @override
+  String get backupRestoreWarning =>
+      'All current data entered after this backup will be replaced when the app restarts.';
+
+  @override
+  String get backupRestoreFileName => 'File';
+
+  @override
+  String get backupRestoreFileSize => 'Size';
+
+  @override
+  String get backupRestoreInvoiceCount => 'Sales invoices';
+
+  @override
+  String get backupRestoreFileDate => 'File date';
+
+  @override
+  String get backupRestoreTypeLabel => 'Type RESTORE to confirm';
+
+  @override
+  String get backupRestoreAction => 'Restore & Restart';
+
+  @override
+  String get backupReminderNone =>
+      'No backup has been taken yet. Back up your shop data regularly.';
+
+  @override
+  String backupReminderOld(String days) {
+    return 'Last backup was $days days ago. Back up your shop data regularly.';
+  }
+
+  @override
+  String get backupReminderAction => 'Back up now';
 }

@@ -138,3 +138,52 @@ class _MetricCard extends StatelessWidget {
     );
   }
 }
+
+/// Warning banner prompting Admin/Owner users to take a backup if missing or older than 7 days.
+class DashboardBackupReminderBanner extends StatelessWidget {
+  const DashboardBackupReminderBanner({
+    required this.lastBackup,
+    required this.now,
+    required this.onOpenBackup,
+    super.key,
+  });
+
+  final DateTime? lastBackup;
+  final DateTime now;
+  final VoidCallback onOpenBackup;
+
+  @override
+  Widget build(BuildContext context) {
+    final DateTime? last = lastBackup;
+    final bool overdue =
+        last == null || now.difference(last) > const Duration(days: 7);
+    if (!overdue) return const SizedBox.shrink();
+
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String message = last == null
+        ? l10n.backupReminderNone
+        : l10n.backupReminderOld('${now.difference(last).inDays}');
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.12),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.45)),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: <Widget>[
+          const Icon(Icons.warning_amber, color: AppColors.warning, size: 20),
+          const SizedBox(width: 10),
+          Expanded(child: Text(message)),
+          const SizedBox(width: 12),
+          FilledButton.tonal(
+            onPressed: onOpenBackup,
+            child: Text(l10n.backupReminderAction),
+          ),
+        ],
+      ),
+    );
+  }
+}

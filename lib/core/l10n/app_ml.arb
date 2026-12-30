@@ -625,5 +625,42 @@
   "errBackupFolder": "Could not create or access the backup folder.",
   "errRestoreConfirm": "Type RESTORE in capitals to confirm.",
   "restoreCompletedToast": "Database restored from backup.",
-  "restoreFailedToast": "Restore failed. Your previous data was kept."
+  "restoreFailedToast": "Restore failed. Your previous data was kept.",
+  "backupTitle": "Backup & Restore",
+  "backupNoBackupYet": "No backup yet",
+  "backupLastBackupLabel": "Last successful backup",
+  "backupFolderLabel": "Backup folder",
+  "backupChooseFolder": "Choose folder",
+  "backupNowButton": "Back up now",
+  "backupUsbDrivesLabel": "Detected USB / drives",
+  "backupRestoreButton": "Restore from file",
+  "backupUnencryptedNote": "Backups are not encrypted. You can copy backup files to a USB drive or another PC — keep them in a safe place.",
+  "backupRecentTitle": "Recent backups",
+  "backupNoHistoryYet": "No backups recorded yet.",
+  "backupColTime": "Time",
+  "backupColType": "Type",
+  "backupColStatus": "Status",
+  "backupColPath": "File path",
+  "backupStatusOk": "OK",
+  "backupStatusFailed": "Failed",
+  "backupTypeManual": "Manual",
+  "backupTypePreRestore": "Pre-restore",
+  "backupRestoreConfirmTitle": "Restore Backup?",
+  "backupRestoreWarning": "All current data entered after this backup will be replaced when the app restarts.",
+  "backupRestoreFileName": "File",
+  "backupRestoreFileSize": "Size",
+  "backupRestoreInvoiceCount": "Sales invoices",
+  "backupRestoreFileDate": "File date",
+  "backupRestoreTypeLabel": "Type RESTORE to confirm",
+  "backupRestoreAction": "Restore & Restart",
+  "backupReminderNone": "No backup has been taken yet. Back up your shop data regularly.",
+  "backupReminderOld": "Last backup was {days} days ago. Back up your shop data regularly.",
+  "@backupReminderOld": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReminderAction": "Back up now"
 }

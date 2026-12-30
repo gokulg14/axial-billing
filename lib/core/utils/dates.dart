@@ -28,6 +28,23 @@ String displayDate(String iso) {
   return '${match.group(3)}/${match.group(2)}/${match.group(1)}';
 }
 
+/// Formats a [DateTime] as `DD/MM/YYYY HH:mm` for screen display.
+String displayDateTime(DateTime dt) {
+  final String d = dt.day.toString().padLeft(2, '0');
+  final String m = dt.month.toString().padLeft(2, '0');
+  final String y = dt.year.toString().padLeft(4, '0');
+  final String hh = dt.hour.toString().padLeft(2, '0');
+  final String mm = dt.minute.toString().padLeft(2, '0');
+  return '$d/$m/$y $hh:$mm';
+}
+
+/// Converts a local ISO timestamp (`YYYY-MM-DDTHH:mm:ss`) to `DD/MM/YYYY HH:mm`.
+String displayTimestamp(String isoTs) {
+  final DateTime? dt = DateTime.tryParse(isoTs.trim());
+  if (dt == null) return isoTs;
+  return displayDateTime(dt);
+}
+
 /// Returns the April-to-March Indian financial year label for [d].
 String financialYearLabel(DateTime d) {
   final int startYear = d.month >= 4 ? d.year : d.year - 1;
