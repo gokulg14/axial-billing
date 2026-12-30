@@ -403,129 +403,131 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get settingsTabCompany => 'Company';
+  String get settingsTabCompany => 'കമ്പനി';
 
   @override
-  String get settingsTabTaxRates => 'Tax Rates';
+  String get settingsTabTaxRates => 'നികുതി നിരക്കുകൾ';
 
   @override
-  String get settingsTabRules => 'Rules';
+  String get settingsTabRules => 'നിയമങ്ങൾ';
 
   @override
-  String get settingsTabNumbering => 'Numbering';
+  String get settingsTabNumbering => 'നമ്പറിംഗ്';
 
   @override
-  String get settingsTabPrinters => 'Printers';
+  String get settingsTabPrinters => 'പ്രിന്ററുകൾ';
 
   @override
-  String get settingsTabLanguage => 'Language';
+  String get settingsTabLanguage => 'ഭാഷ';
 
   @override
-  String get companyName => 'Company name';
+  String get companyName => 'കമ്പനി പേര്';
 
   @override
-  String get email => 'Email';
+  String get email => 'ഇമെയിൽ';
 
   @override
-  String get stateLabel => 'State';
+  String get stateLabel => 'സംസ്ഥാനം';
 
   @override
-  String get gstin => 'GSTIN (optional)';
+  String get gstin => 'GSTIN (ഐച്ഛികം)';
 
   @override
-  String get gstinValid => 'Valid GSTIN';
+  String get gstinValid => 'സാധുവായ GSTIN';
 
   @override
   String get gstinInvalidHint =>
-      'Must be 15 characters starting with the selected state code.';
+      'തിരഞ്ഞെടുത്ത സംസ്ഥാന കോഡിൽ തുടങ്ങുന്ന 15 അക്ഷരങ്ങളാകണം.';
 
   @override
-  String get invoiceFooter => 'Invoice footer';
+  String get invoiceFooter => 'ഇൻവോയ്സ് അടിക്കുറിപ്പ്';
 
   @override
-  String get companyLogo => 'Company logo';
+  String get companyLogo => 'കമ്പനി ലോഗോ';
 
   @override
-  String get chooseLogo => 'Choose Logo';
+  String get chooseLogo => 'ലോഗോ തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get clearLogo => 'Clear';
+  String get clearLogo => 'നീക്കം ചെയ്യുക';
 
   @override
-  String get noLogoSelected => 'No logo selected';
+  String get noLogoSelected => 'ലോഗോ തിരഞ്ഞെടുത്തിട്ടില്ല';
 
   @override
-  String get addTaxRate => 'Add Tax Rate';
+  String get addTaxRate => 'നികുതി നിരക്ക് ചേർക്കുക';
 
   @override
-  String get editTaxRate => 'Edit Tax Rate';
+  String get editTaxRate => 'നികുതി നിരക്ക് തിരുത്തുക';
 
   @override
-  String get taxRateName => 'Tax name (leave blank for GST %)';
+  String get taxRateName => 'നികുതി പേര് (GST % കിട്ടാൻ ഒഴിച്ചിടുക)';
 
   @override
-  String get taxPercent => 'Percentage (%)';
+  String get taxPercent => 'ശതമാനം (%)';
 
   @override
-  String get percent => 'Percent';
+  String get percent => 'ശതമാനം';
 
   @override
-  String get taxRateAdded => 'Tax rate added.';
+  String get taxRateAdded => 'നികുതി നിരക്ക് ചേർത്തു.';
 
   @override
-  String get taxRateUpdated => 'Tax rate updated.';
+  String get taxRateUpdated => 'നികുതി നിരക്ക് പുതുക്കി.';
 
   @override
-  String get taxRateEnabled => 'Tax rate enabled.';
+  String get taxRateEnabled => 'നികുതി നിരക്ക് സജീവമാക്കി.';
 
   @override
-  String get taxRateDisabled => 'Tax rate disabled.';
+  String get taxRateDisabled => 'നികുതി നിരക്ക് നിർത്തി.';
 
   @override
-  String get pricesIncludeTax => 'Prices include tax';
+  String get pricesIncludeTax => 'വിലയിൽ നികുതി ഉൾപ്പെടുന്നു';
 
   @override
   String get pricesIncludeTaxHelp =>
-      'Entered selling prices already include GST.';
+      'നൽകുന്ന വിൽപ്പന വിലയിൽ GST ഉൾപ്പെട്ടിട്ടുണ്ട്.';
 
   @override
-  String get allowNegativeStock => 'Allow negative stock';
+  String get allowNegativeStock => 'നെഗറ്റീവ് സ്റ്റോക്ക് അനുവദിക്കുക';
 
   @override
   String get allowNegativeStockHelp =>
-      'Allow saving a sale even when stock falls below zero.';
+      'സ്റ്റോക്ക് പൂജ്യത്തിന് താഴെയായാലും വിൽപ്പന സേവ് ചെയ്യുക.';
 
   @override
-  String get discountMode => 'Line discount mode';
+  String get discountMode => 'വരി ഡിസ്കൗണ്ട് രീതി';
 
   @override
   String get discountModeHelp =>
-      'Choose how discounts are typed on each invoice line.';
+      'ഓരോ ഇൻവോയ്സ് വരിയിലും ഡിസ്കൗണ്ട് നൽകുന്ന രീതി തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get discountPercent => 'Percent (%)';
+  String get discountPercent => 'ശതമാനം (%)';
 
   @override
-  String get discountAmount => 'Amount (Rs)';
+  String get discountAmount => 'തുക (രൂപ)';
 
   @override
-  String get roundOff => 'Round off invoice total';
+  String get roundOff => 'ഇൻവോയ്സ് ആകെ റൗണ്ട് ഓഫ് ചെയ്യുക';
 
   @override
   String get roundOffHelp =>
-      'Round final invoice grand total to the nearest rupee.';
+      'അവസാന ഇൻവോയ്സ് തുക അടുത്ത രൂപയിലേക്ക് ക്രമീകരിക്കുക.';
 
   @override
-  String get purchaseByUser => 'Allow Staff (User) to enter purchases';
+  String get purchaseByUser => 'സ്റ്റാഫിന് (User) വാങ്ങൽ നൽകാൻ അനുമതി';
 
   @override
-  String get purchaseByUserHelp => 'Let User role accounts open New Purchase.';
+  String get purchaseByUserHelp =>
+      'User അക്കൗണ്ടുകൾക്ക് പുതിയ വാങ്ങൽ തുറക്കാൻ അനുമതി നൽകുക.';
 
   @override
-  String get receiptWidthMm => 'Thermal receipt width';
+  String get receiptWidthMm => 'തെർമൽ രസീത് വീതി';
 
   @override
-  String get receiptWidthHelp => 'Paper roll width used for thermal receipts.';
+  String get receiptWidthHelp =>
+      'തെർമൽ രസീതുകൾക്ക് ഉപയോഗിക്കുന്ന പേപ്പർ റോൾ വീതി.';
 
   @override
   String get receiptWidth58 => '58 mm';
@@ -534,86 +536,84 @@ class AppLocalizationsMl extends AppLocalizations {
   String get receiptWidth80 => '80 mm';
 
   @override
-  String get idleLockMinutes => 'Idle lock minutes (0 = off)';
+  String get idleLockMinutes => 'നിഷ്ക്രിയ ലോക്ക് മിനിറ്റ് (0 = ഓഫ്)';
 
   @override
   String get idleLockHelp =>
-      'Minutes of inactivity before locking (reserved for Phase 2).';
+      'ലോക്ക് ചെയ്യുന്നതിന് മുമ്പുള്ള നിഷ്ക്രിയ സമയം (Phase 2).';
 
   @override
-  String get salesPrefix => 'Sales prefix';
+  String get salesPrefix => 'വിൽപ്പന പ്രിഫിക്സ്';
 
   @override
-  String get purchasePrefix => 'Purchase prefix';
+  String get purchasePrefix => 'വാങ്ങൽ പ്രിഫിക്സ്';
 
   @override
-  String get salesNumberPreview => 'Next sales number';
+  String get salesNumberPreview => 'അടുത്ത വിൽപ്പന നമ്പർ';
 
   @override
-  String get purchaseNumberPreview => 'Next purchase number';
+  String get purchaseNumberPreview => 'അടുത്ത വാങ്ങൽ നമ്പർ';
 
   @override
   String get numberingApplyNote =>
-      'Prefix changes apply to the next newly created document.';
+      'പ്രിഫിക്സ് മാറ്റങ്ങൾ അടുത്ത പുതിയ രേഖ മുതൽ ബാധകമാകും.';
 
   @override
-  String get invoicePrinter => 'Default invoice printer (A4)';
+  String get invoicePrinter => 'ഇൻവോയ്സ് പ്രിന്റർ (A4)';
 
   @override
-  String get receiptPrinter => 'Default receipt printer (thermal)';
+  String get receiptPrinter => 'രസീത് പ്രിന്റർ (തെർമൽ)';
 
   @override
-  String get labelPrinter => 'Default barcode label printer';
+  String get labelPrinter => 'barcode ലേബൽ പ്രിന്റർ';
 
   @override
   String get printersNote =>
-      'Choose default Windows printers, thermal width, Save & Print format, and A4 label dimensions.';
+      'Windows പ്രിന്ററുകൾ, രസീത് വീതി, സേവ് & പ്രിന്റ് രീതി, A4 ലേബൽ അളവുകൾ തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get languageDescription =>
-      'Choose the display language for AXIAL screens.';
+  String get languageDescription => 'AXIAL സ്ക്രീനുകളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get setupTitle => 'Initial Store Setup';
+  String get setupTitle => 'പ്രാരംഭ കട സജ്ജീകരണം';
 
   @override
-  String get setupStepCompany => 'Company Details';
+  String get setupStepCompany => 'കമ്പനി വിവരങ്ങൾ';
 
   @override
-  String get setupStepTaxAndRules => 'Tax Rates & Rules';
+  String get setupStepTaxAndRules => 'നികുതിയും നിയമങ്ങളും';
 
   @override
-  String get setupStepNumberingAndLang => 'Numbering & Language';
+  String get setupStepNumberingAndLang => 'നമ്പറിംഗും ഭാഷയും';
 
   @override
   String setupStepCounter(String current, String total) {
-    return 'Step $current of $total';
+    return 'ഘട്ടം $current / $total';
   }
 
   @override
-  String get back => 'Back';
+  String get back => 'പിന്നോട്ട്';
 
   @override
-  String get next => 'Next';
+  String get next => 'അടുത്തത്';
 
   @override
-  String get finish => 'Finish';
+  String get finish => 'പൂർത്തിയാക്കുക';
 
   @override
-  String get finishLater => 'Finish Later';
+  String get finishLater => 'പിന്നീട് പൂർത്തിയാക്കുക';
 
   @override
-  String get brandingTitle => 'Branding (Owner Only)';
+  String get brandingTitle => 'ബ്രാൻഡിംഗ് (ഉടമ മാത്രം)';
 
   @override
-  String get brandingAppName => 'Application name';
+  String get brandingAppName => 'ആപ്ലിക്കേഷൻ പേര്';
 
   @override
-  String get brandingAppLogo => 'Application logo';
+  String get brandingAppLogo => 'ആപ്ലിക്കേഷൻ ലോഗോ';
 
   @override
-  String get brandingNote =>
-      'Displayed on the login screen and top bar across this installation.';
+  String get brandingNote => 'ലോഗിൻ സ്ക്രീനിലും മുകൾ ബാറിലും കാണിക്കുന്നു.';
 
   @override
   String get errDuplicateItemCode => 'This item code is already used.';
