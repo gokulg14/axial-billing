@@ -1656,4 +1656,64 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get errDemoNotEmpty =>
+      'Cannot load demo data because invoices already exist.';
+
+  @override
+  String get ownerMaintenanceTitle => 'Maintenance';
+
+  @override
+  String get ownerRebuildStockBtn => 'Rebuild stock totals';
+
+  @override
+  String get ownerRebuildStockConfirm =>
+      'Recalculate every item\'s stock total from its movement ledger?';
+
+  @override
+  String ownerRebuildStockDone(String count) {
+    return 'Stock totals rebuilt ($count items corrected).';
+  }
+
+  @override
+  String get ownerOpenLogsBtn => 'Open logs folder';
+
+  @override
+  String get ownerDiagnosticsTitle => 'Diagnostics';
+
+  @override
+  String get ownerDiagnosticsDesc =>
+      'Export log files, app version, schema version, Windows version, and table counts into a folder for support. The database file is never copied.';
+
+  @override
+  String get ownerExportDiagnosticsBtn => 'Export diagnostics';
+
+  @override
+  String ownerDiagnosticsExported(String folder) {
+    return 'Diagnostics saved to $folder.';
+  }
+
+  @override
+  String get ownerDemoTitle => 'Demo Data';
+
+  @override
+  String get ownerDemoDesc =>
+      'Populate sample Kerala GST items (with Malayalam names), customers, suppliers, purchases, and 30 sales invoices for demonstrations.';
+
+  @override
+  String get ownerLoadDemoBtn => 'Load demo data';
+
+  @override
+  String get ownerDemoLoaded => 'Demo data loaded.';
+
+  @override
+  String get ownerRemoveDemoBtn => 'Remove demo data';
+
+  @override
+  String get ownerRemoveDemoConfirm =>
+      'Everything entered after loading demo data will be lost when the database restores to the pre-demo snapshot. Type RESTORE to confirm.';
+
+  @override
+  String get ownerVersionTitle => 'System & Build Info';
 }

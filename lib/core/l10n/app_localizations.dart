@@ -3169,6 +3169,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @errDemoNotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot load demo data because invoices already exist.'**
+  String get errDemoNotEmpty;
+
+  /// No description provided for @ownerMaintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get ownerMaintenanceTitle;
+
+  /// No description provided for @ownerRebuildStockBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild stock totals'**
+  String get ownerRebuildStockBtn;
+
+  /// No description provided for @ownerRebuildStockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalculate every item\'s stock total from its movement ledger?'**
+  String get ownerRebuildStockConfirm;
+
+  /// No description provided for @ownerRebuildStockDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock totals rebuilt ({count} items corrected).'**
+  String ownerRebuildStockDone(String count);
+
+  /// No description provided for @ownerOpenLogsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open logs folder'**
+  String get ownerOpenLogsBtn;
+
+  /// No description provided for @ownerDiagnosticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get ownerDiagnosticsTitle;
+
+  /// No description provided for @ownerDiagnosticsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Export log files, app version, schema version, Windows version, and table counts into a folder for support. The database file is never copied.'**
+  String get ownerDiagnosticsDesc;
+
+  /// No description provided for @ownerExportDiagnosticsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Export diagnostics'**
+  String get ownerExportDiagnosticsBtn;
+
+  /// No description provided for @ownerDiagnosticsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics saved to {folder}.'**
+  String ownerDiagnosticsExported(String folder);
+
+  /// No description provided for @ownerDemoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Data'**
+  String get ownerDemoTitle;
+
+  /// No description provided for @ownerDemoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Populate sample Kerala GST items (with Malayalam names), customers, suppliers, purchases, and 30 sales invoices for demonstrations.'**
+  String get ownerDemoDesc;
+
+  /// No description provided for @ownerLoadDemoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Load demo data'**
+  String get ownerLoadDemoBtn;
+
+  /// No description provided for @ownerDemoLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data loaded.'**
+  String get ownerDemoLoaded;
+
+  /// No description provided for @ownerRemoveDemoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove demo data'**
+  String get ownerRemoveDemoBtn;
+
+  /// No description provided for @ownerRemoveDemoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything entered after loading demo data will be lost when the database restores to the pre-demo snapshot. Type RESTORE to confirm.'**
+  String get ownerRemoveDemoConfirm;
+
+  /// No description provided for @ownerVersionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'System & Build Info'**
+  String get ownerVersionTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -133,6 +133,7 @@ class AppDatabase extends _$AppDatabase {
       'label_gap_y_mm': '0',
       'support_name': '',
       'support_phone': '',
+      'demo_safety_path': '',
     };
 
     await batch((Batch b) {

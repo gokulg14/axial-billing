@@ -47,6 +47,7 @@ class SettingsService {
     'label_gap_y_mm',
     'support_name',
     'support_phone',
+    'demo_safety_path',
   };
 
   /// Returns whether [key] is part of the seeded settings whitelist.

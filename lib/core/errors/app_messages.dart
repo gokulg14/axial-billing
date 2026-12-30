@@ -164,6 +164,8 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errTooManyLabels;
     case 'errNoBarcodeItems':
       return l10n.errNoBarcodeItems;
+    case 'errDemoNotEmpty':
+      return l10n.errDemoNotEmpty;
     default:
       return e.message;
   }

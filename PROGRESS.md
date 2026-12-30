@@ -64,9 +64,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M9 S1 (`feat(m9): backup service, inspection, and safety staging`): `BackupService` (`backupTo` via `VACUUM INTO` + read-only sqlite3 verification, `validateBackup`, `history`, `lastBackup`, `usbDriveCandidates`, `requestRestore` with `RESTORE` check + 10-file safety retention + `pending_restore.json`) (commit d03a235)
 - M9 S2 (`feat(m9): startup restore, lock retry, and result audit`): `applyPendingRestore`, `consumeRestoreResult`, `restartApp`, `--restarted` lock retry in `single_instance.dart`, `main.dart` startup order, `AxialApp` startup toast (commit 5ee2f07)
 - M9 S3 (`feat(m9): backup screen, usb drive chips, and dashboard reminder`): `BackupScreen`, `BackupRestoreConfirmDialog`, USB drive chips, `DashboardBackupReminderBanner` (> 7 days or none), `/backup` route, and tests (commit d5a7a8b)
+- M9 S4 (`feat(m9): audit log viewer, about screen, and support contact settings`): `AuditLogService`, `/audit` screen, password-hash-free audit verification, `/about` screen, `support_name`/`support_phone` on Language tab (commit 52d2bc8)
+- M9 S5 (`feat(m9): owner tools, diagnostics export, and demo data`): `OwnerToolsService`, `DemoDataService` (40 items incl. 4 Malayalam / 10 customers / 5 suppliers / 4 purchases / 30 sales), `OwnerToolsScreen` cards, `demo_safety_path` setting, and tests
 
 ## Current
-- M9 S4 (`AuditLogService`, `/audit` screen, password-hash-free audit check, `/about` screen, `support_name`/`support_phone` editing on Language tab) in progress
+- M9 S6 Malayalam translation completion, `PrintStrings` `ml`, `CsvReader`, and translation export/import tools next
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

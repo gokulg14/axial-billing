@@ -92,6 +92,7 @@ void main() {
           'errPrinterOffline': <String, String>{'name': 'Canon'},
           'errBackupFolder': <String, String>{},
           'errRestoreConfirm': <String, String>{},
+          'errDemoNotEmpty': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

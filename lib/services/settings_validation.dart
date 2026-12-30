@@ -119,6 +119,15 @@ String validateAndNormalizeSetting(String key, String raw) {
     }
     return trimmed;
   }
+  if (key == 'demo_safety_path') {
+    if (trimmed.length > 500) {
+      throw const AppException(
+        'demo_safety_path must be at most 500 characters.',
+        key: 'errInvalidSettingValue',
+      );
+    }
+    return trimmed;
+  }
   if (key == 'label_columns') {
     return _validateIntRange(key, trimmed, 1, 10);
   }

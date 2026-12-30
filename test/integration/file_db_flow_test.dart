@@ -276,7 +276,7 @@ void main() {
             .toList();
         expect(walkIns, hasLength(1));
         expect(await db.select(db.taxRates).get(), hasLength(3));
-        expect(await db.select(db.settings).get(), hasLength(26));
+        expect(await db.select(db.settings).get(), hasLength(27));
       } finally {
         container.dispose();
         await db.close();

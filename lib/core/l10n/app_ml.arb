@@ -689,5 +689,36 @@
   "aboutSupportName": "Support contact name",
   "aboutSupportPhone": "Support phone",
   "aboutSupportEmpty": "Not configured",
-  "close": "Close"
+  "close": "Close",
+  "errDemoNotEmpty": "Cannot load demo data because invoices already exist.",
+  "ownerMaintenanceTitle": "Maintenance",
+  "ownerRebuildStockBtn": "Rebuild stock totals",
+  "ownerRebuildStockConfirm": "Recalculate every item's stock total from its movement ledger?",
+  "ownerRebuildStockDone": "Stock totals rebuilt ({count} items corrected).",
+  "@ownerRebuildStockDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerOpenLogsBtn": "Open logs folder",
+  "ownerDiagnosticsTitle": "Diagnostics",
+  "ownerDiagnosticsDesc": "Export log files, app version, schema version, Windows version, and table counts into a folder for support. The database file is never copied.",
+  "ownerExportDiagnosticsBtn": "Export diagnostics",
+  "ownerDiagnosticsExported": "Diagnostics saved to {folder}.",
+  "@ownerDiagnosticsExported": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerDemoTitle": "Demo Data",
+  "ownerDemoDesc": "Populate sample Kerala GST items (with Malayalam names), customers, suppliers, purchases, and 30 sales invoices for demonstrations.",
+  "ownerLoadDemoBtn": "Load demo data",
+  "ownerDemoLoaded": "Demo data loaded.",
+  "ownerRemoveDemoBtn": "Remove demo data",
+  "ownerRemoveDemoConfirm": "Everything entered after loading demo data will be lost when the database restores to the pre-demo snapshot. Type RESTORE to confirm.",
+  "ownerVersionTitle": "System & Build Info"
 }

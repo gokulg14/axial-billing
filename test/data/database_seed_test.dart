@@ -61,6 +61,7 @@ void main() {
         'label_gap_y_mm': '0',
         'support_name': '',
         'support_phone': '',
+        'demo_safety_path': '',
       });
 
       expect(await db.select(db.users).get(), isEmpty);
@@ -82,7 +83,7 @@ void main() {
     expect(await db.select(db.parties).get(), hasLength(1));
     expect(await db.select(db.taxRates).get(), hasLength(3));
     final List<SettingRow> settingsRows = await db.select(db.settings).get();
-    expect(settingsRows, hasLength(26));
+    expect(settingsRows, hasLength(27));
     final SettingRow prefix = settingsRows.firstWhere(
       (SettingRow s) => s.key == 'sales_prefix',
     );
