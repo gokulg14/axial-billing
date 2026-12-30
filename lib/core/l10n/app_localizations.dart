@@ -2503,6 +2503,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Label layout values are outside the allowed range.'**
   String get errInvalidLabelSetting;
+
+  /// No description provided for @errLabelLayoutTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Label grid does not fit on an A4 page.'**
+  String get errLabelLayoutTooBig;
+
+  /// No description provided for @errTooManyLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many labels requested (maximum 5,000 per sheet print).'**
+  String get errTooManyLabels;
+
+  /// No description provided for @errNoBarcodeItems.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the selected items have a barcode.'**
+  String get errNoBarcodeItems;
 }
 
 class _AppLocalizationsDelegate

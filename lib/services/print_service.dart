@@ -18,6 +18,8 @@ import 'company_service.dart';
 import 'item_service.dart';
 import 'print/invoice_layout.dart';
 import 'print/invoice_pdf.dart';
+import 'print/label_models.dart';
+import 'print/label_pdf.dart';
 import 'print/print_models.dart';
 import 'print/print_samples.dart';
 import 'print/printer_gateway.dart';
@@ -29,6 +31,7 @@ import 'report_pdf_builder.dart' as report_pdf;
 import 'sales_service.dart';
 import 'settings_service.dart';
 
+export 'print/label_models.dart';
 export 'print/print_models.dart';
 export 'print/printer_gateway.dart';
 
@@ -51,8 +54,6 @@ class PrintService {
   final SalesService _sales;
   final CompanyService _company;
   final SettingsService _settings;
-  // Used by Step 5 label sheet builder.
-  // ignore: unused_field
   final ItemService _items;
   final Future<pw.ThemeData> Function() _themeLoader;
   final Future<Uint8List?> Function(String path) _fileBytesLoader;
@@ -152,6 +153,54 @@ class PrintService {
   ) async {
     final pw.ThemeData theme = await _themeLoader();
     return report_pdf.buildReportPdf(table, company, from, to, theme);
+  }
+
+  /// Builds an A4 barcode label sheet PDF and returns skipped item names. Needs [Permission.editItems].
+  Future<LabelBuildResult> buildLabelSheet(
+    List<LabelRequest> requests,
+    LabelLayout layout,
+  ) async {
+    Session.requirePermission(Permission.editItems);
+    validateLabelLayout(layout);
+    if (requests.isEmpty) {
+      throw const AppException(
+        'None of the selected items have a barcode.',
+        key: 'errNoBarcodeItems',
+      );
+    }
+    final List<ItemRow> found = await _items.getByIds(
+      requests.map((LabelRequest r) => r.itemId).toList(),
+    );
+    final Map<int, ItemRow> byId = <int, ItemRow>{
+      for (final ItemRow item in found) item.id: item,
+    };
+    final List<ResolvedLabelItem> resolved = <ResolvedLabelItem>[];
+    for (final LabelRequest req in requests) {
+      final ItemRow? item = byId[req.itemId];
+      if (item == null) {
+        throw const AppException('Item not found.', key: 'errItemNotFound');
+      }
+      resolved.add((item: item, copies: req.copies, useMrp: req.useMrp));
+    }
+    final pw.ThemeData theme = await _themeLoader();
+    return buildLabelSheetPdf(entries: resolved, layout: layout, theme: theme);
+  }
+
+  /// Builds and sends barcode labels to the configured label printer. Needs [Permission.editItems].
+  Future<List<String>> printLabels(
+    List<LabelRequest> requests,
+    LabelLayout layout,
+  ) async {
+    Session.requirePermission(Permission.editItems);
+    final LabelBuildResult result = await buildLabelSheet(requests, layout);
+    final String printer = await _settings.getString('default_label_printer');
+    await printPdf(
+      result.bytes,
+      jobName: 'Barcode Labels',
+      printerName: printer,
+      format: PdfPageFormat.a4,
+    );
+    return result.skippedItemNames;
   }
 
   /// Sends pre-built PDF [bytes] to [printerName], or opens the print dialog when empty.

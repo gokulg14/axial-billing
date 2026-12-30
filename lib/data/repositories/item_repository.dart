@@ -19,6 +19,16 @@ class ItemRepository {
     )..where(($ItemsTable t) => t.id.equals(id))).getSingleOrNull();
   }
 
+  /// Fetches all items matching [ids] in one query.
+  Future<List<ItemRow>> findByIds(List<int> ids) async {
+    if (ids.isEmpty) {
+      return <ItemRow>[];
+    }
+    return (_db.select(
+      _db.items,
+    )..where(($ItemsTable t) => t.id.isIn(ids))).get();
+  }
+
   /// Finds an item by exact [barcode] across active or all items.
   Future<ItemRow?> findByBarcode(
     String barcode, {

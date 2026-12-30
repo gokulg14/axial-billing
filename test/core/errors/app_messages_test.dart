@@ -86,6 +86,9 @@ void main() {
           'errExportFailed': <String, String>{},
           'errTooManyRowsForPdf': <String, String>{},
           'errInvalidLabelSetting': <String, String>{},
+          'errLabelLayoutTooBig': <String, String>{},
+          'errTooManyLabels': <String, String>{},
+          'errNoBarcodeItems': <String, String>{},
         };
 
     for (final MapEntry<String, Map<String, String>> entry in cases.entries) {

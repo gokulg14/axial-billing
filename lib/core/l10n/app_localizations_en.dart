@@ -1299,4 +1299,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errInvalidLabelSetting =>
       'Label layout values are outside the allowed range.';
+
+  @override
+  String get errLabelLayoutTooBig => 'Label grid does not fit on an A4 page.';
+
+  @override
+  String get errTooManyLabels =>
+      'Too many labels requested (maximum 5,000 per sheet print).';
+
+  @override
+  String get errNoBarcodeItems => 'None of the selected items have a barcode.';
 }

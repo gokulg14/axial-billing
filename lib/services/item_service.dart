@@ -197,6 +197,22 @@ class ItemService {
     return _items.lowStock();
   }
 
+  /// Fetches items for [ids] preserving input order for found items. Needs [Permission.viewItems].
+  Future<List<ItemRow>> getByIds(List<int> ids) async {
+    Session.requirePermission(Permission.viewItems);
+    if (ids.isEmpty) {
+      return <ItemRow>[];
+    }
+    final List<ItemRow> rows = await _items.findByIds(ids);
+    final Map<int, ItemRow> byId = <int, ItemRow>{
+      for (final ItemRow r in rows) r.id: r,
+    };
+    return <ItemRow>[
+      for (final int id in ids)
+        if (byId.containsKey(id)) byId[id]!,
+    ];
+  }
+
   /// Adjusts an item's stock level to [newQtyMilli] with a required [note]. Needs [Permission.editItems].
   Future<void> adjustStock(int itemId, int newQtyMilli, String note) =>
       _stockService.adjustStock(itemId, newQtyMilli, note);

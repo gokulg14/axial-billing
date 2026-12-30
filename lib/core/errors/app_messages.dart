@@ -152,6 +152,12 @@ String localizedMessage(AppLocalizations l10n, AppException e) {
       return l10n.errTooManyRowsForPdf;
     case 'errInvalidLabelSetting':
       return l10n.errInvalidLabelSetting;
+    case 'errLabelLayoutTooBig':
+      return l10n.errLabelLayoutTooBig;
+    case 'errTooManyLabels':
+      return l10n.errTooManyLabels;
+    case 'errNoBarcodeItems':
+      return l10n.errNoBarcodeItems;
     default:
       return e.message;
   }

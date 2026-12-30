@@ -581,5 +581,8 @@
   "dashboardNoSalesYet": "No sales recorded this month.",
   "dashboardAllStockOk": "All active items are above reorder level.",
   "errTooManyRowsForPdf": "Too many rows for a PDF. Use CSV or choose a shorter date range.",
-  "errInvalidLabelSetting": "Label layout values are outside the allowed range."
+  "errInvalidLabelSetting": "Label layout values are outside the allowed range.",
+  "errLabelLayoutTooBig": "Label grid does not fit on an A4 page.",
+  "errTooManyLabels": "Too many labels requested (maximum 5,000 per sheet print).",
+  "errNoBarcodeItems": "None of the selected items have a barcode."
 }
