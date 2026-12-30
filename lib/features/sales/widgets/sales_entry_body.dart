@@ -64,6 +64,9 @@ class SalesEntryWorkspace extends ConsumerWidget {
     required this.notesController,
     required this.onRefocusSearch,
     required this.onSave,
+    required this.onSaveAndPrint,
+    required this.saveAndPrintKind,
+    required this.onSaveAndPrintKindChanged,
     required this.onClear,
     super.key,
   });
@@ -76,6 +79,9 @@ class SalesEntryWorkspace extends ConsumerWidget {
   final TextEditingController notesController;
   final VoidCallback onRefocusSearch;
   final VoidCallback onSave;
+  final VoidCallback onSaveAndPrint;
+  final String saveAndPrintKind;
+  final ValueChanged<String> onSaveAndPrintKindChanged;
   final VoidCallback onClear;
 
   @override
@@ -163,6 +169,9 @@ class SalesEntryWorkspace extends ConsumerWidget {
             onPaymentModeChanged: notifier.setPaymentMode,
             onNotesChanged: notifier.setNotes,
             onSave: onSave,
+            onSaveAndPrint: onSaveAndPrint,
+            saveAndPrintKind: saveAndPrintKind,
+            onSaveAndPrintKindChanged: onSaveAndPrintKindChanged,
             onClear: onClear,
           ),
         ),

@@ -181,7 +181,7 @@
   "invoicePrinter": "Default invoice printer (A4)",
   "receiptPrinter": "Default receipt printer (thermal)",
   "labelPrinter": "Default barcode label printer",
-  "printersNote": "Enter Windows printer names. Printer discovery and direct printing arrive in M8.",
+  "printersNote": "Choose default Windows printers, thermal width, Save & Print format, and A4 label dimensions.",
   "languageDescription": "Choose the display language for AXIAL screens.",
   "setupTitle": "Initial Store Setup",
   "setupStepCompany": "Company Details",
@@ -308,7 +308,7 @@
   "salesNotesLabel": "Notes (optional)",
   "salesSaveBtn": "Save (F5)",
   "salesSaveAndPrintBtn": "Save & Print (F8)",
-  "salesPrintLaterTooltip": "Printing is added in a later module",
+  "salesPrintLaterTooltip": "Save invoice and print immediately (F8)",
   "salesClearBtn": "Clear",
   "salesClearTitle": "Clear Invoice?",
   "salesClearConfirm": "Discard the current invoice lines and start over?",
@@ -522,5 +522,69 @@
   "errInvalidLabelSetting": "Label layout values are outside the allowed range.",
   "errLabelLayoutTooBig": "Label grid does not fit on an A4 page.",
   "errTooManyLabels": "Too many labels requested (maximum 5,000 per sheet print).",
-  "errNoBarcodeItems": "None of the selected items have a barcode."
+  "errNoBarcodeItems": "None of the selected items have a barcode.",
+  "printAskEveryTime": "Ask every time (print dialog)",
+  "printPrinterNotFoundOption": "{name} (not found)",
+  "@printPrinterNotFoundOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printRefreshPrinters": "Refresh printers",
+  "printTestPrint": "Test print",
+  "printTestSuccess": "Test print sent.",
+  "printReceiptWidth": "Receipt width",
+  "printReceipt58": "58 mm",
+  "printReceipt80": "80 mm",
+  "printAfterSaveType": "Save & Print default format",
+  "printFormatA4": "A4 invoice",
+  "printFormatReceipt": "Receipt",
+  "printLabelGridTitle": "Barcode label sheet (A4)",
+  "printLabelColumns": "Columns",
+  "printLabelRows": "Rows",
+  "printLabelWidthMm": "Label width (mm)",
+  "printLabelHeightMm": "Label height (mm)",
+  "printLabelMarginTopMm": "Top margin (mm)",
+  "printLabelMarginLeftMm": "Left margin (mm)",
+  "printLabelGapXMm": "Horizontal gap (mm)",
+  "printLabelGapYMm": "Vertical gap (mm)",
+  "printResetLabelDefaults": "Reset to defaults",
+  "printInvoiceLanguage": "Invoice & receipt language",
+  "printInvoiceLanguageDesc": "Language printed on A4 tax invoices and thermal receipts.",
+  "printPreviewBtn": "Preview",
+  "printPrintBtn": "Print",
+  "printSaveAsPdfBtn": "Save as PDF",
+  "printUseDialogInstead": "Use print dialog",
+  "printUseDialogPrompt": "Printer {name} was not found. Use the Windows print dialog instead?",
+  "@printUseDialogPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "printSavedButPrintFailedTitle": "Printing failed",
+  "printSavedButPrintFailedBody": "Invoice {invoiceNo} was saved. Printing failed: {reason}",
+  "@printSavedButPrintFailedBody": {
+    "placeholders": {
+      "invoiceNo": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "printRetry": "Retry",
+  "printSent": "Sent to printer.",
+  "printPdfSaved": "Saved {file}.",
+  "@printPdfSaved": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  }
 }

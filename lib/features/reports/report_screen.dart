@@ -13,6 +13,7 @@ import '../../core/providers/clock_provider.dart';
 import '../../core/utils/dates.dart';
 import '../../data/database.dart';
 import '../../services/company_service.dart';
+import '../../services/print_service.dart';
 import '../../services/report_export_service.dart';
 import '../../services/report_service.dart';
 import '../../widgets/app_toast.dart';
@@ -146,6 +147,30 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     }
   }
 
+  Future<void> _onPrint(ReportTable table) async {
+    if (_exporting) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    setState(() => _exporting = true);
+    try {
+      await ref
+          .read(printServiceProvider)
+          .printReport(table, _activeFrom, _activeTo);
+      if (!mounted) return;
+      showAppToast(context, l10n.printSent);
+    } on AppException catch (e) {
+      if (mounted) {
+        showAppToast(context, localizedMessage(l10n, e), isError: true);
+      }
+    } catch (e, st) {
+      AppLogger.error('reports', 'Unexpected report print failure', e, st);
+      if (mounted) {
+        showAppToast(context, l10n.errUnexpected, isError: true);
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -210,6 +235,9 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
               },
               onExportCsv: () {
                 if (loadedTable != null) _export(loadedTable, isPdf: false);
+              },
+              onPrint: () {
+                if (loadedTable != null) _onPrint(loadedTable);
               },
             ),
             const SizedBox(height: 12),

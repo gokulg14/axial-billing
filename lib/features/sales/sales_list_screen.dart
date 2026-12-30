@@ -12,12 +12,14 @@ import '../../core/session/permission.dart';
 import '../../core/session/role.dart';
 import '../../core/session/session_provider.dart';
 import '../../core/utils/dates.dart';
+import '../../services/print_service.dart';
 import '../../services/sales_service.dart';
 import '../../widgets/app_toast.dart';
 import 'widgets/cancel_invoice_dialog.dart';
 import 'widgets/invoice_detail_dialog.dart';
 import 'widgets/sales_list_bars.dart';
 import 'widgets/sales_list_table.dart';
+import 'widgets/sales_print_actions.dart';
 
 class _NewSaleIntent extends Intent {
   const _NewSaleIntent();
@@ -111,6 +113,19 @@ class _SalesListScreenState extends ConsumerState<SalesListScreen> {
         context,
         detail: detail,
         canEditCancel: canEditCancel,
+        onPrint: (PrintKind kind) => printSalesInvoiceDirect(
+          context,
+          ref,
+          invoiceId: item.invoice.id,
+          kind: kind,
+        ),
+        onPreview: (PrintKind kind) => openInvoicePrintPreview(
+          context,
+          ref,
+          invoiceId: item.invoice.id,
+          invoiceNo: item.invoice.invoiceNo,
+          kind: kind,
+        ),
       );
       if (!mounted) {
         return;
@@ -260,6 +275,20 @@ class _SalesListScreenState extends ConsumerState<SalesListScreen> {
       onEdit: (InvoiceListRow row) =>
           context.go('/sales/${row.invoice.id}/edit'),
       onCancel: _onCancel,
+      onPrint: (InvoiceListRow row, PrintKind kind) => printSalesInvoiceDirect(
+        context,
+        ref,
+        invoiceId: row.invoice.id,
+        kind: kind,
+      ),
+      onPreview: (InvoiceListRow row, PrintKind kind) =>
+          openInvoicePrintPreview(
+            context,
+            ref,
+            invoiceId: row.invoice.id,
+            invoiceNo: row.invoice.invoiceNo,
+            kind: kind,
+          ),
     );
   }
 }

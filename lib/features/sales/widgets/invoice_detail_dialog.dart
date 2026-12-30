@@ -6,22 +6,30 @@ import '../../../core/utils/dates.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/qty.dart';
 import '../../../data/database.dart';
+import '../../../services/print_service.dart';
 import '../../../services/sales_service.dart';
 import '../../../services/tax_rate_service.dart';
+import 'sales_print_actions.dart';
 
 /// Action returned from [showInvoiceDetailDialog] when user clicks Edit or Cancel.
 enum InvoiceDetailAction { none, edit, cancel }
 
-/// Shows the read-only sales invoice detail dialog with tax breakdown.
+/// Shows the read-only sales invoice detail dialog with tax breakdown and Print/Preview controls.
 Future<InvoiceDetailAction> showInvoiceDetailDialog(
   BuildContext context, {
   required InvoiceDetail detail,
   required bool canEditCancel,
+  required ValueChanged<PrintKind> onPrint,
+  required ValueChanged<PrintKind> onPreview,
 }) async {
   final InvoiceDetailAction? action = await showDialog<InvoiceDetailAction>(
     context: context,
-    builder: (BuildContext dialogContext) =>
-        _InvoiceDetailDialog(detail: detail, canEditCancel: canEditCancel),
+    builder: (BuildContext dialogContext) => _InvoiceDetailDialog(
+      detail: detail,
+      canEditCancel: canEditCancel,
+      onPrint: onPrint,
+      onPreview: onPreview,
+    ),
   );
   return action ?? InvoiceDetailAction.none;
 }
@@ -30,10 +38,14 @@ class _InvoiceDetailDialog extends StatelessWidget {
   const _InvoiceDetailDialog({
     required this.detail,
     required this.canEditCancel,
+    required this.onPrint,
+    required this.onPreview,
   });
 
   final InvoiceDetail detail;
   final bool canEditCancel;
+  final ValueChanged<PrintKind> onPrint;
+  final ValueChanged<PrintKind> onPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -226,12 +238,16 @@ class _InvoiceDetailDialog extends StatelessWidget {
             child: Text(l10n.cancel),
           ),
         ],
-        Tooltip(
-          message: l10n.salesPrintLaterTooltip,
-          child: OutlinedButton(
-            onPressed: null,
-            child: Text(l10n.salesPrintAction),
-          ),
+        PrintKindMenuButton(
+          label: l10n.printPreviewBtn,
+          icon: Icons.visibility_outlined,
+          onSelected: onPreview,
+        ),
+        const SizedBox(width: 8),
+        PrintKindMenuButton(
+          label: l10n.printPrintBtn,
+          icon: Icons.print_outlined,
+          onSelected: onPrint,
         ),
         const SizedBox(width: 8),
         FilledButton(

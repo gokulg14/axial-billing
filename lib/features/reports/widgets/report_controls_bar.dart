@@ -22,6 +22,7 @@ class ReportControlsBar extends StatelessWidget {
     required this.onShow,
     required this.onExportPdf,
     required this.onExportCsv,
+    required this.onPrint,
     super.key,
   });
 
@@ -38,6 +39,7 @@ class ReportControlsBar extends StatelessWidget {
   final VoidCallback onShow;
   final VoidCallback onExportPdf;
   final VoidCallback onExportCsv;
+  final VoidCallback onPrint;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +93,11 @@ class ReportControlsBar extends StatelessWidget {
               onPressed: canExport && !exporting ? onExportCsv : null,
               icon: const Icon(Icons.table_view_outlined, size: 18),
               label: Text(l10n.reportsExportCsv),
+            ),
+            OutlinedButton.icon(
+              onPressed: canExport && !exporting ? onPrint : null,
+              icon: const Icon(Icons.print_outlined, size: 18),
+              label: Text(l10n.printPrintBtn),
             ),
           ],
         ),

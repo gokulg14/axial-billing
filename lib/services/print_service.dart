@@ -1,14 +1,12 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../core/errors/app_exception.dart';
 import '../core/india/states.dart';
-import '../core/logging/app_logger.dart';
 import '../core/pdf/pdf_fonts.dart';
 import '../core/pdf/print_strings.dart';
 import '../core/session/permission.dart';
@@ -20,6 +18,7 @@ import 'print/invoice_layout.dart';
 import 'print/invoice_pdf.dart';
 import 'print/label_models.dart';
 import 'print/label_pdf.dart';
+import 'print/print_dispatcher.dart';
 import 'print/print_models.dart';
 import 'print/print_samples.dart';
 import 'print/printer_gateway.dart';
@@ -47,8 +46,8 @@ class PrintService {
     Future<Uint8List?> Function(String path)? fileBytesLoader,
     ReportSavePathPicker? pickPath,
   }) : _themeLoader = themeLoader ?? PdfFonts.theme,
-       _fileBytesLoader = fileBytesLoader ?? _defaultFileBytesLoader,
-       _pickPath = pickPath ?? _defaultPickPath;
+       _fileBytesLoader = fileBytesLoader ?? defaultImageBytesLoader,
+       _pickPath = pickPath ?? defaultPdfSavePicker;
 
   final PrinterGateway _gateway;
   final SalesService _sales;
@@ -209,49 +208,15 @@ class PrintService {
     required String jobName,
     String? printerName,
     PdfPageFormat? format,
-  }) async {
+  }) {
     Session.requireUser();
-    final String target = (printerName ?? '').trim();
-    if (target.isEmpty) {
-      await _runPrintOp(
-        jobName,
-        () => _gateway.showPrintDialog(
-          bytes: bytes,
-          jobName: jobName,
-          format: format,
-        ),
-      );
-      return;
-    }
-
-    final List<String> installed = await _runPrintOp(
-      jobName,
-      _gateway.listPrinters,
+    return dispatchPrintPdf(
+      _gateway,
+      bytes,
+      jobName: jobName,
+      printerName: printerName,
+      format: format,
     );
-    if (!installed.contains(target)) {
-      throw AppException(
-        'Printer $target was not found. Choose another printer.',
-        key: 'errPrinterMissing',
-        params: <String, String>{'name': target},
-      );
-    }
-
-    final bool ok = await _runPrintOp(
-      jobName,
-      () => _gateway.printDirect(
-        printerName: target,
-        bytes: bytes,
-        jobName: jobName,
-        format: format,
-      ),
-    );
-    if (!ok) {
-      throw const AppException(
-        'Printing failed: Printer rejected the print job.',
-        key: 'errPrintFailed',
-        params: <String, String>{'reason': 'Printer rejected the print job'},
-      );
-    }
   }
 
   /// Prints a report table using the configured invoice printer (or dialog when empty).
@@ -294,29 +259,9 @@ class PrintService {
     Uint8List bytes,
     String suggestedName, {
     ReportSavePathPicker? pickPath,
-  }) async {
+  }) {
     Session.requireUser();
-    try {
-      final String? chosenPath = await (pickPath ?? _pickPath)(
-        suggestedName,
-        'pdf',
-      );
-      if (chosenPath == null || chosenPath.trim().isEmpty) {
-        return null;
-      }
-      final File out = File(chosenPath);
-      await out.writeAsBytes(bytes, flush: true);
-      AppLogger.info('print', 'Saved PDF file $suggestedName');
-      return out;
-    } on AppException {
-      rethrow;
-    } catch (e, st) {
-      AppLogger.error('print', 'Saving PDF $suggestedName failed', e, st);
-      throw const AppException(
-        'Could not save the file. Check folder permissions and try again.',
-        key: 'errExportFailed',
-      );
-    }
+    return writeSavedPdfFile(bytes, suggestedName, pickPath ?? _pickPath);
   }
 
   void _requireReportPermission(String reportId) {
@@ -328,48 +273,6 @@ class PrintService {
       default:
         Session.requirePermission(Permission.viewGstReports);
     }
-  }
-
-  Future<T> _runPrintOp<T>(String jobName, Future<T> Function() op) async {
-    try {
-      return await op();
-    } on AppException {
-      rethrow;
-    } catch (e, st) {
-      AppLogger.error('print', 'Print operation failed ($jobName)', e, st);
-      final String reason = e.toString().trim().isEmpty
-          ? 'Unknown printer error'
-          : e.toString().trim();
-      throw AppException(
-        'Printing failed: $reason',
-        key: 'errPrintFailed',
-        params: <String, String>{'reason': reason},
-      );
-    }
-  }
-
-  static Future<Uint8List?> _defaultFileBytesLoader(String path) async {
-    final File f = File(path);
-    if (!await f.exists()) {
-      return null;
-    }
-    final int size = await f.length();
-    if (size <= 0 || size > 1024 * 1024) {
-      return null;
-    }
-    return f.readAsBytes();
-  }
-
-  static Future<String?> _defaultPickPath(
-    String suggestedName,
-    String extension,
-  ) async {
-    final Uri? uri = await FilePicker.saveFile(
-      dialogTitle: 'Save $suggestedName',
-      fileName: suggestedName,
-      bytes: Uint8List(0),
-    );
-    return uri?.toFilePath();
   }
 }
 

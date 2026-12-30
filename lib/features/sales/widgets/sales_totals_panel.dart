@@ -12,6 +12,9 @@ class SalesTotalsPanel extends StatelessWidget {
     required this.onPaymentModeChanged,
     required this.onNotesChanged,
     required this.onSave,
+    required this.onSaveAndPrint,
+    required this.saveAndPrintKind,
+    required this.onSaveAndPrintKindChanged,
     required this.onClear,
     super.key,
   });
@@ -22,6 +25,9 @@ class SalesTotalsPanel extends StatelessWidget {
   final ValueChanged<String> onPaymentModeChanged;
   final ValueChanged<String> onNotesChanged;
   final VoidCallback onSave;
+  final VoidCallback onSaveAndPrint;
+  final String saveAndPrintKind;
+  final ValueChanged<String> onSaveAndPrintKindChanged;
   final VoidCallback onClear;
 
   @override
@@ -39,6 +45,9 @@ class SalesTotalsPanel extends StatelessWidget {
       paymentMode: draft.paymentMode,
       onPaymentModeChanged: onPaymentModeChanged,
       showSaveAndPrint: true,
+      onSaveAndPrint: onSaveAndPrint,
+      saveAndPrintKind: saveAndPrintKind,
+      onSaveAndPrintKindChanged: onSaveAndPrintKindChanged,
     );
   }
 }

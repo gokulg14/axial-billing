@@ -17,6 +17,7 @@ import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/item_service.dart';
 import 'package:axial_billing/services/party_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
+import 'package:axial_billing/services/print/printer_gateway.dart';
 import 'package:axial_billing/services/purchase_service.dart';
 import 'package:axial_billing/services/report_export_service.dart';
 import 'package:axial_billing/services/report_service.dart';
@@ -25,6 +26,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_printer_gateway.dart';
 
 class _DelayedReportService extends ReportService {
   _DelayedReportService(super.db, this._completer);
@@ -470,6 +473,85 @@ void main() {
         ),
         findsOneWidget,
       );
+
+      await tester.tap(find.text('Print'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Too many rows for a PDF. Use CSV or choose a shorter date range.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'ReportScreen Print button prints report PDF via gateway when rows <= 5000',
+    (WidgetTester tester) async {
+      final FakePrinterGateway gateway = FakePrinterGateway();
+      tester.view.physicalSize = const Size(1366, 768);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final AppDatabase db = AppDatabase(NativeDatabase.memory());
+      addTearDown(() async {
+        Session.current = null;
+        await db.close();
+      });
+
+      final ProviderContainer container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(() => DateTime(2026, 11, 23, 10, 0)),
+          printerGatewayProvider.overrideWithValue(gateway),
+          passwordHasherProvider.overrideWithValue(
+            const PasswordHasher(iterations: 10, useIsolate: false),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container
+          .read(authServiceProvider)
+          .createFirstAdmin('admin1', 'Shop Admin', 'pass1234');
+      Session.current = adminUser;
+      await container
+          .read(companyServiceProvider)
+          .save(
+            const CompanyRow(
+              id: 1,
+              name: 'Test Shop',
+              address: 'Kochi',
+              phone: '',
+              email: '',
+              gstin: '32AAAAA0000A1Z5',
+              stateCode: '32',
+              stateName: 'Kerala',
+              logoPath: null,
+              invoiceFooter: '',
+              appName: 'AXIAL',
+              appLogoPath: null,
+            ),
+          );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const AxialApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      container.read(sessionProvider.notifier).setUser(adminUser);
+      await tester.pumpAndSettle();
+      container.read(appRouterProvider).go('/reports/sales-register');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Print'));
+      await tester.pumpAndSettle();
+      expect(gateway.calls, hasLength(1));
+      expect(gateway.calls.single.kind, 'dialog');
+      expect(find.text('Sent to printer.'), findsOneWidget);
     },
   );
 }

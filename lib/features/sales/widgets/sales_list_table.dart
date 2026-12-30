@@ -4,6 +4,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/money.dart';
+import '../../../services/print_service.dart';
 import '../../../services/sales_service.dart';
 
 /// Fixed-header table displaying sales invoices with greyed cancelled rows and actions.
@@ -14,6 +15,8 @@ class SalesListTable extends StatelessWidget {
     required this.onView,
     required this.onEdit,
     required this.onCancel,
+    required this.onPrint,
+    required this.onPreview,
     super.key,
   });
 
@@ -22,6 +25,8 @@ class SalesListTable extends StatelessWidget {
   final ValueChanged<InvoiceListRow> onView;
   final ValueChanged<InvoiceListRow> onEdit;
   final ValueChanged<InvoiceListRow> onCancel;
+  final void Function(InvoiceListRow row, PrintKind kind) onPrint;
+  final void Function(InvoiceListRow row, PrintKind kind) onPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +77,7 @@ class SalesListTable extends StatelessWidget {
                 SizedBox(width: 90, child: Text(l10n.status, style: headStyle)),
                 const SizedBox(width: 8),
                 SizedBox(
-                  width: 248,
+                  width: 300,
                   child: Text(l10n.actions, style: headStyle),
                 ),
               ],
@@ -178,7 +183,7 @@ class SalesListTable extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           SizedBox(
-            width: 248,
+            width: 300,
             child: Wrap(
               spacing: 2,
               children: <Widget>[
@@ -203,12 +208,60 @@ class SalesListTable extends StatelessWidget {
                     child: Text(l10n.cancel),
                   ),
                 ],
-                Tooltip(
-                  message: l10n.salesPrintLaterTooltip,
-                  child: TextButton(
-                    style: compactBtn,
-                    onPressed: null,
-                    child: Text(l10n.salesPrintAction),
+                PopupMenuButton<PrintKind>(
+                  tooltip: l10n.printPrintBtn,
+                  onSelected: (PrintKind kind) => onPrint(row, kind),
+                  itemBuilder: (BuildContext _) => <PopupMenuEntry<PrintKind>>[
+                    PopupMenuItem<PrintKind>(
+                      value: PrintKind.a4,
+                      child: Text(l10n.printFormatA4),
+                    ),
+                    PopupMenuItem<PrintKind>(
+                      value: PrintKind.receipt,
+                      child: Text(l10n.printFormatReceipt),
+                    ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 6,
+                    ),
+                    child: Text(
+                      l10n.printPrintBtn,
+                      style: TextStyle(
+                        color: colors.primary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+                PopupMenuButton<PrintKind>(
+                  tooltip: l10n.printPreviewBtn,
+                  onSelected: (PrintKind kind) => onPreview(row, kind),
+                  itemBuilder: (BuildContext _) => <PopupMenuEntry<PrintKind>>[
+                    PopupMenuItem<PrintKind>(
+                      value: PrintKind.a4,
+                      child: Text(l10n.printFormatA4),
+                    ),
+                    PopupMenuItem<PrintKind>(
+                      value: PrintKind.receipt,
+                      child: Text(l10n.printFormatReceipt),
+                    ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 6,
+                    ),
+                    child: Text(
+                      l10n.printPreviewBtn,
+                      style: TextStyle(
+                        color: colors.primary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ),
               ],

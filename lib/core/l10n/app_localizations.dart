@@ -1139,7 +1139,7 @@ abstract class AppLocalizations {
   /// No description provided for @printersNote.
   ///
   /// In en, this message translates to:
-  /// **'Enter Windows printer names. Printer discovery and direct printing arrive in M8.'**
+  /// **'Choose default Windows printers, thermal width, Save & Print format, and A4 label dimensions.'**
   String get printersNote;
 
   /// No description provided for @languageDescription.
@@ -1799,7 +1799,7 @@ abstract class AppLocalizations {
   /// No description provided for @salesPrintLaterTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Printing is added in a later module'**
+  /// **'Save invoice and print immediately (F8)'**
   String get salesPrintLaterTooltip;
 
   /// No description provided for @salesClearBtn.
@@ -2521,6 +2521,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None of the selected items have a barcode.'**
   String get errNoBarcodeItems;
+
+  /// No description provided for @printAskEveryTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask every time (print dialog)'**
+  String get printAskEveryTime;
+
+  /// No description provided for @printPrinterNotFoundOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (not found)'**
+  String printPrinterNotFoundOption(String name);
+
+  /// No description provided for @printRefreshPrinters.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh printers'**
+  String get printRefreshPrinters;
+
+  /// No description provided for @printTestPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print'**
+  String get printTestPrint;
+
+  /// No description provided for @printTestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Test print sent.'**
+  String get printTestSuccess;
+
+  /// No description provided for @printReceiptWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt width'**
+  String get printReceiptWidth;
+
+  /// No description provided for @printReceipt58.
+  ///
+  /// In en, this message translates to:
+  /// **'58 mm'**
+  String get printReceipt58;
+
+  /// No description provided for @printReceipt80.
+  ///
+  /// In en, this message translates to:
+  /// **'80 mm'**
+  String get printReceipt80;
+
+  /// No description provided for @printAfterSaveType.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Print default format'**
+  String get printAfterSaveType;
+
+  /// No description provided for @printFormatA4.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 invoice'**
+  String get printFormatA4;
+
+  /// No description provided for @printFormatReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get printFormatReceipt;
+
+  /// No description provided for @printLabelGridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode label sheet (A4)'**
+  String get printLabelGridTitle;
+
+  /// No description provided for @printLabelColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get printLabelColumns;
+
+  /// No description provided for @printLabelRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get printLabelRows;
+
+  /// No description provided for @printLabelWidthMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Label width (mm)'**
+  String get printLabelWidthMm;
+
+  /// No description provided for @printLabelHeightMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Label height (mm)'**
+  String get printLabelHeightMm;
+
+  /// No description provided for @printLabelMarginTopMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Top margin (mm)'**
+  String get printLabelMarginTopMm;
+
+  /// No description provided for @printLabelMarginLeftMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Left margin (mm)'**
+  String get printLabelMarginLeftMm;
+
+  /// No description provided for @printLabelGapXMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal gap (mm)'**
+  String get printLabelGapXMm;
+
+  /// No description provided for @printLabelGapYMm.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical gap (mm)'**
+  String get printLabelGapYMm;
+
+  /// No description provided for @printResetLabelDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get printResetLabelDefaults;
+
+  /// No description provided for @printInvoiceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice & receipt language'**
+  String get printInvoiceLanguage;
+
+  /// No description provided for @printInvoiceLanguageDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Language printed on A4 tax invoices and thermal receipts.'**
+  String get printInvoiceLanguageDesc;
+
+  /// No description provided for @printPreviewBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get printPreviewBtn;
+
+  /// No description provided for @printPrintBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printPrintBtn;
+
+  /// No description provided for @printSaveAsPdfBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get printSaveAsPdfBtn;
+
+  /// No description provided for @printUseDialogInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use print dialog'**
+  String get printUseDialogInstead;
+
+  /// No description provided for @printUseDialogPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer {name} was not found. Use the Windows print dialog instead?'**
+  String printUseDialogPrompt(String name);
+
+  /// No description provided for @printSavedButPrintFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing failed'**
+  String get printSavedButPrintFailedTitle;
+
+  /// No description provided for @printSavedButPrintFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice {invoiceNo} was saved. Printing failed: {reason}'**
+  String printSavedButPrintFailedBody(String invoiceNo, String reason);
+
+  /// No description provided for @printRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get printRetry;
+
+  /// No description provided for @printSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to printer.'**
+  String get printSent;
+
+  /// No description provided for @printPdfSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {file}.'**
+  String printPdfSaved(String file);
 }
 
 class _AppLocalizationsDelegate

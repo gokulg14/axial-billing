@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,7 +11,9 @@ import '../../core/session/role.dart';
 import '../../core/session/session_provider.dart';
 import '../../data/database.dart';
 import '../../services/company_service.dart';
+import '../../services/print_service.dart';
 import '../../services/sales_service.dart';
+import '../../services/settings_service.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../../widgets/invoice_lines_grid.dart';
@@ -21,18 +22,7 @@ import 'providers/sales_draft_notifier.dart';
 import 'providers/sales_providers.dart';
 import 'widgets/sales_entry_body.dart';
 import 'widgets/sales_entry_header.dart';
-
-class _FocusItemSearchIntent extends Intent {
-  const _FocusItemSearchIntent();
-}
-
-class _SaveSaleIntent extends Intent {
-  const _SaveSaleIntent();
-}
-
-class _ClearSaleIntent extends Intent {
-  const _ClearSaleIntent();
-}
+import 'widgets/sales_print_actions.dart';
 
 /// Fast keyboard- and scanner-friendly sales entry screen (`/sales/new` and `/sales/:id/edit`).
 class SalesEntryScreen extends ConsumerStatefulWidget {
@@ -49,6 +39,7 @@ class _SalesEntryScreenState extends ConsumerState<SalesEntryScreen> {
       GlobalKey<SearchFieldState<ItemRow>>();
   final TextEditingController _notesController = TextEditingController();
   bool _loadingEdit = false;
+  String? _oneOffPrintKind;
 
   @override
   void initState() {
@@ -136,17 +127,35 @@ class _SalesEntryScreenState extends ConsumerState<SalesEntryScreen> {
     }
   }
 
-  Future<void> _handleSave({bool confirmClock = false}) async {
+  Future<void> _handleSave({
+    bool confirmClock = false,
+    bool andPrint = false,
+  }) async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Role role = ref.read(sessionProvider)?.role ?? Role.user;
     final bool wasEditing = ref.read(salesDraftProvider).isEditing;
     try {
+      final String defaultKind =
+          ref.read(allSettingsProvider).value?['print_after_save_type'] ?? 'a4';
+      final String chosenKind = _oneOffPrintKind ?? defaultKind;
       final SalesInvoiceRow saved = await ref
           .read(salesDraftProvider.notifier)
           .save(confirmClockWarning: confirmClock);
       if (!mounted) return;
       _notesController.text = '';
-      showAppToast(context, l10n.salesSavedWithNo(saved.invoiceNo));
+      setState(() => _oneOffPrintKind = null);
+      if (andPrint) {
+        await printSavedSalesInvoiceWithRetry(
+          context,
+          ref,
+          invoiceId: saved.id,
+          invoiceNo: saved.invoiceNo,
+          kind: chosenKind == 'receipt' ? PrintKind.receipt : PrintKind.a4,
+        );
+        if (!mounted) return;
+      } else {
+        showAppToast(context, l10n.salesSavedWithNo(saved.invoiceNo));
+      }
       if (wasEditing) {
         context.go('/sales');
       } else {
@@ -160,7 +169,9 @@ class _SalesEntryScreenState extends ConsumerState<SalesEntryScreen> {
           title: l10n.salesClockWarningTitle,
           message: l10n.salesClockWarningConfirm,
         );
-        if (ok && mounted) await _handleSave(confirmClock: true);
+        if (ok && mounted) {
+          await _handleSave(confirmClock: true, andPrint: andPrint);
+        }
         return;
       }
       showAppToast(context, localizedMessage(l10n, e), isError: true);
@@ -179,6 +190,12 @@ class _SalesEntryScreenState extends ConsumerState<SalesEntryScreen> {
     final DateTime today = ref.watch(clockProvider)();
     final SalesUiSettings ui =
         ref.watch(salesUiSettingsProvider).value ?? SalesUiSettings.defaults;
+    final String defaultPrintKind =
+        ref.watch(allSettingsProvider).value?['print_after_save_type'] ==
+            'receipt'
+        ? 'receipt'
+        : 'a4';
+    final String activePrintKind = _oneOffPrintKind ?? defaultPrintKind;
     final Map<int, TaxRateRow> taxRates = ref.watch(taxRatesByIdProvider);
     final bool setupComplete = ref.watch(setupCompleteProvider).value ?? true;
 
@@ -199,78 +216,58 @@ class _SalesEntryScreenState extends ConsumerState<SalesEntryScreen> {
       ui,
     );
 
-    return Shortcuts(
-      shortcuts: const <ShortcutActivator, Intent>{
-        SingleActivator(LogicalKeyboardKey.f2): _FocusItemSearchIntent(),
-        SingleActivator(LogicalKeyboardKey.f5): _SaveSaleIntent(),
-        SingleActivator(LogicalKeyboardKey.keyN, control: true):
-            _ClearSaleIntent(),
-        SingleActivator(LogicalKeyboardKey.escape): _ClearSaleIntent(),
-      },
-      child: Actions(
-        actions: <Type, Action<Intent>>{
-          _FocusItemSearchIntent: CallbackAction<_FocusItemSearchIntent>(
-            onInvoke: (_) {
-              _focusItemSearch();
-              return null;
-            },
-          ),
-          _SaveSaleIntent: CallbackAction<_SaveSaleIntent>(
-            onInvoke: (_) {
-              if (canSave) _handleSave();
-              return null;
-            },
-          ),
-          _ClearSaleIntent: CallbackAction<_ClearSaleIntent>(
-            onInvoke: (_) {
-              _handleClear();
-              return null;
-            },
-          ),
-        },
-        child: Scaffold(
-          body: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                if (!setupComplete)
-                  SalesSetupBanner(
-                    canOpenSetup: role.can(Permission.editSettings),
-                    onOpenSetup: () => context.go('/setup'),
-                  ),
-                if (draft.isEditing)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      l10n.salesEditingTitle(draft.editingInvoiceNo ?? ''),
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                SalesEntryHeader(
-                  draft: draft,
-                  role: role,
-                  today: today,
-                  onPartyPicked: _focusItemSearch,
+    return SalesEntryShortcuts(
+      canSave: canSave,
+      onFocusSearch: _focusItemSearch,
+      onSave: _handleSave,
+      onSaveAndPrint: () => _handleSave(andPrint: true),
+      onClear: _handleClear,
+      child: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (!setupComplete)
+                SalesSetupBanner(
+                  canOpenSetup: role.can(Permission.editSettings),
+                  onOpenSetup: () => context.go('/setup'),
                 ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: _loadingEdit
-                      ? const Center(child: CircularProgressIndicator())
-                      : SalesEntryWorkspace(
-                          itemSearchKey: _itemSearchKey,
-                          draft: draft,
-                          gridLines: gridLines,
-                          ui: ui,
-                          canSave: canSave,
-                          notesController: _notesController,
-                          onRefocusSearch: _focusItemSearch,
-                          onSave: _handleSave,
-                          onClear: _handleClear,
-                        ),
+              if (draft.isEditing)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    l10n.salesEditingTitle(draft.editingInvoiceNo ?? ''),
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                 ),
-              ],
-            ),
+              SalesEntryHeader(
+                draft: draft,
+                role: role,
+                today: today,
+                onPartyPicked: _focusItemSearch,
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: _loadingEdit
+                    ? const Center(child: CircularProgressIndicator())
+                    : SalesEntryWorkspace(
+                        itemSearchKey: _itemSearchKey,
+                        draft: draft,
+                        gridLines: gridLines,
+                        ui: ui,
+                        canSave: canSave,
+                        notesController: _notesController,
+                        onRefocusSearch: _focusItemSearch,
+                        onSave: _handleSave,
+                        onSaveAndPrint: () => _handleSave(andPrint: true),
+                        saveAndPrintKind: activePrintKind,
+                        onSaveAndPrintKindChanged: (String kind) =>
+                            setState(() => _oneOffPrintKind = kind),
+                        onClear: _handleClear,
+                      ),
+              ),
+            ],
           ),
         ),
       ),

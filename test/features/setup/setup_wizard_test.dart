@@ -153,7 +153,7 @@ void main() {
       find.widgetWithText(TextField, 'Sales prefix'),
       'AX',
     );
-    await tester.tap(find.text('Malayalam').last);
+    await tester.tap(find.text('Malayalam').at(1));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();

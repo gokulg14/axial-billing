@@ -566,7 +566,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printersNote =>
-      'Enter Windows printer names. Printer discovery and direct printing arrive in M8.';
+      'Choose default Windows printers, thermal width, Save & Print format, and A4 label dimensions.';
 
   @override
   String get languageDescription =>
@@ -905,7 +905,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salesSaveAndPrintBtn => 'Save & Print (F8)';
 
   @override
-  String get salesPrintLaterTooltip => 'Printing is added in a later module';
+  String get salesPrintLaterTooltip =>
+      'Save invoice and print immediately (F8)';
 
   @override
   String get salesClearBtn => 'Clear';
@@ -1309,4 +1310,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errNoBarcodeItems => 'None of the selected items have a barcode.';
+
+  @override
+  String get printAskEveryTime => 'Ask every time (print dialog)';
+
+  @override
+  String printPrinterNotFoundOption(String name) {
+    return '$name (not found)';
+  }
+
+  @override
+  String get printRefreshPrinters => 'Refresh printers';
+
+  @override
+  String get printTestPrint => 'Test print';
+
+  @override
+  String get printTestSuccess => 'Test print sent.';
+
+  @override
+  String get printReceiptWidth => 'Receipt width';
+
+  @override
+  String get printReceipt58 => '58 mm';
+
+  @override
+  String get printReceipt80 => '80 mm';
+
+  @override
+  String get printAfterSaveType => 'Save & Print default format';
+
+  @override
+  String get printFormatA4 => 'A4 invoice';
+
+  @override
+  String get printFormatReceipt => 'Receipt';
+
+  @override
+  String get printLabelGridTitle => 'Barcode label sheet (A4)';
+
+  @override
+  String get printLabelColumns => 'Columns';
+
+  @override
+  String get printLabelRows => 'Rows';
+
+  @override
+  String get printLabelWidthMm => 'Label width (mm)';
+
+  @override
+  String get printLabelHeightMm => 'Label height (mm)';
+
+  @override
+  String get printLabelMarginTopMm => 'Top margin (mm)';
+
+  @override
+  String get printLabelMarginLeftMm => 'Left margin (mm)';
+
+  @override
+  String get printLabelGapXMm => 'Horizontal gap (mm)';
+
+  @override
+  String get printLabelGapYMm => 'Vertical gap (mm)';
+
+  @override
+  String get printResetLabelDefaults => 'Reset to defaults';
+
+  @override
+  String get printInvoiceLanguage => 'Invoice & receipt language';
+
+  @override
+  String get printInvoiceLanguageDesc =>
+      'Language printed on A4 tax invoices and thermal receipts.';
+
+  @override
+  String get printPreviewBtn => 'Preview';
+
+  @override
+  String get printPrintBtn => 'Print';
+
+  @override
+  String get printSaveAsPdfBtn => 'Save as PDF';
+
+  @override
+  String get printUseDialogInstead => 'Use print dialog';
+
+  @override
+  String printUseDialogPrompt(String name) {
+    return 'Printer $name was not found. Use the Windows print dialog instead?';
+  }
+
+  @override
+  String get printSavedButPrintFailedTitle => 'Printing failed';
+
+  @override
+  String printSavedButPrintFailedBody(String invoiceNo, String reason) {
+    return 'Invoice $invoiceNo was saved. Printing failed: $reason';
+  }
+
+  @override
+  String get printRetry => 'Retry';
+
+  @override
+  String get printSent => 'Sent to printer.';
+
+  @override
+  String printPdfSaved(String file) {
+    return 'Saved $file.';
+  }
 }

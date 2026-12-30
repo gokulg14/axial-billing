@@ -9,11 +9,14 @@ import 'package:axial_billing/data/providers.dart';
 import 'package:axial_billing/services/auth_service.dart';
 import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
+import 'package:axial_billing/services/print/printer_gateway.dart';
 import 'package:axial_billing/services/settings_service.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_printer_gateway.dart';
 
 void main() {
   testWidgets(
@@ -33,6 +36,11 @@ void main() {
       final ProviderContainer container = ProviderContainer(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
+          printerGatewayProvider.overrideWithValue(
+            FakePrinterGateway(
+              printers: const <String>['Canon LBP2900', 'EPSON TM-T82'],
+            ),
+          ),
           passwordHasherProvider.overrideWithValue(
             const PasswordHasher(iterations: 10, useIsolate: false),
           ),
@@ -136,13 +144,13 @@ void main() {
         'KOC',
       );
 
-      // Switch to Printers tab and save printer name.
+      // Switch to Printers tab, pick printer from dropdown, and save.
       await tester.tap(find.text('Printers'));
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.widgetWithText(TextField, 'Default invoice printer (A4)'),
-        'Canon LBP2900',
-      );
+      await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Canon LBP2900').last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(

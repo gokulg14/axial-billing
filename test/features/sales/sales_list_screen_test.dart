@@ -14,14 +14,21 @@ import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/item_service.dart';
 import 'package:axial_billing/services/party_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
+import 'package:axial_billing/services/print/printer_gateway.dart';
 import 'package:axial_billing/services/sales_service.dart';
+import 'package:axial_billing/widgets/print_preview_dialog.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_printer_gateway.dart';
+
 void main() {
-  Future<({ProviderContainer container, ItemRow itemA})> pumpSalesList(
+  Future<
+    ({ProviderContainer container, ItemRow itemA, FakePrinterGateway gateway})
+  >
+  pumpSalesList(
     WidgetTester tester, {
     required AppUser actor,
     Locale locale = const Locale('en'),
@@ -33,6 +40,7 @@ void main() {
 
     final DateTime now = DateTime(2026, 12, 17, 11, 0);
     final AppDatabase db = AppDatabase(NativeDatabase.memory());
+    final FakePrinterGateway gateway = FakePrinterGateway();
     addTearDown(() async {
       Session.current = null;
       await db.close();
@@ -42,6 +50,10 @@ void main() {
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
+        printerGatewayProvider.overrideWithValue(gateway),
+        pdfPreviewBuilderProvider.overrideWithValue(
+          (_) => const Center(child: Text('FAKE_INVOICE_PREVIEW')),
+        ),
         passwordHasherProvider.overrideWithValue(
           const PasswordHasher(iterations: 10, useIsolate: false),
         ),
@@ -141,7 +153,7 @@ void main() {
     container.read(appRouterProvider).go('/sales');
     await tester.pumpAndSettle();
 
-    return (container: container, itemA: itemA);
+    return (container: container, itemA: itemA, gateway: gateway);
   }
 
   const AppUser adminUser = AppUser(
@@ -160,16 +172,37 @@ void main() {
   );
 
   testWidgets(
-    'User role sees View and disabled Print, with no Edit or Cancel buttons',
+    'User role sees View, Print, and Preview, with no Edit or Cancel buttons',
     (WidgetTester tester) async {
-      await pumpSalesList(tester, actor: staffUser);
+      final env = await pumpSalesList(tester, actor: staffUser);
       expect(tester.takeException(), isNull);
       expect(find.text('INV/2026-27/0001'), findsOneWidget);
       expect(find.text('INV/2026-27/0002'), findsOneWidget);
       expect(find.text('View'), findsNWidgets(2));
       expect(find.text('Print'), findsNWidgets(2));
+      expect(find.text('Preview'), findsNWidgets(2));
       expect(find.text('Edit'), findsNothing);
       expect(find.text('Cancel'), findsNothing);
+
+      // User can print directly and open PrintPreviewDialog from View.
+      await tester.tap(find.text('Print').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Receipt').last);
+      await tester.pumpAndSettle();
+      expect(env.gateway.calls, hasLength(1));
+
+      await tester.tap(find.text('View').first);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(Dialog),
+          matching: find.text('Preview'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('A4 invoice').last);
+      await tester.pumpAndSettle();
+      expect(find.text('FAKE_INVOICE_PREVIEW'), findsOneWidget);
     },
   );
 

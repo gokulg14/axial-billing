@@ -7,6 +7,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/logging/app_logger.dart';
 import '../../../services/settings_service.dart';
+import '../../../widgets/app_toast.dart';
 
 /// Language selector shared between Settings -> Language and the Setup Wizard.
 class LanguageTab extends ConsumerStatefulWidget {
@@ -21,6 +22,7 @@ class LanguageTab extends ConsumerStatefulWidget {
 /// Public state exposing [save] for the setup wizard Finish button.
 class LanguageTabState extends ConsumerState<LanguageTab> {
   String? _selectedCode;
+  String? _selectedInvoiceCode;
   bool _saving = false;
   String? _errorText;
 
@@ -34,12 +36,38 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
     }
   }
 
-  /// Persists the selected language and updates [localeProvider].
-  Future<bool> save({bool showSavedToast = true}) async {
-    if (_saving) {
-      return false;
+  Future<void> _selectInvoiceLanguage(String code) async {
+    setState(() {
+      _selectedInvoiceCode = code;
+      _errorText = null;
+    });
+    if (!widget.showSaveButton) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    setState(() => _saving = true);
+    try {
+      await ref.read(settingsServiceProvider).set('invoice_language', code);
+      if (mounted) {
+        showAppToast(context, l10n.infoSaved);
+      }
+    } on AppException catch (e) {
+      if (mounted) {
+        setState(() => _errorText = localizedMessage(l10n, e));
+      }
+    } catch (e, st) {
+      AppLogger.error('settings', 'Failed saving invoice_language', e, st);
+      if (mounted) {
+        setState(() => _errorText = l10n.errUnexpected);
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
+  }
+
+  /// Persists the selected app and invoice languages and updates [localeProvider].
+  Future<bool> save({bool showSavedToast = true}) async {
+    if (_saving) return false;
     final String code = _selectedCode ?? ref.read(localeProvider).languageCode;
+    final String? invoiceCode = _selectedInvoiceCode;
     final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() {
       _saving = true;
@@ -47,34 +75,28 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
     });
 
     try {
-      await ref.read(settingsServiceProvider).setLanguage(code);
-      if (!mounted) {
-        return false;
+      final SettingsService settings = ref.read(settingsServiceProvider);
+      await settings.setLanguage(code);
+      if (invoiceCode != null) {
+        await settings.set('invoice_language', invoiceCode);
       }
+      if (!mounted) return false;
       ref.read(localeProvider.notifier).setLocale(Locale(code));
       if (showSavedToast) {
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(SnackBar(content: Text(l10n.infoSaved)));
+        showAppToast(context, l10n.infoSaved);
       }
       return true;
     } on AppException catch (e) {
-      if (!mounted) {
-        return false;
-      }
+      if (!mounted) return false;
       setState(() => _errorText = localizedMessage(l10n, e));
       return false;
     } catch (e, st) {
       AppLogger.error('settings', 'Failed saving language setting', e, st);
-      if (!mounted) {
-        return false;
-      }
+      if (!mounted) return false;
       setState(() => _errorText = l10n.errUnexpected);
       return false;
     } finally {
-      if (mounted) {
-        setState(() => _saving = false);
-      }
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -84,6 +106,11 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
     final ColorScheme colors = Theme.of(context).colorScheme;
     final String currentCode =
         _selectedCode ?? ref.watch(localeProvider).languageCode;
+    final Map<String, String> allSettings =
+        ref.watch(allSettingsProvider).value ?? const <String, String>{};
+    final String currentInvoiceCode =
+        _selectedInvoiceCode ??
+        (allSettings['invoice_language'] == 'ml' ? 'ml' : 'en');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -96,13 +123,37 @@ class LanguageTabState extends ConsumerState<LanguageTab> {
               l10n.languageDescription,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             RadioGroup<String>(
               groupValue: currentCode,
               onChanged: (String? value) {
-                if (!_saving && value != null) {
-                  _select(value);
-                }
+                if (!_saving && value != null) _select(value);
+              },
+              child: Column(
+                children: <Widget>[
+                  RadioListTile<String>(value: 'en', title: Text(l10n.english)),
+                  RadioListTile<String>(
+                    value: 'ml',
+                    title: Text(l10n.malayalam),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 28),
+            Text(
+              l10n.printInvoiceLanguage,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.printInvoiceLanguageDesc,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            RadioGroup<String>(
+              groupValue: currentInvoiceCode,
+              onChanged: (String? value) {
+                if (!_saving && value != null) _selectInvoiceLanguage(value);
               },
               child: Column(
                 children: <Widget>[

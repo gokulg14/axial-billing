@@ -15,6 +15,8 @@ import 'package:axial_billing/services/company_service.dart';
 import 'package:axial_billing/services/item_service.dart';
 import 'package:axial_billing/services/party_service.dart';
 import 'package:axial_billing/services/password_hasher.dart';
+import 'package:axial_billing/services/print/printer_gateway.dart';
+import 'package:axial_billing/services/settings_service.dart';
 import 'package:axial_billing/widgets/date_field.dart';
 import 'package:axial_billing/widgets/search_field.dart';
 import 'package:drift/native.dart';
@@ -22,6 +24,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_printer_gateway.dart';
 
 void main() {
   late DateTime currentClock;
@@ -32,6 +36,7 @@ void main() {
       AppDatabase db,
       ItemRow itemA,
       PartyRow meera,
+      FakePrinterGateway gateway,
     })
   >
   pumpSalesNew(
@@ -46,6 +51,7 @@ void main() {
 
     currentClock = DateTime(2026, 12, 17, 11, 0);
     final AppDatabase db = AppDatabase(NativeDatabase.memory());
+    final FakePrinterGateway gateway = FakePrinterGateway();
     addTearDown(() async {
       Session.current = null;
       await db.close();
@@ -55,6 +61,7 @@ void main() {
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => currentClock),
+        printerGatewayProvider.overrideWithValue(gateway),
         passwordHasherProvider.overrideWithValue(
           const PasswordHasher(iterations: 10, useIsolate: false),
         ),
@@ -129,7 +136,13 @@ void main() {
     container.read(appRouterProvider).go('/sales/new');
     await tester.pumpAndSettle();
 
-    return (container: container, db: db, itemA: itemA, meera: meera);
+    return (
+      container: container,
+      db: db,
+      itemA: itemA,
+      meera: meera,
+      gateway: gateway,
+    );
   }
 
   const AppUser adminUser = AppUser(
@@ -366,8 +379,73 @@ void main() {
       await tester.enterText(qtyFieldEdit, '11');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      expect(find.text('Not enough stock for T-A.'), findsOneWidget);
+      await expectLater(find.text('Not enough stock for T-A.'), findsOneWidget);
       expect(tester.widget<ButtonStyleButton>(saveBtnFinder).onPressed, isNull);
+    },
+  );
+
+  testWidgets(
+    'Save and Print (F8) saves, prints configured format, and shows Retry dialog on printer failure keeping invoice saved',
+    (WidgetTester tester) async {
+      final env = await pumpSalesNew(tester, actor: adminUser);
+      Session.current = adminUser;
+      await env.container
+          .read(settingsServiceProvider)
+          .set('default_invoice_printer', 'HP LaserJet');
+      await env.container
+          .read(settingsServiceProvider)
+          .set('default_receipt_printer', 'EPSON TM-T82');
+      await env.container
+          .read(settingsServiceProvider)
+          .set('print_after_save_type', 'receipt');
+      await tester.pumpAndSettle();
+
+      // Add 1 line.
+      final Finder itemSearchInput = find.descendant(
+        of: find.byType(SearchField<ItemRow>),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      // Save & Print (F8) is now enabled and prints Receipt per setting.
+      await tester.sendKeyEvent(LogicalKeyboardKey.f8);
+      await tester.pumpAndSettle();
+      expect(env.gateway.calls, hasLength(1));
+      expect(env.gateway.calls.single.printerName, 'EPSON TM-T82');
+      expect(
+        await env.container.read(salesRepositoryProvider).findById(1),
+        isNotNull,
+      );
+
+      // Simulate printer error on next Save & Print -> shows Retry dialog while invoice 2 stays saved.
+      env.gateway.directResult = false;
+      env.gateway.calls.clear();
+      await tester.enterText(itemSearchInput, 'AX00000001');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save & Print (F8)'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining(
+          'Invoice INV/2026-27/0002 was saved. Printing failed:',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Retry'), findsOneWidget);
+      expect(
+        await env.container.read(salesRepositoryProvider).findById(2),
+        isNotNull,
+      );
+
+      // Restore printer and click Retry -> succeeds cleanly.
+      env.gateway.directResult = true;
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.text('Retry'), findsNothing);
+      expect(find.text('Saved INV/2026-27/0002.'), findsOneWidget);
     },
   );
 }

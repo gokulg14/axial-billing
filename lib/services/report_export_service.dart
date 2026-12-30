@@ -10,6 +10,7 @@ import '../core/errors/app_exception.dart';
 import '../core/logging/app_logger.dart';
 import '../core/pdf/pdf_fonts.dart';
 import '../data/database.dart';
+import 'print_service.dart';
 import 'report_csv.dart';
 import 'report_models.dart';
 import 'report_pdf_builder.dart';
@@ -28,11 +29,13 @@ class ReportExportService {
   ReportExportService({
     ReportSavePathPicker? pickPath,
     Future<pw.ThemeData> Function()? themeLoader,
+    this.printService,
   }) : _pickPath = pickPath ?? _defaultPickPath,
        _themeLoader = themeLoader ?? PdfFonts.theme;
 
   final ReportSavePathPicker _pickPath;
   final Future<pw.ThemeData> Function() _themeLoader;
+  final PrintService? printService;
 
   /// Prompts for destination and writes [table] as A4 landscape PDF; returns `null` if cancelled.
   Future<File?> exportPdf(
@@ -57,14 +60,13 @@ class ReportExportService {
       if (chosenPath == null || chosenPath.trim().isEmpty) {
         return null;
       }
-      final pw.ThemeData theme = await _themeLoader();
-      final Uint8List bytes = await buildReportPdf(
-        table,
-        company,
-        from,
-        to,
-        theme,
-      );
+      final Uint8List bytes;
+      if (printService != null) {
+        bytes = await printService!.buildReportPdf(table, company, from, to);
+      } else {
+        final pw.ThemeData theme = await _themeLoader();
+        bytes = await buildReportPdf(table, company, from, to, theme);
+      }
       final File out = File(chosenPath);
       await out.writeAsBytes(bytes, flush: true);
       AppLogger.info('reports', 'Exported PDF report id=${table.id}');
@@ -134,4 +136,7 @@ class ReportExportService {
 
 /// Provides the application [ReportExportService].
 final Provider<ReportExportService> reportExportServiceProvider =
-    Provider<ReportExportService>((Ref ref) => ReportExportService());
+    Provider<ReportExportService>(
+      (Ref ref) =>
+          ReportExportService(printService: ref.watch(printServiceProvider)),
+    );

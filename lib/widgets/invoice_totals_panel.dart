@@ -20,6 +20,9 @@ class InvoiceTotalsPanel extends StatelessWidget {
     this.paymentMode = 'cash',
     this.onPaymentModeChanged,
     this.showSaveAndPrint = false,
+    this.onSaveAndPrint,
+    this.saveAndPrintKind,
+    this.onSaveAndPrintKindChanged,
     this.extraControls = const <Widget>[],
     super.key,
   });
@@ -36,6 +39,9 @@ class InvoiceTotalsPanel extends StatelessWidget {
   final String paymentMode;
   final ValueChanged<String>? onPaymentModeChanged;
   final bool showSaveAndPrint;
+  final VoidCallback? onSaveAndPrint;
+  final String? saveAndPrintKind;
+  final ValueChanged<String>? onSaveAndPrintKindChanged;
   final List<Widget> extraControls;
 
   @override
@@ -163,16 +169,42 @@ class InvoiceTotalsPanel extends StatelessWidget {
               ),
               if (showSaveAndPrint) ...<Widget>[
                 const SizedBox(height: 8),
-                Tooltip(
-                  message: l10n.salesPrintLaterTooltip,
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: null,
-                      icon: const Icon(Icons.print_outlined, size: 18),
-                      label: Text(l10n.salesSaveAndPrintBtn),
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Tooltip(
+                        message: l10n.salesPrintLaterTooltip,
+                        child: OutlinedButton.icon(
+                          onPressed: canSave ? onSaveAndPrint : null,
+                          icon: const Icon(Icons.print_outlined, size: 18),
+                          label: Text(l10n.salesSaveAndPrintBtn),
+                        ),
+                      ),
                     ),
-                  ),
+                    if (onSaveAndPrintKindChanged != null) ...<Widget>[
+                      const SizedBox(width: 4),
+                      PopupMenuButton<String>(
+                        tooltip: l10n.printAfterSaveType,
+                        enabled: canSave,
+                        initialValue: saveAndPrintKind,
+                        onSelected: onSaveAndPrintKindChanged,
+                        itemBuilder: (BuildContext _) =>
+                            <PopupMenuEntry<String>>[
+                              CheckedPopupMenuItem<String>(
+                                value: 'a4',
+                                checked: saveAndPrintKind == 'a4',
+                                child: Text(l10n.printFormatA4),
+                              ),
+                              CheckedPopupMenuItem<String>(
+                                value: 'receipt',
+                                checked: saveAndPrintKind == 'receipt',
+                                child: Text(l10n.printFormatReceipt),
+                              ),
+                            ],
+                        icon: const Icon(Icons.arrow_drop_down),
+                      ),
+                    ],
+                  ],
                 ),
               ],
               const SizedBox(height: 8),
