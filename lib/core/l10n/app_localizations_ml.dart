@@ -616,194 +616,196 @@ class AppLocalizationsMl extends AppLocalizations {
   String get brandingNote => 'ലോഗിൻ സ്ക്രീനിലും മുകൾ ബാറിലും കാണിക്കുന്നു.';
 
   @override
-  String get errDuplicateItemCode => 'This item code is already used.';
+  String get errDuplicateItemCode => 'ഈ ഇന കോഡ് ഇതിനകം ഉപയോഗിക്കുന്നു.';
 
   @override
-  String get errPriceTooHigh => 'Price cannot exceed 1,00,00,000.00.';
+  String get errPriceTooHigh => 'വില 1,00,00,000.00-ൽ കൂടരുത്.';
 
   @override
-  String get errQtyTooHigh => 'Quantity cannot exceed 9,999,999.999.';
+  String get errQtyTooHigh => 'അളവ് 9,999,999.999-ൽ കൂടരുത്.';
 
   @override
-  String get errNoteRequired => 'A note is required.';
+  String get errNoteRequired => 'ഒരു കുറിപ്പ് ആവശ്യമാണ്.';
 
   @override
   String get errWalkInProtected =>
-      'Walk-in Customer cannot be disabled or renamed.';
+      'Walk-in ഉപഭോക്താവിനെ നിർത്താനോ പേര് മാറ്റാനോ കഴിയില്ല.';
 
   @override
-  String get errInvalidUnit => 'Select a valid unit.';
+  String get errInvalidUnit => 'സാധുവായ ഒരു യൂണിറ്റ് തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get errItemNotFound => 'Item not found.';
+  String get errItemNotFound => 'ഇനം കണ്ടെത്തിയില്ല.';
 
   @override
-  String get errPartyNotFound => 'Party not found.';
+  String get errPartyNotFound => 'പാർട്ടിയെ കണ്ടെത്തിയില്ല.';
 
   @override
-  String get errBarcodeTooLong => 'Barcode must be 1 to 40 characters.';
+  String get errBarcodeTooLong => 'barcode 1 മുതൽ 40 വരെ അക്ഷരങ്ങളാകണം.';
 
   @override
-  String get errPriceNegative => 'Price cannot be negative.';
+  String get errPriceNegative => 'വില നെഗറ്റീവാകാൻ കഴിയില്ല.';
 
   @override
-  String get errInvalidItemCode => 'Item code must be at most 30 characters.';
+  String get errInvalidItemCode => 'ഇന കോഡ് പരമാവധി 30 അക്ഷരങ്ങളായിരിക്കണം.';
 
   @override
-  String get errAmountTooHigh => 'Amount exceeds the maximum allowed limit.';
+  String get errAmountTooHigh => 'തുക അനുവദനീയമായ പരിധി കവിയുന്നു.';
 
   @override
-  String get errTooManyLines => 'At most 200 items can be added to a document.';
+  String get errTooManyLines =>
+      'ഒരു രേഖയിൽ പരമാവധി 200 ഇനങ്ങൾ മാത്രം ചേർക്കാം.';
 
   @override
-  String get errPartyNotCustomer => 'Selected party is not a customer.';
+  String get errPartyNotCustomer => 'തിരഞ്ഞെടുത്ത പാർട്ടി ഒരു ഉപഭോക്താവല്ല.';
 
   @override
-  String get errInvalidPaymentMode => 'Select a valid payment mode.';
+  String get errInvalidPaymentMode =>
+      'സാധുവായ പേയ്‌മെന്റ് രീതി തിരഞ്ഞെടുക്കുക.';
 
   @override
-  String get errNotesTooLong => 'Notes must be at most 500 characters.';
+  String get errNotesTooLong => 'കുറിപ്പുകൾ പരമാവധി 500 അക്ഷരങ്ങളായിരിക്കണം.';
 
   @override
-  String get errReasonRequired => 'A reason (1 to 200 characters) is required.';
+  String get errReasonRequired => 'കാരണം (1 മുതൽ 200 അക്ഷരങ്ങൾ) ആവശ്യമാണ്.';
 
   @override
   String get errDateOtherYear =>
-      'Edited document date must be in the same financial year.';
+      'തിരുത്തിയ രേഖ തീയതി അതേ സാമ്പത്തിക വർഷത്തിലായിരിക്കണം.';
 
   @override
-  String get errInvoiceNotFound => 'Invoice not found.';
+  String get errInvoiceNotFound => 'ഇൻവോയ്സ് കണ്ടെത്തിയില്ല.';
 
   @override
-  String get addItem => 'Add Item';
+  String get addItem => 'ഇനം ചേർക്കുക';
 
   @override
-  String get editItem => 'Edit Item';
+  String get editItem => 'ഇനം തിരുത്തുക';
 
   @override
-  String get saveAndAddAnother => 'Save & Add Another';
+  String get saveAndAddAnother => 'സേവ് ചെയ്ത് മറ്റൊന്ന് ചേർക്കുക';
 
   @override
-  String get searchItemsHint => 'Search items by name, code, or barcode...';
+  String get searchItemsHint => 'പേര്, കോഡ്, അല്ലെങ്കിൽ barcode വഴി തിരയുക...';
 
   @override
-  String get lowStockOnly => 'Low stock';
+  String get lowStockOnly => 'കുറഞ്ഞ സ്റ്റോക്ക്';
 
   @override
-  String get showInactive => 'Show inactive';
+  String get showInactive => 'നിഷ്ക്രിയമായവ കാണിക്കുക';
 
   @override
-  String get lowStockBadge => 'Low';
+  String get lowStockBadge => 'കുറവ്';
 
   @override
-  String get noItemsFound => 'No items found.';
+  String get noItemsFound => 'ഇനങ്ങൾ കണ്ടെത്തിയില്ല.';
 
   @override
-  String get itemCode => 'Item code (optional)';
+  String get itemCode => 'ഇന കോഡ് (ഐച്ഛികം)';
 
   @override
-  String get barcode => 'Barcode (leave blank for AX...)';
+  String get barcode => 'barcode (AX... കിട്ടാൻ ഒഴിച്ചിടുക)';
 
   @override
-  String get generate => 'Generate';
+  String get generate => 'നിർമ്മിക്കുക';
 
   @override
-  String get hsnCode => 'HSN code';
+  String get hsnCode => 'HSN കോഡ്';
 
   @override
-  String get unitLabel => 'Unit';
+  String get unitLabel => 'യൂണിറ്റ്';
 
   @override
-  String get purchasePrice => 'Purchase price';
+  String get purchasePrice => 'വാങ്ങൽ വില';
 
   @override
-  String get sellingPrice => 'Selling price';
+  String get sellingPrice => 'വിൽപ്പന വില';
 
   @override
   String get mrpLabel => 'MRP';
 
   @override
-  String get taxRateLabel => 'Tax rate';
+  String get taxRateLabel => 'നികുതി നിരക്ക്';
 
   @override
-  String get openingStock => 'Opening stock';
+  String get openingStock => 'ആരംഭ സ്റ്റോക്ക്';
 
   @override
-  String get reorderLevel => 'Reorder level';
+  String get reorderLevel => 'റീഓർഡർ നില';
 
   @override
-  String get stockLabel => 'Stock';
+  String get stockLabel => 'സ്റ്റോക്ക്';
 
   @override
-  String get adjustStock => 'Adjust Stock';
+  String get adjustStock => 'സ്റ്റോക്ക് ക്രമീകരിക്കുക';
 
   @override
-  String get stockHistory => 'Stock History';
+  String get stockHistory => 'സ്റ്റോക്ക് ചരിത്രം';
 
   @override
-  String get currentStock => 'Current stock';
+  String get currentStock => 'നിലവിലെ സ്റ്റോക്ക്';
 
   @override
-  String get newStock => 'New stock';
+  String get newStock => 'പുതിയ സ്റ്റോക്ക്';
 
   @override
-  String get noteLabel => 'Note';
+  String get noteLabel => 'കുറിപ്പ്';
 
   @override
-  String get stockIn => 'In';
+  String get stockIn => 'വരവ്';
 
   @override
-  String get stockOut => 'Out';
+  String get stockOut => 'ചെലവ്';
 
   @override
-  String get balanceLabel => 'Balance';
+  String get balanceLabel => 'ബാലൻസ്';
 
   @override
-  String get moveTypeLabel => 'Type';
+  String get moveTypeLabel => 'തരം';
 
   @override
-  String get noMovementsFound => 'No stock movements found.';
+  String get noMovementsFound => 'സ്റ്റോക്ക് നീക്കങ്ങൾ കണ്ടെത്തിയില്ല.';
 
   @override
-  String get customersTab => 'Customers';
+  String get customersTab => 'ഉപഭോക്താക്കൾ';
 
   @override
-  String get suppliersTab => 'Suppliers';
+  String get suppliersTab => 'വിതരണക്കാർ';
 
   @override
-  String get addParty => 'Add Party';
+  String get addParty => 'പാർട്ടി ചേർക്കുക';
 
   @override
-  String get editParty => 'Edit Party';
+  String get editParty => 'പാർട്ടി തിരുത്തുക';
 
   @override
-  String get partyType => 'Party type';
+  String get partyType => 'പാർട്ടി തരം';
 
   @override
-  String get partyCustomer => 'Customer';
+  String get partyCustomer => 'ഉപഭോക്താവ്';
 
   @override
-  String get partySupplier => 'Supplier';
+  String get partySupplier => 'വിതരണക്കാരൻ';
 
   @override
-  String get partyBoth => 'Both';
+  String get partyBoth => 'രണ്ടും';
 
   @override
-  String get searchPartiesHint => 'Search by name or phone...';
+  String get searchPartiesHint => 'പേരോ ഫോണോ വഴി തിരയുക...';
 
   @override
-  String get noPartiesFound => 'No parties found.';
+  String get noPartiesFound => 'പാർട്ടികളെ കണ്ടെത്തിയില്ല.';
 
   @override
-  String get duplicatePhoneTitle => 'Duplicate Phone Number';
+  String get duplicatePhoneTitle => 'ആവർത്തിച്ച ഫോൺ നമ്പർ';
 
   @override
   String duplicatePhoneBody(String names) {
-    return 'An active party with this phone number already exists ($names). Save anyway?';
+    return 'ഈ ഫോൺ നമ്പറുള്ള സജീവ പാർട്ടി ഇതിനകം ഉണ്ട് ($names). സേവ് ചെയ്യണോ?';
   }
 
   @override
-  String get saveAnyway => 'Save Anyway';
+  String get saveAnyway => 'എന്തായാലും സേവ് ചെയ്യുക';
 
   @override
   String get salesOpenSetup => 'Open Setup';
