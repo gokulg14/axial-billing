@@ -1013,164 +1013,166 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get purchasesTitle => 'Purchases';
+  String get purchasesTitle => 'വാങ്ങൽ';
 
   @override
-  String get purchasesNewTitle => 'New Purchase';
+  String get purchasesNewTitle => 'പുതിയ വാങ്ങൽ';
 
   @override
-  String get purchasesNewBtn => 'New Purchase';
+  String get purchasesNewBtn => 'പുതിയ വാങ്ങൽ';
 
   @override
   String purchasesEditingTitle(String number) {
-    return 'Edit Purchase $number';
+    return 'വാങ്ങൽ തിരുത്തുക $number';
   }
 
   @override
-  String get purchasesEntryNoLabel => 'Entry No';
+  String get purchasesEntryNoLabel => 'എൻട്രി നം.';
 
   @override
-  String get purchasesSupplierLabel => 'Supplier';
+  String get purchasesSupplierLabel => 'വിതരണക്കാരൻ';
 
   @override
-  String get purchasesSupplierHint => 'Search supplier by name or phone...';
+  String get purchasesSupplierHint => 'പേരോ ഫോണോ വഴി വിതരണക്കാരനെ തിരയുക...';
 
   @override
-  String get purchasesAddSupplier => 'Add Supplier';
+  String get purchasesAddSupplier => 'വിതരണക്കാരനെ ചേർക്കുക';
 
   @override
-  String get purchasesSupplierInvNoLabel => 'Supplier Invoice No';
+  String get purchasesSupplierInvNoLabel => 'വിതരണക്കാരന്റെ ഇൻവോയ്സ് നം.';
 
   @override
-  String get purchasesSupplierInvNoHint => 'e.g. INV-2026-042';
+  String get purchasesSupplierInvNoHint => 'ഉദാ. INV-2026-042';
 
   @override
   String get purchasesItemSearchHint =>
-      'Scan barcode or search item by name / code...';
+      'barcode സ്കാൻ അല്ലെങ്കിൽ ഇനം തിരയുക...';
 
   @override
-  String get purchasesCostRateColumn => 'Cost rate';
+  String get purchasesCostRateColumn => 'വാങ്ങൽ നിരക്ക്';
 
   @override
   String purchasesCostLineHint(String amount) {
-    return 'Cost: $amount';
+    return 'ചെലവ്: $amount';
   }
 
   @override
-  String get purchasesUpdateItemPrices => 'Update item purchase prices';
+  String get purchasesUpdateItemPrices => 'ഇനങ്ങളുടെ വാങ്ങൽ വില പുതുക്കുക';
 
   @override
   String get purchasesUpdateItemPricesEditNote =>
-      'Item purchase prices are unchanged when editing.';
+      'തിരുത്തുമ്പോൾ ഇനങ്ങളുടെ വാങ്ങൽ വില മാറില്ല.';
 
   @override
-  String get purchasesDuplicateSupplierInvTitle => 'Duplicate Supplier Invoice';
+  String get purchasesDuplicateSupplierInvTitle =>
+      'ആവർത്തിച്ച വിതരണക്കാരന്റെ ഇൻവോയ്സ്';
 
   @override
   String purchasesDuplicateSupplierInvConfirm(String number, String supplier) {
-    return 'Supplier invoice $number was already entered for $supplier. Save anyway?';
+    return '$supplier-ന് വേണ്ടി $number ഇൻവോയ്സ് ഇതിനകം ചേർത്തിട്ടുണ്ട്. സേവ് ചെയ്യണോ?';
   }
 
   @override
-  String get purchasesClearTitle => 'Clear Purchase?';
+  String get purchasesClearTitle => 'വാങ്ങൽ മായ്ക്കണോ?';
 
   @override
   String get purchasesClearConfirm =>
-      'Discard the current purchase lines and start over?';
+      'നിലവിലെ വാങ്ങൽ വരികൾ ഉപേക്ഷിച്ച് വീണ്ടും തുടങ്ങണോ?';
 
   @override
   String get purchasesClockWarningConfirm =>
-      'The computer date is earlier than the latest saved purchase. Save anyway?';
+      'കമ്പ്യൂട്ടർ തീയതി അവസാന സേവ് ചെയ്ത വാങ്ങലിനേക്കാൾ പഴയതാണ്. സേവ് ചെയ്യണോ?';
 
   @override
   String get purchasesListSearchHint =>
-      'Search entry no, supplier, or supplier invoice no...';
+      'എൻട്രി നം., വിതരണക്കാരൻ, അല്ലെങ്കിൽ ഇൻവോയ്സ് നം. തിരയുക...';
 
   @override
-  String get purchasesCancelTitle => 'Cancel Purchase';
+  String get purchasesCancelTitle => 'വാങ്ങൽ റദ്ദാക്കുക';
 
   @override
-  String get purchasesCancelConfirm => 'Cancel Purchase';
+  String get purchasesCancelConfirm => 'വാങ്ങൽ റദ്ദാക്കുക';
 
   @override
-  String get purchasesCancelledDone => 'Purchase cancelled.';
+  String get purchasesCancelledDone => 'വാങ്ങൽ റദ്ദാക്കി.';
 
   @override
-  String get purchasesDetailTitle => 'Purchase Details';
+  String get purchasesDetailTitle => 'വാങ്ങൽ വിവരങ്ങൾ';
 
   @override
-  String get purchasesNoPurchasesFound => 'No purchases found.';
+  String get purchasesNoPurchasesFound => 'വാങ്ങലുകൾ കണ്ടെത്തിയില്ല.';
 
   @override
   String purchasesListFooterCount(String count) {
-    return '$count purchases';
+    return '$count വാങ്ങലുകൾ';
   }
 
   @override
-  String get purchasesSupplierNotFound => 'No matching supplier found';
+  String get purchasesSupplierNotFound =>
+      'പൊരുത്തമുള്ള വിതരണക്കാരനെ കണ്ടെത്തിയില്ല';
 
   @override
   String get errInvalidDateRange =>
-      'Choose a valid start and end date where start is not after end.';
+      'ആരംഭ തീയതി അവസാന തീയതിക്ക് ശേഷമല്ലാത്ത സാധുവായ പരിധി തിരഞ്ഞെടുക്കുക.';
 
   @override
   String get errExportFailed =>
-      'Could not save the file. Check folder permissions and try again.';
+      'ഫയൽ സേവ് ചെയ്യാനായില്ല. ഫോൾഡർ അനുമതി പരിശോധിക്കുക.';
 
   @override
-  String get reportsTitle => 'Reports';
+  String get reportsTitle => 'റിപ്പോർട്ടുകൾ';
 
   @override
-  String get reportsSalesRegister => 'Sales Register';
+  String get reportsSalesRegister => 'വിൽപ്പന രജിസ്റ്റർ';
 
   @override
-  String get reportsPurchaseRegister => 'Purchase Register';
+  String get reportsPurchaseRegister => 'വാങ്ങൽ രജിസ്റ്റർ';
 
   @override
-  String get reportsGstSummary => 'GST Summary';
+  String get reportsGstSummary => 'GST സംഗ്രഹം';
 
   @override
-  String get reportsHsnSummary => 'HSN Summary';
+  String get reportsHsnSummary => 'HSN സംഗ്രഹം';
 
   @override
   String get reportsSalesRegisterDesc =>
-      'Active sales invoices with customer GSTIN and tax breakup.';
+      'ഉപഭോക്താവിന്റെ GSTIN-ഉം നികുതി വിവരങ്ങളും ഉൾപ്പെടുന്ന വിൽപ്പന ഇൻവോയ്സുകൾ.';
 
   @override
   String get reportsPurchaseRegisterDesc =>
-      'Active purchase entries with supplier bill numbers and input GST.';
+      'വിതരണക്കാരന്റെ ബിൽ നമ്പറും ഇൻപുട്ട് GST-യും ഉൾപ്പെടുന്ന വാങ്ങലുകൾ.';
 
   @override
   String get reportsGstSummaryDesc =>
-      'Output tax vs input tax comparison across CGST, SGST, and IGST.';
+      'CGST, SGST, IGST എന്നിവയിലെ ഔട്ട്പുട്ട് vs ഇൻപുട്ട് നികുതി താരതമ്യം.';
 
   @override
   String get reportsHsnSummaryDesc =>
-      'Sales quantities, taxable totals, and GST grouped by HSN and rate.';
+      'HSN-ഉം നിരക്കും അനുസരിച്ച് വിൽപ്പന അളവും നികുതിയും.';
 
   @override
-  String get reportsColDate => 'Date';
+  String get reportsColDate => 'തീയതി';
 
   @override
-  String get reportsColInvoiceNo => 'Invoice no';
+  String get reportsColInvoiceNo => 'ഇൻവോയ്സ് നം.';
 
   @override
-  String get reportsColEntryNo => 'Entry no';
+  String get reportsColEntryNo => 'എൻട്രി നം.';
 
   @override
-  String get reportsColCustomer => 'Customer';
+  String get reportsColCustomer => 'ഉപഭോക്താവ്';
 
   @override
-  String get reportsColSupplier => 'Supplier';
+  String get reportsColSupplier => 'വിതരണക്കാരൻ';
 
   @override
-  String get reportsColSupplierInvNo => 'Supplier invoice no';
+  String get reportsColSupplierInvNo => 'വിതരണ ഇൻവോയ്സ് നം.';
 
   @override
   String get reportsColGstin => 'GSTIN';
 
   @override
-  String get reportsColTaxable => 'Taxable';
+  String get reportsColTaxable => 'നികുതി അടിസ്ഥാനം';
 
   @override
   String get reportsColCgst => 'CGST';
@@ -1182,37 +1184,37 @@ class AppLocalizationsMl extends AppLocalizations {
   String get reportsColIgst => 'IGST';
 
   @override
-  String get reportsColTotal => 'Total';
+  String get reportsColTotal => 'ആകെ';
 
   @override
-  String get reportsColHead => 'Head';
+  String get reportsColHead => 'വിഭാഗം';
 
   @override
-  String get reportsColOutputTax => 'Output tax';
+  String get reportsColOutputTax => 'ഔട്ട്പുട്ട് നികുതി';
 
   @override
-  String get reportsColInputTax => 'Input tax';
+  String get reportsColInputTax => 'ഇൻപുട്ട് നികുതി';
 
   @override
-  String get reportsColNet => 'Net';
+  String get reportsColNet => 'അറ്റ തുക';
 
   @override
   String get reportsColHsn => 'HSN';
 
   @override
-  String get reportsColItems => 'Items';
+  String get reportsColItems => 'ഇനങ്ങൾ';
 
   @override
-  String get reportsColUnit => 'Unit';
+  String get reportsColUnit => 'യൂണിറ്റ്';
 
   @override
-  String get reportsColTotalQty => 'Total qty';
+  String get reportsColTotalQty => 'ആകെ അളവ്';
 
   @override
-  String get reportsColTaxRate => 'Tax rate';
+  String get reportsColTaxRate => 'നികുതി നിരക്ക്';
 
   @override
-  String get reportsColTotalTax => 'Total tax';
+  String get reportsColTotalTax => 'ആകെ നികുതി';
 
   @override
   String get reportsRangeToday => 'Today';
