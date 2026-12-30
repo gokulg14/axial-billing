@@ -1,4 +1,7 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations.dart';
+import 'package:axial_billing/core/l10n/app_localizations_en.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
 import 'package:axial_billing/core/session/app_user.dart';
@@ -97,7 +100,10 @@ void main() {
     container.read(appRouterProvider).go('/settings');
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Printers'));
+    final AppLocalizations l10n = locale.languageCode == 'ml'
+        ? AppLocalizationsMl()
+        : AppLocalizationsEn();
+    await tester.tap(find.text(l10n.settingsTabPrinters));
     await tester.pumpAndSettle();
     return (container: container, gateway: gateway);
   }

@@ -1624,104 +1624,104 @@ class AppLocalizationsMl extends AppLocalizations {
   String get auditSystemUser => 'സിസ്റ്റം';
 
   @override
-  String get auditDetailTitle => 'Audit Entry Details';
+  String get auditDetailTitle => 'ഓഡിറ്റ് വിവരങ്ങൾ';
 
   @override
-  String get auditOldData => 'Before (old JSON)';
+  String get auditOldData => 'മുമ്പ് (old JSON)';
 
   @override
-  String get auditNewData => 'After (new JSON)';
+  String get auditNewData => 'ശേഷം (new JSON)';
 
   @override
-  String get auditNoJsonData => '(none)';
+  String get auditNoJsonData => '(ഒന്നുമില്ല)';
 
   @override
-  String get aboutNav => 'About';
+  String get aboutNav => 'വിവരം';
 
   @override
-  String get aboutTitle => 'About AXIAL';
+  String get aboutTitle => 'AXIAL-നെക്കുറിച്ച്';
 
   @override
-  String get aboutVersionLabel => 'Version';
+  String get aboutVersionLabel => 'പതിപ്പ്';
 
   @override
-  String get aboutSchemaVersionLabel => 'Database schema version';
+  String get aboutSchemaVersionLabel => 'ഡാറ്റാബേസ് സ്കീമ പതിപ്പ്';
 
   @override
-  String get aboutDataFolderLabel => 'Data folder';
+  String get aboutDataFolderLabel => 'ഡാറ്റ ഫോൾഡർ';
 
   @override
-  String get aboutSupportTitle => 'Axial support contact';
+  String get aboutSupportTitle => 'AXIAL സപ്പോർട്ട് വിവരങ്ങൾ';
 
   @override
-  String get aboutSupportName => 'Support contact name';
+  String get aboutSupportName => 'സപ്പോർട്ട് കോൺടാക്റ്റ് പേര്';
 
   @override
-  String get aboutSupportPhone => 'Support phone';
+  String get aboutSupportPhone => 'സപ്പോർട്ട് ഫോൺ';
 
   @override
-  String get aboutSupportEmpty => 'Not configured';
+  String get aboutSupportEmpty => 'സജ്ജമാക്കിയിട്ടില്ല';
 
   @override
-  String get close => 'Close';
+  String get close => 'അടയ്ക്കുക';
 
   @override
   String get errDemoNotEmpty =>
-      'Cannot load demo data because invoices already exist.';
+      'ഇൻവോയ്സുകൾ ഇതിനകം ഉള്ളതിനാൽ ഡെമോ ഡാറ്റ ലോഡ് ചെയ്യാനാകില്ല.';
 
   @override
-  String get ownerMaintenanceTitle => 'Maintenance';
+  String get ownerMaintenanceTitle => 'പരിപാലനം';
 
   @override
-  String get ownerRebuildStockBtn => 'Rebuild stock totals';
+  String get ownerRebuildStockBtn => 'സ്റ്റോക്ക് ആകെ പുതുക്കുക';
 
   @override
   String get ownerRebuildStockConfirm =>
-      'Recalculate every item\'s stock total from its movement ledger?';
+      'മൂവ്‌മെന്റ് രേഖകളിൽ നിന്ന് എല്ലാ ഇനങ്ങളുടെയും സ്റ്റോക്ക് ആകെ വീണ്ടും കണക്കാക്കണോ?';
 
   @override
   String ownerRebuildStockDone(String count) {
-    return 'Stock totals rebuilt ($count items corrected).';
+    return 'സ്റ്റോക്ക് ആകെ പുതുക്കി ($count ഇനങ്ങൾ തിരുത്തി).';
   }
 
   @override
-  String get ownerOpenLogsBtn => 'Open logs folder';
+  String get ownerOpenLogsBtn => 'ലോഗ് ഫോൾഡർ തുറക്കുക';
 
   @override
-  String get ownerDiagnosticsTitle => 'Diagnostics';
+  String get ownerDiagnosticsTitle => 'ഡയഗ്നോസ്റ്റിക്സ്';
 
   @override
   String get ownerDiagnosticsDesc =>
-      'Export log files, app version, schema version, Windows version, and table counts into a folder for support. The database file is never copied.';
+      'സപ്പോർട്ടിനായി ലോഗ് ഫയലുകൾ, ആപ്പ് പതിപ്പ്, സ്കീമ പതിപ്പ്, Windows പതിപ്പ്, ടേബിൾ എണ്ണം എന്നിവ ഒരു ഫോൾഡറിലേക്ക് എക്സ്പോർട്ട് ചെയ്യുക. ഡാറ്റാബേസ് ഫയൽ ഒരിക്കലും പകർത്തില്ല.';
 
   @override
-  String get ownerExportDiagnosticsBtn => 'Export diagnostics';
+  String get ownerExportDiagnosticsBtn => 'ഡയഗ്നോസ്റ്റിക്സ് എക്സ്പോർട്ട്';
 
   @override
   String ownerDiagnosticsExported(String folder) {
-    return 'Diagnostics saved to $folder.';
+    return 'ഡയഗ്നോസ്റ്റിക്സ് $folder-ൽ സേവ് ചെയ്തു.';
   }
 
   @override
-  String get ownerDemoTitle => 'Demo Data';
+  String get ownerDemoTitle => 'ഡെമോ ഡാറ്റ';
 
   @override
   String get ownerDemoDesc =>
-      'Populate sample Kerala GST items (with Malayalam names), customers, suppliers, purchases, and 30 sales invoices for demonstrations.';
+      'പ്രദർശനത്തിനായി കേരള GST ഇനങ്ങൾ (മലയാളം പേരുകൾ ഉൾപ്പെടെ), ഉപഭോക്താക്കൾ, വിതരണക്കാർ, വാങ്ങലുകൾ, 30 വിൽപ്പന ഇൻവോയ്സുകൾ എന്നിവ ചേർക്കുക.';
 
   @override
-  String get ownerLoadDemoBtn => 'Load demo data';
+  String get ownerLoadDemoBtn => 'ഡെമോ ഡാറ്റ ലോഡ് ചെയ്യുക';
 
   @override
-  String get ownerDemoLoaded => 'Demo data loaded.';
+  String get ownerDemoLoaded => 'ഡെമോ ഡാറ്റ ലോഡ് ചെയ്തു.';
 
   @override
-  String get ownerRemoveDemoBtn => 'Remove demo data';
+  String get ownerRemoveDemoBtn => 'ഡെമോ ഡാറ്റ നീക്കം ചെയ്യുക';
 
   @override
   String get ownerRemoveDemoConfirm =>
-      'Everything entered after loading demo data will be lost when the database restores to the pre-demo snapshot. Type RESTORE to confirm.';
+      'ഡെമോ ഡാറ്റ ലോഡ് ചെയ്ത ശേഷം നൽകിയ എല്ലാം പഴയ സ്നാപ്പ്ഷോട്ടിലേക്ക് മടങ്ങുമ്പോൾ നഷ്ടമാകും. സ്ഥിരീകരിക്കാൻ RESTORE എന്ന് ടൈപ്പ് ചെയ്യുക.';
 
   @override
-  String get ownerVersionTitle => 'System & Build Info';
+  String get ownerVersionTitle => 'സിസ്റ്റം & ബിൽഡ് വിവരങ്ങൾ';
 }

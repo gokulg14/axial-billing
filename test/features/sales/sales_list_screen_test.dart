@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
@@ -309,7 +310,7 @@ void main() {
       await pumpSalesList(tester, actor: adminUser, locale: const Locale('ml'));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('View').first);
+      await tester.tap(find.text(AppLocalizationsMl().salesViewAction).first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     },

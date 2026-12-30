@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:axial_billing/app.dart';
 import 'package:axial_billing/core/constants/app_info.dart';
 import 'package:axial_billing/core/errors/app_exception.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
@@ -279,7 +280,7 @@ void main() {
       expect(find.text('0.1.0+1'), findsOneWidget);
       container.read(appRouterProvider).go('/audit');
       await tester.pumpAndSettle();
-      expect(find.text('Not Allowed'), findsOneWidget);
+      expect(find.text(AppLocalizationsMl().notAllowedTitle), findsOneWidget);
     },
   );
 }

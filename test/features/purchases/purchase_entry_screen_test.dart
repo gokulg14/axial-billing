@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
@@ -337,13 +338,14 @@ void main() {
             .first,
         'Quick Supplier',
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      final AppLocalizationsMl ml = AppLocalizationsMl();
+      await tester.tap(find.widgetWithText(FilledButton, ml.save));
       await tester.pumpAndSettle();
       expect(find.text('Quick Supplier'), findsOneWidget);
 
       // Enter supplier invoice no + scan item + F5 saves and triggers duplicate check for User too.
       await tester.enterText(
-        find.widgetWithText(TextField, 'Supplier Invoice No'),
+        find.widgetWithText(TextField, ml.purchasesSupplierInvNoLabel),
         'Q-001',
       );
       final Finder itemSearchInput = find.descendant(
@@ -355,7 +357,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.sendKeyEvent(LogicalKeyboardKey.f5);
       await tester.pumpAndSettle();
-      expect(find.text('Saved PUR/2026-27/0001.'), findsOneWidget);
+      expect(
+        find.text(ml.salesSavedWithNo('PUR/2026-27/0001')),
+        findsOneWidget,
+      );
 
       // Re-entering same supplier + Q-001 as User triggers duplicate warning dialog.
       await tester.enterText(
@@ -369,7 +374,7 @@ void main() {
       await tester.tap(find.text('Quick Supplier').last);
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextField, 'Supplier Invoice No'),
+        find.widgetWithText(TextField, ml.purchasesSupplierInvNoLabel),
         'Q-001',
       );
       await tester.enterText(itemSearchInput, 'AX00000001');
@@ -377,8 +382,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.sendKeyEvent(LogicalKeyboardKey.f5);
       await tester.pumpAndSettle();
-      expect(find.text('Duplicate Supplier Invoice'), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
+      expect(find.text(ml.purchasesDuplicateSupplierInvTitle), findsOneWidget);
+      await tester.tap(find.text(ml.cancel));
       await tester.pumpAndSettle();
       final PurchaseDetail saved = await env.container
           .read(purchaseServiceProvider)
@@ -396,7 +401,7 @@ void main() {
       Session.current = staffUser;
       env.container.read(appRouterProvider).go('/purchases/1/edit');
       await tester.pumpAndSettle();
-      expect(find.text('Not Allowed'), findsOneWidget);
+      expect(find.text(ml.notAllowedTitle), findsOneWidget);
     },
   );
 }

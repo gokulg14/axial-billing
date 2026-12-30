@@ -60,6 +60,35 @@ void main() {
     },
   );
 
+  test(
+    'app_ml.arb includes required Malayalam glossary terms on plain-word keys',
+    () {
+      final Map<String, Object?> mlJson = jsonDecode(
+        File('lib/core/l10n/app_ml.arb').readAsStringSync(),
+      ) as Map<String, Object?>;
+
+      const Map<String, String> glossary = <String, String>{
+        'sales': 'വിൽപ്പന',
+        'purchases': 'വാങ്ങൽ',
+        'items': 'ഇനങ്ങൾ',
+        'customersTab': 'ഉപഭോക്താക്കൾ',
+        'suppliersTab': 'വിതരണക്കാർ',
+        'stockLabel': 'സ്റ്റോക്ക്',
+        'total': 'ആകെ',
+        'save': 'സേവ് ചെയ്യുക',
+        'cancel': 'റദ്ദാക്കുക',
+        'settings': 'ക്രമീകരണങ്ങൾ',
+        'users': 'ഉപയോക്താക്കൾ',
+        'reports': 'റിപ്പോർട്ടുകൾ',
+        'dashboard': 'ഡാഷ്ബോർഡ്',
+        'backup': 'ബാക്കപ്പ്',
+      };
+      glossary.forEach((String key, String expected) {
+        expect(mlJson[key], expected, reason: 'Glossary mismatch on $key');
+      });
+    },
+  );
+
   test('localeProvider defaults to en and switches to ml', () {
     final ProviderContainer container = ProviderContainer();
     addTearDown(container.dispose);

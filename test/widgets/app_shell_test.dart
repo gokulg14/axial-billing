@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
 import 'package:axial_billing/core/session/app_user.dart';
@@ -172,13 +173,14 @@ void main() {
       );
 
       // Admin cannot open /owner.
+      final AppLocalizationsMl ml = AppLocalizationsMl();
       container.read(appRouterProvider).go('/owner');
       await tester.pumpAndSettle();
-      expect(find.text('Not Allowed'), findsOneWidget);
+      expect(find.text(ml.notAllowedTitle), findsOneWidget);
 
-      await tester.tap(find.text('Logout'));
+      await tester.tap(find.text(ml.logout));
       await tester.pumpAndSettle();
-      expect(find.text('Sign in to continue'), findsOneWidget);
+      expect(find.text(ml.loginSubtitle), findsOneWidget);
       expect(container.read(sessionProvider), isNull);
     },
   );

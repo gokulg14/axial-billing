@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
@@ -253,7 +254,7 @@ void main() {
 
       env.container.read(appRouterProvider).go('/sales/1/edit');
       await tester.pumpAndSettle();
-      expect(find.text('Not Allowed'), findsOneWidget);
+      expect(find.text(AppLocalizationsMl().notAllowedTitle), findsOneWidget);
     },
   );
 
@@ -497,7 +498,10 @@ void main() {
       await pumpSalesNew(tester, actor: adminUser, locale: const Locale('ml'));
       expect(tester.takeException(), isNull);
       expect(find.text('INV/2026-27/0001'), findsOneWidget);
-      expect(find.text('Save & Print (F8)'), findsOneWidget);
+      expect(
+        find.text(AppLocalizationsMl().salesSaveAndPrintBtn),
+        findsOneWidget,
+      );
     },
   );
 }

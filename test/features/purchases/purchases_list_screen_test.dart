@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/providers/clock_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
@@ -298,14 +299,18 @@ void main() {
         actor: ownerUser,
         locale: const Locale('ml'),
       );
+      final AppLocalizationsMl ml = AppLocalizationsMl();
       expect(tester.takeException(), isNull);
-      expect(find.text('Edit'), findsNWidgets(2));
-      expect(find.text('Cancel'), findsNWidgets(2));
+      expect(find.text(ml.edit), findsNWidgets(2));
+      expect(find.text(ml.cancel), findsNWidgets(2));
 
-      await tester.tap(find.text('View').first);
+      await tester.tap(find.text(ml.salesViewAction).first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text('Purchase Details: PUR/2026-27/0002'), findsOneWidget);
+      expect(
+        find.text('${ml.purchasesDetailTitle}: PUR/2026-27/0002'),
+        findsOneWidget,
+      );
       expect(find.text('IGST'), findsWidgets);
     },
   );

@@ -180,11 +180,14 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 Text(l10n.items, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(width: 24),
-                Expanded(
+                SizedBox(
+                  width: 300,
                   child: TextField(
                     controller: _searchController,
                     focusNode: _searchFocus,
@@ -196,7 +199,6 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
                 FilterChip(
                   label: Text(l10n.lowStockOnly),
                   selected: _lowStockOnly,
@@ -205,7 +207,6 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                     _load();
                   },
                 ),
-                const SizedBox(width: 8),
                 FilterChip(
                   label: Text(l10n.showInactive),
                   selected: _showInactive,
@@ -217,13 +218,11 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                         },
                 ),
                 if (canEdit) ...<Widget>[
-                  const SizedBox(width: 12),
                   OutlinedButton.icon(
                     onPressed: _selectedIds.isNotEmpty ? _onPrintLabels : null,
                     icon: const Icon(Icons.qr_code_2_outlined, size: 18),
                     label: Text(l10n.labelsPrintBtn),
                   ),
-                  const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: () => _onAddOrEdit(),
                     icon: const Icon(Icons.add, size: 18),

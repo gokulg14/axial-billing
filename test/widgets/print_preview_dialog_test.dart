@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:axial_billing/core/errors/app_exception.dart';
 import 'package:axial_billing/core/l10n/app_localizations.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/session/app_user.dart';
 import 'package:axial_billing/core/session/role.dart';
 import 'package:axial_billing/core/session/session.dart';
@@ -161,28 +162,27 @@ void main() {
         ),
       );
 
+      final AppLocalizationsMl ml = AppLocalizationsMl();
       await tester.tap(find.text('Open Preview'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('FAKE_PREVIEW_SURFACE'), findsOneWidget);
 
       // Save as PDF delegates to PrintService.savePdf and shows toast.
-      await tester.tap(find.text('Save as PDF'));
+      await tester.tap(find.text(ml.printSaveAsPdfBtn));
       await tester.pumpAndSettle();
       expect(printService.savedSuggestedName, 'inv_1.pdf');
       expect(printService.savedBytes, sampleBytes);
-      expect(find.text('Saved inv_1.pdf.'), findsOneWidget);
+      expect(find.text(ml.printPdfSaved('inv_1.pdf')), findsOneWidget);
 
       // Print with missing printer opens "Use print dialog" confirmation -> falls back to dialog.
-      await tester.tap(find.text('Print'));
+      await tester.tap(find.text(ml.printPrintBtn));
       await tester.pumpAndSettle();
       expect(
-        find.text(
-          'Printer Missing Printer was not found. Use the Windows print dialog instead?',
-        ),
+        find.text(ml.printUseDialogPrompt('Missing Printer')),
         findsOneWidget,
       );
-      await tester.tap(find.text('Use print dialog').last);
+      await tester.tap(find.text(ml.printUseDialogInstead).last);
       await tester.pumpAndSettle();
       expect(gateway.calls.single.kind, 'dialog');
 
@@ -192,10 +192,10 @@ void main() {
         key: 'errPrintFailed',
         params: <String, String>{'reason': 'Offline'},
       );
-      await tester.tap(find.text('Print'));
+      await tester.tap(find.text(ml.printPrintBtn));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Use print dialog'), findsNothing);
-      expect(find.text('Printing failed: Offline'), findsOneWidget);
+      expect(find.textContaining(ml.printUseDialogInstead), findsNothing);
+      expect(find.text(ml.errPrintFailed('Offline')), findsOneWidget);
     },
   );
 

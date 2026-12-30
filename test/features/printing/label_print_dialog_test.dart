@@ -1,4 +1,5 @@
 import 'package:axial_billing/app.dart';
+import 'package:axial_billing/core/l10n/app_localizations_ml.dart';
 import 'package:axial_billing/core/l10n/locale_provider.dart';
 import 'package:axial_billing/core/router/app_router.dart';
 import 'package:axial_billing/core/session/app_user.dart';
@@ -220,7 +221,7 @@ void main() {
     );
     await tester.tap(find.byType(Checkbox).first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Print labels'));
+    await tester.tap(find.text(AppLocalizationsMl().labelsPrintBtn));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

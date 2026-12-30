@@ -675,25 +675,25 @@
   "auditColEntity": "ഘടകം",
   "auditColEntityId": "ID",
   "auditSystemUser": "സിസ്റ്റം",
-  "auditDetailTitle": "Audit Entry Details",
-  "auditOldData": "Before (old JSON)",
-  "auditNewData": "After (new JSON)",
-  "auditNoJsonData": "(none)",
-  "aboutNav": "About",
-  "aboutTitle": "About AXIAL",
-  "aboutVersionLabel": "Version",
-  "aboutSchemaVersionLabel": "Database schema version",
-  "aboutDataFolderLabel": "Data folder",
-  "aboutSupportTitle": "Axial support contact",
-  "aboutSupportName": "Support contact name",
-  "aboutSupportPhone": "Support phone",
-  "aboutSupportEmpty": "Not configured",
-  "close": "Close",
-  "errDemoNotEmpty": "Cannot load demo data because invoices already exist.",
-  "ownerMaintenanceTitle": "Maintenance",
-  "ownerRebuildStockBtn": "Rebuild stock totals",
-  "ownerRebuildStockConfirm": "Recalculate every item's stock total from its movement ledger?",
-  "ownerRebuildStockDone": "Stock totals rebuilt ({count} items corrected).",
+  "auditDetailTitle": "ഓഡിറ്റ് വിവരങ്ങൾ",
+  "auditOldData": "മുമ്പ് (old JSON)",
+  "auditNewData": "ശേഷം (new JSON)",
+  "auditNoJsonData": "(ഒന്നുമില്ല)",
+  "aboutNav": "വിവരം",
+  "aboutTitle": "AXIAL-നെക്കുറിച്ച്",
+  "aboutVersionLabel": "പതിപ്പ്",
+  "aboutSchemaVersionLabel": "ഡാറ്റാബേസ് സ്കീമ പതിപ്പ്",
+  "aboutDataFolderLabel": "ഡാറ്റ ഫോൾഡർ",
+  "aboutSupportTitle": "AXIAL സപ്പോർട്ട് വിവരങ്ങൾ",
+  "aboutSupportName": "സപ്പോർട്ട് കോൺടാക്റ്റ് പേര്",
+  "aboutSupportPhone": "സപ്പോർട്ട് ഫോൺ",
+  "aboutSupportEmpty": "സജ്ജമാക്കിയിട്ടില്ല",
+  "close": "അടയ്ക്കുക",
+  "errDemoNotEmpty": "ഇൻവോയ്സുകൾ ഇതിനകം ഉള്ളതിനാൽ ഡെമോ ഡാറ്റ ലോഡ് ചെയ്യാനാകില്ല.",
+  "ownerMaintenanceTitle": "പരിപാലനം",
+  "ownerRebuildStockBtn": "സ്റ്റോക്ക് ആകെ പുതുക്കുക",
+  "ownerRebuildStockConfirm": "മൂവ്‌മെന്റ് രേഖകളിൽ നിന്ന് എല്ലാ ഇനങ്ങളുടെയും സ്റ്റോക്ക് ആകെ വീണ്ടും കണക്കാക്കണോ?",
+  "ownerRebuildStockDone": "സ്റ്റോക്ക് ആകെ പുതുക്കി ({count} ഇനങ്ങൾ തിരുത്തി).",
   "@ownerRebuildStockDone": {
     "placeholders": {
       "count": {
@@ -701,11 +701,11 @@
       }
     }
   },
-  "ownerOpenLogsBtn": "Open logs folder",
-  "ownerDiagnosticsTitle": "Diagnostics",
-  "ownerDiagnosticsDesc": "Export log files, app version, schema version, Windows version, and table counts into a folder for support. The database file is never copied.",
-  "ownerExportDiagnosticsBtn": "Export diagnostics",
-  "ownerDiagnosticsExported": "Diagnostics saved to {folder}.",
+  "ownerOpenLogsBtn": "ലോഗ് ഫോൾഡർ തുറക്കുക",
+  "ownerDiagnosticsTitle": "ഡയഗ്നോസ്റ്റിക്സ്",
+  "ownerDiagnosticsDesc": "സപ്പോർട്ടിനായി ലോഗ് ഫയലുകൾ, ആപ്പ് പതിപ്പ്, സ്കീമ പതിപ്പ്, Windows പതിപ്പ്, ടേബിൾ എണ്ണം എന്നിവ ഒരു ഫോൾഡറിലേക്ക് എക്സ്പോർട്ട് ചെയ്യുക. ഡാറ്റാബേസ് ഫയൽ ഒരിക്കലും പകർത്തില്ല.",
+  "ownerExportDiagnosticsBtn": "ഡയഗ്നോസ്റ്റിക്സ് എക്സ്പോർട്ട്",
+  "ownerDiagnosticsExported": "ഡയഗ്നോസ്റ്റിക്സ് {folder}-ൽ സേവ് ചെയ്തു.",
   "@ownerDiagnosticsExported": {
     "placeholders": {
       "folder": {
@@ -713,11 +713,11 @@
       }
     }
   },
-  "ownerDemoTitle": "Demo Data",
-  "ownerDemoDesc": "Populate sample Kerala GST items (with Malayalam names), customers, suppliers, purchases, and 30 sales invoices for demonstrations.",
-  "ownerLoadDemoBtn": "Load demo data",
-  "ownerDemoLoaded": "Demo data loaded.",
-  "ownerRemoveDemoBtn": "Remove demo data",
-  "ownerRemoveDemoConfirm": "Everything entered after loading demo data will be lost when the database restores to the pre-demo snapshot. Type RESTORE to confirm.",
-  "ownerVersionTitle": "System & Build Info"
+  "ownerDemoTitle": "ഡെമോ ഡാറ്റ",
+  "ownerDemoDesc": "പ്രദർശനത്തിനായി കേരള GST ഇനങ്ങൾ (മലയാളം പേരുകൾ ഉൾപ്പെടെ), ഉപഭോക്താക്കൾ, വിതരണക്കാർ, വാങ്ങലുകൾ, 30 വിൽപ്പന ഇൻവോയ്സുകൾ എന്നിവ ചേർക്കുക.",
+  "ownerLoadDemoBtn": "ഡെമോ ഡാറ്റ ലോഡ് ചെയ്യുക",
+  "ownerDemoLoaded": "ഡെമോ ഡാറ്റ ലോഡ് ചെയ്തു.",
+  "ownerRemoveDemoBtn": "ഡെമോ ഡാറ്റ നീക്കം ചെയ്യുക",
+  "ownerRemoveDemoConfirm": "ഡെമോ ഡാറ്റ ലോഡ് ചെയ്ത ശേഷം നൽകിയ എല്ലാം പഴയ സ്നാപ്പ്ഷോട്ടിലേക്ക് മടങ്ങുമ്പോൾ നഷ്ടമാകും. സ്ഥിരീകരിക്കാൻ RESTORE എന്ന് ടൈപ്പ് ചെയ്യുക.",
+  "ownerVersionTitle": "സിസ്റ്റം & ബിൽഡ് വിവരങ്ങൾ"
 }
