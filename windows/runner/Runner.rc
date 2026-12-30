@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.axial" "\0"
-            VALUE "FileDescription", "axial_billing" "\0"
+            VALUE "CompanyName", "Axial Technologies" "\0"
+            VALUE "FileDescription", "AXIAL Billing" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "axial_billing" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.axial. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Axial Technologies. All rights reserved." "\0"
             VALUE "OriginalFilename", "axial_billing.exe" "\0"
-            VALUE "ProductName", "axial_billing" "\0"
+            VALUE "ProductName", "AXIAL Billing" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

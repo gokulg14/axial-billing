@@ -55,3 +55,4 @@ app.*.map.json
 secrets/
 dist/
 redist/vc_redist.x64.exe
+installer/redist/

@@ -66,10 +66,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M9 S3 (`feat(m9): backup screen, usb drive chips, and dashboard reminder`): `BackupScreen`, `BackupRestoreConfirmDialog`, USB drive chips, `DashboardBackupReminderBanner` (> 7 days or none), `/backup` route, and tests (commit d5a7a8b)
 - M9 S4 (`feat(m9): audit log viewer, about screen, and support contact settings`): `AuditLogService`, `/audit` screen, password-hash-free audit verification, `/about` screen, `support_name`/`support_phone` on Language tab (commit 52d2bc8)
 - M9 S5 (`feat(m9): owner tools, diagnostics export, and demo data`): `OwnerToolsService`, `DemoDataService` (40 items incl. 4 Malayalam / 10 customers / 5 suppliers / 4 purchases / 30 sales), `OwnerToolsScreen` cards, `demo_safety_path` setting, and tests (commit 763ea00)
-- M9 S6 Malayalam ARB translation (529 keys across batches 1–9), `PrintStrings._ml`, `CsvReader`, `tool/export_translation_sheet.dart` (`docs/TRANSLATION_REVIEW.csv`), `tool/import_translation_sheet.dart`, placeholder & glossary tests
+- M9 S6 (`feat(m9): malayalam batch 1`..`batch 9`): Malayalam ARB translation (529 keys), `PrintStrings._ml`, `CsvReader`, `tool/export_translation_sheet.dart` (`docs/TRANSLATION_REVIEW.csv`), `tool/import_translation_sheet.dart`, placeholder & glossary tests, and `ItemsScreen` Wrap overflow fix (commit f711109)
+- M9 S7 Windows installer (`installer/axial_setup.iss`, `build.bat`, `installer/README.md`), `Runner.rc`/`main.cpp` AXIAL Billing branding, `README.md`, `CHANGELOG.md`, `assets/branding/README.txt`, `.iss` verification test, and single release build (`43,312,283` bytes / `41.31 MB` in `build\windows\x64\runner\Release\`)
 
 ## Current
-- M9 S7 Windows installer (`installer/axial_setup.iss`), `build.bat`, `Runner.rc`/`main.cpp`, `README.md`, `CHANGELOG.md`, release build verification, and `.iss` test next
+- M9 S8 QA regression suite (`T1`–`T20`, `test/qa/qa_regression_test.dart`) and `en`/`ml` `screen_sweep_test.dart` across all roles and routes next
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.
