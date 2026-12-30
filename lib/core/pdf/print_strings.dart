@@ -54,6 +54,39 @@ class PrintStrings {
     'phone': 'Phone',
   };
 
-  // M9 supplies Malayalam invoice translations; keys match _en identically.
-  static const Map<String, String> _ml = _en;
+  static const Map<String, String> _ml = <String, String>{
+    'taxInvoice': 'ടാക്സ് ഇൻവോയ്സ്',
+    'invoice': 'ഇൻവോയ്സ്',
+    'billTo': 'ബിൽ സ്വീകർത്താവ്',
+    'invoiceNo': 'ഇൻവോയ്സ് നമ്പർ',
+    'date': 'തീയതി',
+    'paymentMode': 'പേയ്‌മെന്റ് രീതി',
+    'placeOfSupply': 'വിതരണ സ്ഥലം',
+    'no': 'നം.',
+    'description': 'വിവരണം',
+    'hsn': 'HSN',
+    'qty': 'അളവ്',
+    'rate': 'നിരക്ക്',
+    'discount': 'ഡിസ്കൗണ്ട്',
+    'taxable': 'നികുതി അടിസ്ഥാനം',
+    'taxPercent': 'നികുതി %',
+    'amount': 'തുക',
+    'taxSummary': 'നികുതി സംഗ്രഹം',
+    'subtotal': 'ഉപ ആകെ',
+    'totalDiscount': 'ആകെ ഡിസ്കൗണ്ട്',
+    'taxableValue': 'നികുതി വിധേയ തുക',
+    'cgst': 'CGST',
+    'sgst': 'SGST',
+    'igst': 'IGST',
+    'roundOff': 'റൗണ്ട് ഓഫ്',
+    'grandTotal': 'ആകെ തുക',
+    'total': 'ആകെ',
+    'amountInWords': 'തുക അക്ഷരത്തിൽ',
+    'authorisedSignatory': 'അംഗീകൃത ഒപ്പ്',
+    'cancelled': 'റദ്ദാക്കി',
+    'page': 'പേജ്',
+    'of': '/',
+    'gstin': 'GSTIN',
+    'phone': 'ഫോൺ',
+  };
 }

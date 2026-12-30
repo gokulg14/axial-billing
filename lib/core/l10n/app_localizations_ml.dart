@@ -13,194 +13,194 @@ class AppLocalizationsMl extends AppLocalizations {
   String get appName => 'AXIAL';
 
   @override
-  String get appTitle => 'AXIAL Billing';
+  String get appTitle => 'AXIAL ബില്ലിംഗ്';
 
   @override
-  String get login => 'Login';
+  String get login => 'ലോഗിൻ';
 
   @override
-  String get username => 'Username';
+  String get username => 'ഉപയോക്തൃനാമം';
 
   @override
-  String get password => 'Password';
+  String get password => 'പാസ്‌വേഡ്';
 
   @override
-  String get save => 'Save';
+  String get save => 'സേവ് ചെയ്യുക';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'റദ്ദാക്കുക';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'ഇല്ലാതാക്കുക';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'തിരുത്തുക';
 
   @override
-  String get add => 'Add';
+  String get add => 'ചേർക്കുക';
 
   @override
-  String get search => 'Search';
+  String get search => 'തിരയുക';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'അതെ';
 
   @override
-  String get no => 'No';
+  String get no => 'ഇല്ല';
 
   @override
-  String get dashboard => 'Dashboard';
+  String get dashboard => 'ഡാഷ്ബോർഡ്';
 
   @override
-  String get sales => 'Sales';
+  String get sales => 'വിൽപ്പന';
 
   @override
-  String get newSale => 'New Sale';
+  String get newSale => 'പുതിയ വിൽപ്പന';
 
   @override
-  String get purchases => 'Purchases';
+  String get purchases => 'വാങ്ങൽ';
 
   @override
-  String get newPurchase => 'New Purchase';
+  String get newPurchase => 'പുതിയ വാങ്ങൽ';
 
   @override
-  String get items => 'Items';
+  String get items => 'ഇനങ്ങൾ';
 
   @override
-  String get parties => 'Parties';
+  String get parties => 'പാർട്ടികൾ';
 
   @override
-  String get reports => 'Reports';
+  String get reports => 'റിപ്പോർട്ടുകൾ';
 
   @override
-  String get settings => 'Settings';
+  String get settings => 'ക്രമീകരണങ്ങൾ';
 
   @override
-  String get users => 'Users';
+  String get users => 'ഉപയോക്താക്കൾ';
 
   @override
-  String get backup => 'Backup';
+  String get backup => 'ബാക്കപ്പ്';
 
   @override
-  String get ownerTools => 'Owner Tools';
+  String get ownerTools => 'ഉടമ ടൂളുകൾ';
 
   @override
-  String get today => 'Today';
+  String get today => 'ഇന്ന്';
 
   @override
-  String get thisMonth => 'This Month';
+  String get thisMonth => 'ഈ മാസം';
 
   @override
-  String get total => 'Total';
+  String get total => 'ആകെ';
 
   @override
-  String get date => 'Date';
+  String get date => 'തീയതി';
 
   @override
-  String get name => 'Name';
+  String get name => 'പേര്';
 
   @override
-  String get phone => 'Phone';
+  String get phone => 'ഫോൺ';
 
   @override
-  String get address => 'Address';
+  String get address => 'വിലാസം';
 
   @override
-  String get error => 'Error';
+  String get error => 'പിശക്';
 
   @override
-  String get confirm => 'Confirm';
+  String get confirm => 'സ്ഥിരീകരിക്കുക';
 
   @override
-  String get language => 'Language';
+  String get language => 'ഭാഷ';
 
   @override
   String get english => 'English';
 
   @override
-  String get malayalam => 'Malayalam';
+  String get malayalam => 'മലയാളം';
 
   @override
-  String get errInvalidLogin => 'Invalid username or password.';
+  String get errInvalidLogin => 'ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്.';
 
   @override
-  String get errUserDisabled => 'This account is disabled.';
+  String get errUserDisabled => 'ഈ അക്കൗണ്ട് പ്രവർത്തനരഹിതമാണ്.';
 
   @override
-  String get errNotAllowed => 'You are not allowed to do this.';
+  String get errNotAllowed => 'ഇത് ചെയ്യാൻ നിങ്ങൾക്ക് അനുമതിയില്ല.';
 
   @override
   String errRequired(String field) {
-    return '$field is required.';
+    return '$field ആവശ്യമാണ്.';
   }
 
   @override
-  String get errPasswordShort => 'Password must be at least 6 characters.';
+  String get errPasswordShort => 'പാസ്‌വേഡിൽ കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം.';
 
   @override
-  String get errPasswordMismatch => 'The passwords do not match.';
+  String get errPasswordMismatch => 'പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.';
 
   @override
-  String get errInvalidGstin => 'GSTIN is not valid for the selected state.';
+  String get errInvalidGstin => 'തിരഞ്ഞെടുത്ത സംസ്ഥാനത്തിന് GSTIN സാധുവല്ല.';
 
   @override
-  String get errInvalidHsn => 'HSN must have 4, 6 or 8 digits.';
+  String get errInvalidHsn => 'HSN-ൽ 4, 6 അല്ലെങ്കിൽ 8 അക്കങ്ങൾ വേണം.';
 
   @override
   String errDuplicateBarcode(String item) {
-    return 'This barcode is already used by $item.';
+    return 'ഈ barcode ഇതിനകം $item ഉപയോഗിക്കുന്നു.';
   }
 
   @override
   String errNotEnoughStock(String item) {
-    return 'Not enough stock for $item.';
+    return '$item-ന് ആവശ്യമായ സ്റ്റോക്ക് ഇല്ല.';
   }
 
   @override
-  String get errNoLines => 'Add at least one item.';
+  String get errNoLines => 'കുറഞ്ഞത് ഒരു ഇനമെങ്കിലും ചേർക്കുക.';
 
   @override
-  String get errQtyZero => 'Quantity must be more than zero.';
+  String get errQtyZero => 'അളവ് പൂജ്യത്തേക്കാൾ കൂടുതലായിരിക്കണം.';
 
   @override
-  String get errDiscountTooHigh =>
-      'Discount cannot be more than the line amount.';
+  String get errDiscountTooHigh => 'ഡിസ്കൗണ്ട് വരി തുകയേക്കാൾ കൂടരുത്.';
 
   @override
-  String get errCompanySetup => 'Complete the company setup first.';
+  String get errCompanySetup => 'ആദ്യം കമ്പനി സജ്ജീകരണം പൂർത്തിയാക്കുക.';
 
   @override
-  String get errFutureDate => 'The date cannot be in the future.';
+  String get errFutureDate => 'തീയതി ഭാവിയിലായിരിക്കാൻ കഴിയില്ല.';
 
   @override
-  String get errBackdate => 'You cannot use a date this old.';
+  String get errBackdate => 'ഇത്ര പഴയ തീയതി ഉപയോഗിക്കാൻ കഴിയില്ല.';
 
   @override
-  String get errClockWrong => 'The computer date looks wrong. Please check it.';
+  String get errClockWrong =>
+      'കമ്പ്യൂട്ടർ തീയതി തെറ്റാണെന്ന് തോന്നുന്നു. പരിശോധിക്കുക.';
 
   @override
-  String get errInvoiceCancelled => 'This document is already cancelled.';
+  String get errInvoiceCancelled => 'ഈ രേഖ ഇതിനകം റദ്ദാക്കി.';
 
   @override
   String errCancelStockSold(String item) {
-    return 'Cannot cancel: stock of $item has already been sold.';
+    return 'റദ്ദാക്കാനാകില്ല: $item-ന്റെ സ്റ്റോക്ക് വിറ്റുകഴിഞ്ഞു.';
   }
 
   @override
   String errBackupFailed(String reason) {
-    return 'Backup failed: $reason';
+    return 'ബാക്കപ്പ് പരാജയപ്പെട്ടു: $reason';
   }
 
   @override
-  String get errRestoreInvalid => 'This file is not a valid AXIAL backup.';
+  String get errRestoreInvalid => 'ഇത് സാധുവായ AXIAL ബാക്കപ്പ് ഫയലല്ല.';
 
   @override
   String get errRestoreNewer =>
-      'This backup is from a newer version of the app.';
+      'ഈ ബാക്കപ്പ് ആപ്പിന്റെ പുതിയ പതിപ്പിൽ നിന്നുള്ളതാണ്.';
 
   @override
   String errPrintFailed(String reason) {
-    return 'Printing failed: $reason';
+    return 'പ്രിന്റിംഗ് പരാജയപ്പെട്ടു: $reason';
   }
 
   @override
