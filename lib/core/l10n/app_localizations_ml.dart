@@ -808,65 +808,65 @@ class AppLocalizationsMl extends AppLocalizations {
   String get saveAnyway => 'എന്തായാലും സേവ് ചെയ്യുക';
 
   @override
-  String get salesOpenSetup => 'Open Setup';
+  String get salesOpenSetup => 'സജ്ജീകരണം തുറക്കുക';
 
   @override
-  String get salesInvoiceNumber => 'Invoice No.';
+  String get salesInvoiceNumber => 'ഇൻവോയ്സ് നം.';
 
   @override
-  String get salesCustomer => 'Customer';
+  String get salesCustomer => 'ഉപഭോക്താവ്';
 
   @override
-  String get salesSearchCustomerHint => 'Search customer by name or phone...';
+  String get salesSearchCustomerHint => 'പേരോ ഫോണോ വഴി ഉപഭോക്താവിനെ തിരയുക...';
 
   @override
-  String get salesAddCustomerTooltip => 'Add customer';
+  String get salesAddCustomerTooltip => 'ഉപഭോക്താവിനെ ചേർക്കുക';
 
   @override
-  String get salesSearchItemHint =>
-      'Search item by name, code, or scan barcode...';
+  String get salesSearchItemHint => 'പേര്, കോഡ് അല്ലെങ്കിൽ barcode സ്കാൻ...';
 
   @override
-  String get salesGridNo => 'No.';
+  String get salesGridNo => 'നം.';
 
   @override
-  String get salesGridItem => 'Item';
+  String get salesGridItem => 'ഇനം';
 
   @override
   String get salesGridHsn => 'HSN';
 
   @override
-  String get salesGridQty => 'Qty';
+  String get salesGridQty => 'അളവ്';
 
   @override
-  String get salesGridUnit => 'Unit';
+  String get salesGridUnit => 'യൂണിറ്റ്';
 
   @override
-  String get salesGridRate => 'Rate';
+  String get salesGridRate => 'നിരക്ക്';
 
   @override
-  String get salesGridDiscount => 'Discount';
+  String get salesGridDiscount => 'ഡിസ്കൗണ്ട്';
 
   @override
-  String get salesGridTax => 'Tax %';
+  String get salesGridTax => 'നികുതി %';
 
   @override
-  String get salesGridAmount => 'Amount';
+  String get salesGridAmount => 'തുക';
 
   @override
-  String get salesRemoveLineTooltip => 'Remove line';
+  String get salesRemoveLineTooltip => 'വരി നീക്കം ചെയ്യുക';
 
   @override
-  String get salesNoLinesHint => 'Search or scan an item to add lines.';
+  String get salesNoLinesHint =>
+      'വരികൾ ചേർക്കാൻ ഇനം തിരയുക അല്ലെങ്കിൽ സ്കാൻ ചെയ്യുക.';
 
   @override
-  String get salesSubtotal => 'Subtotal';
+  String get salesSubtotal => 'ഉപ ആകെ';
 
   @override
-  String get salesDiscountTotal => 'Discount';
+  String get salesDiscountTotal => 'ഡിസ്കൗണ്ട്';
 
   @override
-  String get salesTaxableTotal => 'Taxable Value';
+  String get salesTaxableTotal => 'നികുതി വിധേയ തുക';
 
   @override
   String get salesCgst => 'CGST';
@@ -878,138 +878,138 @@ class AppLocalizationsMl extends AppLocalizations {
   String get salesIgst => 'IGST';
 
   @override
-  String get salesRoundOff => 'Round Off';
+  String get salesRoundOff => 'റൗണ്ട് ഓഫ്';
 
   @override
-  String get salesGrandTotal => 'Grand Total';
+  String get salesGrandTotal => 'ആകെ തുക';
 
   @override
-  String get salesPaymentMode => 'Payment Mode';
+  String get salesPaymentMode => 'പേയ്‌മെന്റ് രീതി';
 
   @override
-  String get salesPayCash => 'Cash';
+  String get salesPayCash => 'പണം';
 
   @override
   String get salesPayUpi => 'UPI';
 
   @override
-  String get salesPayCard => 'Card';
+  String get salesPayCard => 'കാർഡ്';
 
   @override
-  String get salesPayCredit => 'Credit';
+  String get salesPayCredit => 'കടം';
 
   @override
-  String get salesNotesLabel => 'Notes (optional)';
+  String get salesNotesLabel => 'കുറിപ്പുകൾ (ഐച്ഛികം)';
 
   @override
-  String get salesSaveBtn => 'Save (F5)';
+  String get salesSaveBtn => 'സേവ് ചെയ്യുക (F5)';
 
   @override
-  String get salesSaveAndPrintBtn => 'Save & Print (F8)';
+  String get salesSaveAndPrintBtn => 'സേവ് & പ്രിന്റ് (F8)';
 
   @override
   String get salesPrintLaterTooltip =>
-      'Save invoice and print immediately (F8)';
+      'ഇൻവോയ്സ് സേവ് ചെയ്ത് ഉടൻ പ്രിന്റ് ചെയ്യുക (F8)';
 
   @override
-  String get salesClearBtn => 'Clear';
+  String get salesClearBtn => 'മായ്ക്കുക';
 
   @override
-  String get salesClearTitle => 'Clear Invoice?';
+  String get salesClearTitle => 'ഇൻവോയ്സ് മായ്ക്കണോ?';
 
   @override
   String get salesClearConfirm =>
-      'Discard the current invoice lines and start over?';
+      'നിലവിലെ ഇൻവോയ്സ് വരികൾ ഉപേക്ഷിച്ച് വീണ്ടും തുടങ്ങണോ?';
 
   @override
-  String get salesClockWarningTitle => 'Clock Warning';
+  String get salesClockWarningTitle => 'സമയ മുന്നറിയിപ്പ്';
 
   @override
   String get salesClockWarningConfirm =>
-      'The computer date is earlier than the latest saved invoice. Save anyway?';
+      'കമ്പ്യൂട്ടർ തീയതി അവസാന സേവ് ചെയ്ത ഇൻവോയ്സിനേക്കാൾ പഴയതാണ്. സേവ് ചെയ്യണോ?';
 
   @override
   String salesSavedWithNo(String number) {
-    return 'Saved $number.';
+    return '$number സേവ് ചെയ്തു.';
   }
 
   @override
   String salesEditingTitle(String number) {
-    return 'Edit Invoice $number';
+    return 'ഇൻവോയ്സ് തിരുത്തുക $number';
   }
 
   @override
-  String get salesStatusAll => 'All';
+  String get salesStatusAll => 'എല്ലാം';
 
   @override
-  String get salesStatusCancelled => 'Cancelled';
+  String get salesStatusCancelled => 'റദ്ദാക്കിയവ';
 
   @override
-  String get salesFromDate => 'From';
+  String get salesFromDate => 'മുതൽ';
 
   @override
-  String get salesToDate => 'To';
+  String get salesToDate => 'വരെ';
 
   @override
-  String get salesListSearchHint => 'Search invoice number or customer...';
+  String get salesListSearchHint => 'ഇൻവോയ്സ് നമ്പറോ ഉപഭോക്താവോ തിരയുക...';
 
   @override
-  String get salesViewAction => 'View';
+  String get salesViewAction => 'കാണുക';
 
   @override
-  String get salesPrintAction => 'Print';
+  String get salesPrintAction => 'പ്രിന്റ്';
 
   @override
-  String get salesCancelInvoiceTitle => 'Cancel Invoice';
+  String get salesCancelInvoiceTitle => 'ഇൻവോയ്സ് റദ്ദാക്കുക';
 
   @override
-  String get salesCancelReasonLabel => 'Cancellation reason';
+  String get salesCancelReasonLabel => 'റദ്ദാക്കാനുള്ള കാരണം';
 
   @override
-  String get salesCancelInvoiceConfirm => 'Cancel Invoice';
+  String get salesCancelInvoiceConfirm => 'ഇൻവോയ്സ് റദ്ദാക്കുക';
 
   @override
-  String get salesCancelledDone => 'Invoice cancelled.';
+  String get salesCancelledDone => 'ഇൻവോയ്സ് റദ്ദാക്കി.';
 
   @override
-  String get salesDetailTitle => 'Invoice Details';
+  String get salesDetailTitle => 'ഇൻവോയ്സ് വിവരങ്ങൾ';
 
   @override
-  String get salesNoInvoicesFound => 'No invoices found.';
+  String get salesNoInvoicesFound => 'ഇൻവോയ്സുകൾ കണ്ടെത്തിയില്ല.';
 
   @override
   String salesListFooterCount(String count) {
-    return '$count invoices';
+    return '$count ഇൻവോയ്സുകൾ';
   }
 
   @override
   String salesListActiveTotal(String amount) {
-    return 'Active total: $amount';
+    return 'സജീവ ആകെ: $amount';
   }
 
   @override
-  String get salesListLatest200 => 'Showing the latest 200';
+  String get salesListLatest200 => 'ഏറ്റവും പുതിയ 200 എണ്ണം കാണിക്കുന്നു';
 
   @override
   String salesStockLineHint(String qty) {
-    return 'Stock: $qty';
+    return 'സ്റ്റോക്ക്: $qty';
   }
 
   @override
   String salesStateBadge(String state) {
-    return 'State: $state';
+    return 'സംസ്ഥാനം: $state';
   }
 
   @override
-  String get errPartyNotSupplier => 'Selected party is not a supplier.';
+  String get errPartyNotSupplier => 'തിരഞ്ഞെടുത്ത പാർട്ടി ഒരു വിതരണക്കാരനല്ല.';
 
   @override
   String get errSupplierInvoiceRequired =>
-      'Supplier invoice number (1 to 30 characters) is required.';
+      'വിതരണക്കാരന്റെ ഇൻവോയ്സ് നമ്പർ (1 മുതൽ 30 അക്ഷരങ്ങൾ) ആവശ്യമാണ്.';
 
   @override
   String errEditStockSold(String item) {
-    return 'Cannot save: stock of $item would go below zero.';
+    return 'സേവ് ചെയ്യാനാകില്ല: $item-ന്റെ സ്റ്റോക്ക് പൂജ്യത്തിന് താഴെയാകും.';
   }
 
   @override

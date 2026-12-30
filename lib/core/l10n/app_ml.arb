@@ -274,46 +274,46 @@
     }
   },
   "saveAnyway": "എന്തായാലും സേവ് ചെയ്യുക",
-  "salesOpenSetup": "Open Setup",
-  "salesInvoiceNumber": "Invoice No.",
-  "salesCustomer": "Customer",
-  "salesSearchCustomerHint": "Search customer by name or phone...",
-  "salesAddCustomerTooltip": "Add customer",
-  "salesSearchItemHint": "Search item by name, code, or scan barcode...",
-  "salesGridNo": "No.",
-  "salesGridItem": "Item",
+  "salesOpenSetup": "സജ്ജീകരണം തുറക്കുക",
+  "salesInvoiceNumber": "ഇൻവോയ്സ് നം.",
+  "salesCustomer": "ഉപഭോക്താവ്",
+  "salesSearchCustomerHint": "പേരോ ഫോണോ വഴി ഉപഭോക്താവിനെ തിരയുക...",
+  "salesAddCustomerTooltip": "ഉപഭോക്താവിനെ ചേർക്കുക",
+  "salesSearchItemHint": "പേര്, കോഡ് അല്ലെങ്കിൽ barcode സ്കാൻ...",
+  "salesGridNo": "നം.",
+  "salesGridItem": "ഇനം",
   "salesGridHsn": "HSN",
-  "salesGridQty": "Qty",
-  "salesGridUnit": "Unit",
-  "salesGridRate": "Rate",
-  "salesGridDiscount": "Discount",
-  "salesGridTax": "Tax %",
-  "salesGridAmount": "Amount",
-  "salesRemoveLineTooltip": "Remove line",
-  "salesNoLinesHint": "Search or scan an item to add lines.",
-  "salesSubtotal": "Subtotal",
-  "salesDiscountTotal": "Discount",
-  "salesTaxableTotal": "Taxable Value",
+  "salesGridQty": "അളവ്",
+  "salesGridUnit": "യൂണിറ്റ്",
+  "salesGridRate": "നിരക്ക്",
+  "salesGridDiscount": "ഡിസ്കൗണ്ട്",
+  "salesGridTax": "നികുതി %",
+  "salesGridAmount": "തുക",
+  "salesRemoveLineTooltip": "വരി നീക്കം ചെയ്യുക",
+  "salesNoLinesHint": "വരികൾ ചേർക്കാൻ ഇനം തിരയുക അല്ലെങ്കിൽ സ്കാൻ ചെയ്യുക.",
+  "salesSubtotal": "ഉപ ആകെ",
+  "salesDiscountTotal": "ഡിസ്കൗണ്ട്",
+  "salesTaxableTotal": "നികുതി വിധേയ തുക",
   "salesCgst": "CGST",
   "salesSgst": "SGST",
   "salesIgst": "IGST",
-  "salesRoundOff": "Round Off",
-  "salesGrandTotal": "Grand Total",
-  "salesPaymentMode": "Payment Mode",
-  "salesPayCash": "Cash",
+  "salesRoundOff": "റൗണ്ട് ഓഫ്",
+  "salesGrandTotal": "ആകെ തുക",
+  "salesPaymentMode": "പേയ്‌മെന്റ് രീതി",
+  "salesPayCash": "പണം",
   "salesPayUpi": "UPI",
-  "salesPayCard": "Card",
-  "salesPayCredit": "Credit",
-  "salesNotesLabel": "Notes (optional)",
-  "salesSaveBtn": "Save (F5)",
-  "salesSaveAndPrintBtn": "Save & Print (F8)",
-  "salesPrintLaterTooltip": "Save invoice and print immediately (F8)",
-  "salesClearBtn": "Clear",
-  "salesClearTitle": "Clear Invoice?",
-  "salesClearConfirm": "Discard the current invoice lines and start over?",
-  "salesClockWarningTitle": "Clock Warning",
-  "salesClockWarningConfirm": "The computer date is earlier than the latest saved invoice. Save anyway?",
-  "salesSavedWithNo": "Saved {number}.",
+  "salesPayCard": "കാർഡ്",
+  "salesPayCredit": "കടം",
+  "salesNotesLabel": "കുറിപ്പുകൾ (ഐച്ഛികം)",
+  "salesSaveBtn": "സേവ് ചെയ്യുക (F5)",
+  "salesSaveAndPrintBtn": "സേവ് & പ്രിന്റ് (F8)",
+  "salesPrintLaterTooltip": "ഇൻവോയ്സ് സേവ് ചെയ്ത് ഉടൻ പ്രിന്റ് ചെയ്യുക (F8)",
+  "salesClearBtn": "മായ്ക്കുക",
+  "salesClearTitle": "ഇൻവോയ്സ് മായ്ക്കണോ?",
+  "salesClearConfirm": "നിലവിലെ ഇൻവോയ്സ് വരികൾ ഉപേക്ഷിച്ച് വീണ്ടും തുടങ്ങണോ?",
+  "salesClockWarningTitle": "സമയ മുന്നറിയിപ്പ്",
+  "salesClockWarningConfirm": "കമ്പ്യൂട്ടർ തീയതി അവസാന സേവ് ചെയ്ത ഇൻവോയ്സിനേക്കാൾ പഴയതാണ്. സേവ് ചെയ്യണോ?",
+  "salesSavedWithNo": "{number} സേവ് ചെയ്തു.",
   "@salesSavedWithNo": {
     "placeholders": {
       "number": {
@@ -321,7 +321,7 @@
       }
     }
   },
-  "salesEditingTitle": "Edit Invoice {number}",
+  "salesEditingTitle": "ഇൻവോയ്സ് തിരുത്തുക {number}",
   "@salesEditingTitle": {
     "placeholders": {
       "number": {
@@ -329,20 +329,20 @@
       }
     }
   },
-  "salesStatusAll": "All",
-  "salesStatusCancelled": "Cancelled",
-  "salesFromDate": "From",
-  "salesToDate": "To",
-  "salesListSearchHint": "Search invoice number or customer...",
-  "salesViewAction": "View",
-  "salesPrintAction": "Print",
-  "salesCancelInvoiceTitle": "Cancel Invoice",
-  "salesCancelReasonLabel": "Cancellation reason",
-  "salesCancelInvoiceConfirm": "Cancel Invoice",
-  "salesCancelledDone": "Invoice cancelled.",
-  "salesDetailTitle": "Invoice Details",
-  "salesNoInvoicesFound": "No invoices found.",
-  "salesListFooterCount": "{count} invoices",
+  "salesStatusAll": "എല്ലാം",
+  "salesStatusCancelled": "റദ്ദാക്കിയവ",
+  "salesFromDate": "മുതൽ",
+  "salesToDate": "വരെ",
+  "salesListSearchHint": "ഇൻവോയ്സ് നമ്പറോ ഉപഭോക്താവോ തിരയുക...",
+  "salesViewAction": "കാണുക",
+  "salesPrintAction": "പ്രിന്റ്",
+  "salesCancelInvoiceTitle": "ഇൻവോയ്സ് റദ്ദാക്കുക",
+  "salesCancelReasonLabel": "റദ്ദാക്കാനുള്ള കാരണം",
+  "salesCancelInvoiceConfirm": "ഇൻവോയ്സ് റദ്ദാക്കുക",
+  "salesCancelledDone": "ഇൻവോയ്സ് റദ്ദാക്കി.",
+  "salesDetailTitle": "ഇൻവോയ്സ് വിവരങ്ങൾ",
+  "salesNoInvoicesFound": "ഇൻവോയ്സുകൾ കണ്ടെത്തിയില്ല.",
+  "salesListFooterCount": "{count} ഇൻവോയ്സുകൾ",
   "@salesListFooterCount": {
     "placeholders": {
       "count": {
@@ -350,7 +350,7 @@
       }
     }
   },
-  "salesListActiveTotal": "Active total: {amount}",
+  "salesListActiveTotal": "സജീവ ആകെ: {amount}",
   "@salesListActiveTotal": {
     "placeholders": {
       "amount": {
@@ -358,8 +358,8 @@
       }
     }
   },
-  "salesListLatest200": "Showing the latest 200",
-  "salesStockLineHint": "Stock: {qty}",
+  "salesListLatest200": "ഏറ്റവും പുതിയ 200 എണ്ണം കാണിക്കുന്നു",
+  "salesStockLineHint": "സ്റ്റോക്ക്: {qty}",
   "@salesStockLineHint": {
     "placeholders": {
       "qty": {
@@ -367,7 +367,7 @@
       }
     }
   },
-  "salesStateBadge": "State: {state}",
+  "salesStateBadge": "സംസ്ഥാനം: {state}",
   "@salesStateBadge": {
     "placeholders": {
       "state": {
@@ -375,9 +375,9 @@
       }
     }
   },
-  "errPartyNotSupplier": "Selected party is not a supplier.",
-  "errSupplierInvoiceRequired": "Supplier invoice number (1 to 30 characters) is required.",
-  "errEditStockSold": "Cannot save: stock of {item} would go below zero.",
+  "errPartyNotSupplier": "തിരഞ്ഞെടുത്ത പാർട്ടി ഒരു വിതരണക്കാരനല്ല.",
+  "errSupplierInvoiceRequired": "വിതരണക്കാരന്റെ ഇൻവോയ്സ് നമ്പർ (1 മുതൽ 30 അക്ഷരങ്ങൾ) ആവശ്യമാണ്.",
+  "errEditStockSold": "സേവ് ചെയ്യാനാകില്ല: {item}-ന്റെ സ്റ്റോക്ക് പൂജ്യത്തിന് താഴെയാകും.",
   "@errEditStockSold": {
     "placeholders": {
       "item": {
