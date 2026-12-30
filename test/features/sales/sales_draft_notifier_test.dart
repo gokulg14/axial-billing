@@ -420,4 +420,23 @@ void main() {
     );
     expect(confirmed.invoiceNo, 'INV/2026-27/0002');
   });
+
+  test(
+    'repeat scans of the same item add 1 unit (1000 milli) per scan',
+    () async {
+      final ProviderContainer container = await setupEnv();
+      final SalesDraftNotifier notifier = container.read(
+        salesDraftProvider.notifier,
+      );
+      await notifier.newInvoice();
+      notifier.addItem(itemA);
+      notifier.addItem(itemA);
+      notifier.addItem(itemA);
+      await pumpEventQueue();
+
+      final SalesDraftState state = container.read(salesDraftProvider);
+      expect(state.lines, hasLength(1));
+      expect(state.lines.single.qtyMilli, 3000);
+    },
+  );
 }

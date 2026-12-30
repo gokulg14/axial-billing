@@ -586,5 +586,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "labelsPrintBtn": "Print labels",
+  "labelsDialogTitle": "Print barcode labels",
+  "labelsCopiesColumn": "Copies",
+  "labelsCopiesEqStock": "Copies = stock",
+  "labelsCopiesAllStock": "Set all copies = stock",
+  "labelsPriceSource": "Price source",
+  "labelsSellingPrice": "Selling price",
+  "labelsMrpPrice": "MRP",
+  "labelsStartPosition": "Start position",
+  "labelsNoBarcodeWarning": "Skipped (no barcode): {items}",
+  "@labelsNoBarcodeWarning": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsSelectAll": "Select all",
+  "itemsAddWithBarcode": "Add item with this barcode"
 }

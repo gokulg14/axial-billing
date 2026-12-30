@@ -57,10 +57,11 @@ Flutter 3.47.9 | Dart 3.13.7 | last updated: 2026-12-20
 - M8 S3 `buildInvoiceA4Pdf` (`invoice_pdf.dart`, `invoice_pdf_sections.dart`, `invoice_pdf_totals.dart`), `PrintService.buildInvoiceA4` & `printInvoice(PrintKind.a4)` with repeating items header, tax summary, amount in words, logo safety, `Page x of y`, diagonal `CANCELLED` watermark, and tests (commit 9add1bb)
 - M8 S4 `buildReceiptPdf` (`receipt_pdf.dart`), `PrintService.buildReceipt` & `printInvoice(PrintKind.receipt)` on `PdfPageFormat.roll80`/`roll57` with 3 mm margins, 2-line items, Code 128 barcode, and tests (commit f61380d)
 - M8 S5 `LabelRequest`/`LabelLayout`/`labelSlots` (`label_models.dart`), `buildLabelSheetPdf` (`label_pdf.dart`), `ItemRepository.findByIds`/`ItemService.getByIds`, `PrintService.buildLabelSheet`/`printLabels`, `errLabelLayoutTooBig`/`errTooManyLabels`/`errNoBarcodeItems`, and tests (commit eae2ac5)
-- M8 S6 `PrintersTab` (`PrintersLabelGridSection`/`PrinterPickerRow`/`PrinterFormatControls`), `LanguageTab` invoice language, `PrintPreviewDialog` (`pdfPreviewBuilderProvider`), `showAppToast` action parameter, `SalesEntryScreen` Save & Print (`F8` + Retry dialog + one-off format override), `SalesListTable`/`InvoiceDetailDialog` Print & Preview menus, `ReportScreen` Print button & `ReportExportService` delegation to `PrintService.buildReportPdf`, and tests
+- M8 S6 `PrintersTab` (`PrintersLabelGridSection`/`PrinterPickerRow`/`PrinterFormatControls`), `LanguageTab` invoice language, `PrintPreviewDialog` (`pdfPreviewBuilderProvider`), `showAppToast` action parameter, `SalesEntryScreen` Save & Print (`F8` + Retry dialog + one-off format override), `SalesListTable`/`InvoiceDetailDialog` Print & Preview menus, `ReportScreen` Print button & `ReportExportService` delegation to `PrintService.buildReportPdf`, and tests (commit a14d15e)
+- M8 S7 `ItemsScreen` & `ItemsTable` selection checkboxes + Admin/Owner `Print labels` button, `LabelPrintDialog` (`label_print_dialog_rows.dart`), `ScanDetector` (`scan_detector.dart`), scanner-hardened `SearchField` (`Tab`/`Enter` without overlay, focus retention), `initialBarcode` on `ItemFormDialog`/`ItemFormFields`, repeat-scan notifier tests, and widget tests
 
 ## Current
-- M8 S6 complete; starting M8 S7 (`LabelPrintDialog` on Items screen, `ScanDetector`, `SearchField` scan flow, `initialBarcode`)
+- M8 S7 complete; starting M8 S8 (polish, role-permission & overflow verification, `PROGRESS.md` update, tag `m8-done`)
 
 ## Facts for later modules
 - `build_runner` 2.17.1 ignores `--delete-conflicting-outputs`; use `dart run build_runner build`.

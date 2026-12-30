@@ -1418,4 +1418,42 @@ class AppLocalizationsMl extends AppLocalizations {
   String printPdfSaved(String file) {
     return 'Saved $file.';
   }
+
+  @override
+  String get labelsPrintBtn => 'Print labels';
+
+  @override
+  String get labelsDialogTitle => 'Print barcode labels';
+
+  @override
+  String get labelsCopiesColumn => 'Copies';
+
+  @override
+  String get labelsCopiesEqStock => 'Copies = stock';
+
+  @override
+  String get labelsCopiesAllStock => 'Set all copies = stock';
+
+  @override
+  String get labelsPriceSource => 'Price source';
+
+  @override
+  String get labelsSellingPrice => 'Selling price';
+
+  @override
+  String get labelsMrpPrice => 'MRP';
+
+  @override
+  String get labelsStartPosition => 'Start position';
+
+  @override
+  String labelsNoBarcodeWarning(String items) {
+    return 'Skipped (no barcode): $items';
+  }
+
+  @override
+  String get itemsSelectAll => 'Select all';
+
+  @override
+  String get itemsAddWithBarcode => 'Add item with this barcode';
 }

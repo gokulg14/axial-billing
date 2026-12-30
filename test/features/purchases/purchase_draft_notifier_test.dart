@@ -503,4 +503,23 @@ void main() {
       expect(confirmedReason, 'Wrong bill');
     },
   );
+
+  test(
+    'repeat scans of the same item add 1 unit (1000 milli) per scan',
+    () async {
+      final ProviderContainer container = await setupEnv();
+      final PurchaseDraftNotifier notifier = container.read(
+        purchaseDraftProvider.notifier,
+      );
+      await notifier.newPurchase();
+      notifier.addItem(itemA);
+      notifier.addItem(itemA);
+      notifier.addItem(itemA);
+      await pumpEventQueue();
+
+      final PurchaseDraftState state = container.read(purchaseDraftProvider);
+      expect(state.lines, hasLength(1));
+      expect(state.lines.single.qtyMilli, 3000);
+    },
+  );
 }

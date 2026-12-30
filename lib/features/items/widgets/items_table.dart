@@ -13,6 +13,9 @@ class ItemsTable extends StatelessWidget {
     required this.items,
     required this.taxRates,
     required this.canEdit,
+    required this.selectedIds,
+    required this.onToggleSelectAll,
+    required this.onToggleRow,
     required this.onEdit,
     required this.onAdjustStock,
     required this.onStockHistory,
@@ -23,6 +26,9 @@ class ItemsTable extends StatelessWidget {
   final List<ItemRow> items;
   final Map<int, TaxRateRow> taxRates;
   final bool canEdit;
+  final Set<int> selectedIds;
+  final ValueChanged<bool> onToggleSelectAll;
+  final void Function(int itemId, bool selected) onToggleRow;
   final ValueChanged<ItemRow> onEdit;
   final ValueChanged<ItemRow> onAdjustStock;
   final ValueChanged<ItemRow> onStockHistory;
@@ -37,6 +43,14 @@ class ItemsTable extends StatelessWidget {
       minimumSize: Size.zero,
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
+    final int visibleSelected = items
+        .where((ItemRow i) => selectedIds.contains(i.id))
+        .length;
+    final bool? selectAllState = items.isEmpty
+        ? false
+        : (visibleSelected == items.length
+              ? true
+              : (visibleSelected == 0 ? false : null));
 
     return SingleChildScrollView(
       scrollDirection: Axis.vertical,
@@ -46,6 +60,17 @@ class ItemsTable extends StatelessWidget {
           columnSpacing: 16,
           horizontalMargin: 12,
           columns: <DataColumn>[
+            if (canEdit)
+              DataColumn(
+                label: Tooltip(
+                  message: l10n.itemsSelectAll,
+                  child: Checkbox(
+                    tristate: true,
+                    value: selectAllState,
+                    onChanged: (bool? v) => onToggleSelectAll(v ?? false),
+                  ),
+                ),
+              ),
             DataColumn(label: Text(l10n.name)),
             DataColumn(label: Text(l10n.itemCode)),
             DataColumn(label: Text(l10n.barcode)),
@@ -73,6 +98,13 @@ class ItemsTable extends StatelessWidget {
                     )
                   : null,
               cells: <DataCell>[
+                if (canEdit)
+                  DataCell(
+                    Checkbox(
+                      value: selectedIds.contains(item.id),
+                      onChanged: (bool? v) => onToggleRow(item.id, v ?? false),
+                    ),
+                  ),
                 DataCell(
                   Row(
                     mainAxisSize: MainAxisSize.min,

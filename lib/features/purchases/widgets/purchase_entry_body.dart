@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/errors/app_messages.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/session/permission.dart';
+import '../../../core/session/role.dart';
+import '../../../core/session/session_provider.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/qty.dart';
 import '../../../data/database.dart';
@@ -14,6 +17,7 @@ import '../../../widgets/app_toast.dart';
 import '../../../widgets/invoice_lines_grid.dart';
 import '../../../widgets/invoice_totals_panel.dart';
 import '../../../widgets/search_field.dart';
+import '../../items/widgets/item_form_dialog.dart';
 import '../providers/purchase_draft_notifier.dart';
 import '../providers/purchase_providers.dart';
 
@@ -89,8 +93,28 @@ class PurchaseEntryWorkspace extends ConsumerWidget {
                 search: (String q) => ref.read(itemServiceProvider).search(q),
                 exactMatch: (String q) =>
                     ref.read(itemServiceProvider).findByBarcode(q),
-                onNotFound: () {
-                  showAppToast(context, l10n.errBarcodeNotFound, isError: true);
+                onBarcodeNotFound: (String code) {
+                  final Role role =
+                      ref.read(sessionProvider)?.role ?? Role.user;
+                  final bool canAddItem = role.can(Permission.editItems);
+                  showAppToast(
+                    context,
+                    l10n.errBarcodeNotFound,
+                    isError: true,
+                    actionLabel: canAddItem ? l10n.itemsAddWithBarcode : null,
+                    onAction: canAddItem
+                        ? () async {
+                            await showItemFormDialog(
+                              context,
+                              ref,
+                              initialBarcode: code,
+                            );
+                            if (context.mounted) {
+                              onRefocusSearch();
+                            }
+                          }
+                        : null,
+                  );
                   onRefocusSearch();
                 },
                 itemBuilder: (BuildContext context, ItemRow item) {

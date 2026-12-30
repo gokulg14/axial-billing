@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Reusable keyboard-driven search input with dropdown overlay, exact-match Enter
-/// priority, arrow-key navigation, and automatic clear-and-refocus after pick.
+import '../core/utils/scan_detector.dart';
+
+/// Reusable keyboard-driven and scanner-hardened search input with dropdown
+/// overlay, exact-match priority, arrow-key navigation, and autofocus retention.
 class SearchField<T> extends StatefulWidget {
   const SearchField({
     required this.search,
@@ -10,6 +12,8 @@ class SearchField<T> extends StatefulWidget {
     required this.onSelected,
     this.exactMatch,
     this.onNotFound,
+    this.onBarcodeNotFound,
+    this.clock,
     this.hint,
     this.autofocus = false,
     super.key,
@@ -20,6 +24,8 @@ class SearchField<T> extends StatefulWidget {
   final ValueChanged<T> onSelected;
   final Future<T?> Function(String query)? exactMatch;
   final VoidCallback? onNotFound;
+  final ValueChanged<String>? onBarcodeNotFound;
+  final DateTime Function()? clock;
   final String? hint;
   final bool autofocus;
 
@@ -32,6 +38,7 @@ class SearchFieldState<T> extends State<SearchField<T>> {
   final TextEditingController _controller = TextEditingController();
   final LayerLink _layerLink = LayerLink();
   late final FocusNode _focusNode;
+  late final ScanDetector _scanDetector;
 
   OverlayEntry? _overlayEntry;
   List<T> _results = <T>[];
@@ -42,6 +49,7 @@ class SearchFieldState<T> extends State<SearchField<T>> {
   @override
   void initState() {
     super.initState();
+    _scanDetector = ScanDetector(clock: widget.clock);
     _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
     _focusNode.addListener(_onFocusChanged);
   }
@@ -68,35 +76,42 @@ class SearchFieldState<T> extends State<SearchField<T>> {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
       return KeyEventResult.ignored;
     }
-    if (event.logicalKey == LogicalKeyboardKey.escape) {
-      if (_overlayEntry != null || _results.isNotEmpty) {
-        _clearOverlayResults();
-        return KeyEventResult.handled;
-      }
-      return KeyEventResult.ignored;
+    final LogicalKeyboardKey key = event.logicalKey;
+    if (key == LogicalKeyboardKey.escape &&
+        (_overlayEntry != null || _results.isNotEmpty)) {
+      _clearOverlayResults();
+      return KeyEventResult.handled;
     }
-    if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
-      if (_results.isNotEmpty) {
-        _highlightedIndex = (_highlightedIndex + 1) % _results.length;
-        _overlayEntry?.markNeedsBuild();
-        return KeyEventResult.handled;
-      }
+    if (key == LogicalKeyboardKey.tab &&
+        event is KeyDownEvent &&
+        _scanDetector.isScan(_controller.text)) {
+      _handleSubmitted(_controller.text);
+      return KeyEventResult.handled;
     }
-    if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-      if (_results.isNotEmpty) {
-        _highlightedIndex =
-            (_highlightedIndex - 1 + _results.length) % _results.length;
-        _overlayEntry?.markNeedsBuild();
-        return KeyEventResult.handled;
-      }
+    if (key == LogicalKeyboardKey.arrowDown && _results.isNotEmpty) {
+      _highlightedIndex = (_highlightedIndex + 1) % _results.length;
+      _overlayEntry?.markNeedsBuild();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.arrowUp && _results.isNotEmpty) {
+      _highlightedIndex =
+          (_highlightedIndex - 1 + _results.length) % _results.length;
+      _overlayEntry?.markNeedsBuild();
+      return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
   }
 
   Future<void> _onQueryChanged(String text) async {
-    final String query = text.trim();
+    _scanDetector.onChanged(text);
+    final String query = ScanDetector.cleanBarcode(text);
     final int gen = ++_searchGeneration;
     if (query.isEmpty) {
+      _scanDetector.reset();
+      _clearOverlayResults();
+      return;
+    }
+    if (_scanDetector.isScan(text)) {
       _clearOverlayResults();
       return;
     }
@@ -117,10 +132,11 @@ class SearchFieldState<T> extends State<SearchField<T>> {
     if (_submitting) {
       return;
     }
-    final String query = raw.trim();
+    final String query = ScanDetector.cleanBarcode(raw);
     if (query.isEmpty) {
       return;
     }
+    final bool scanned = _scanDetector.isScan(raw);
     _submitting = true;
     try {
       final Future<T?> Function(String)? exactFn = widget.exactMatch;
@@ -133,6 +149,11 @@ class SearchFieldState<T> extends State<SearchField<T>> {
           _selectItem(exact);
           return;
         }
+      }
+
+      if (scanned) {
+        _resetInputAfterNotFound(query);
+        return;
       }
 
       if (_results.isNotEmpty) {
@@ -148,13 +169,33 @@ class SearchFieldState<T> extends State<SearchField<T>> {
       if (fresh.isNotEmpty) {
         _selectItem(fresh.first);
       } else {
-        widget.onNotFound?.call();
+        _notifyNotFound(query);
       }
     } finally {
       _submitting = false;
+      _scanDetector.reset();
       if (mounted && !_focusNode.hasFocus) {
         _focusNode.requestFocus();
       }
+    }
+  }
+
+  void _resetInputAfterNotFound(String query) {
+    _searchGeneration++;
+    _controller.clear();
+    _clearOverlayResults();
+    _scanDetector.reset();
+    _notifyNotFound(query);
+    if (mounted) {
+      _focusNode.requestFocus();
+    }
+  }
+
+  void _notifyNotFound(String query) {
+    if (widget.onBarcodeNotFound != null) {
+      widget.onBarcodeNotFound!(query);
+    } else {
+      widget.onNotFound?.call();
     }
   }
 
@@ -162,6 +203,7 @@ class SearchFieldState<T> extends State<SearchField<T>> {
     _searchGeneration++;
     _controller.clear();
     _clearOverlayResults();
+    _scanDetector.reset();
     widget.onSelected(item);
     if (mounted) {
       _focusNode.requestFocus();

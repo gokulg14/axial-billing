@@ -448,4 +448,46 @@ void main() {
       expect(find.text('Saved INV/2026-27/0002.'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'Barcode not found shows Add item with this barcode action for Admin/Owner (filling ItemFormDialog) and hides it for User',
+    (WidgetTester tester) async {
+      // User does NOT get Add item action.
+      await pumpSalesNew(tester, actor: staffUser);
+      final Finder itemSearchUser = find.descendant(
+        of: find.byType(SearchField<ItemRow>),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(itemSearchUser, 'NOPE999');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Barcode not found.'), findsOneWidget);
+      expect(find.text('Add item with this barcode'), findsNothing);
+
+      // Admin DOES get the action and opening it fills initialBarcode.
+      await pumpSalesNew(tester, actor: adminUser);
+      final Finder itemSearchAdmin = find.descendant(
+        of: find.byType(SearchField<ItemRow>),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(itemSearchAdmin, 'SCAN8877');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Barcode not found.'), findsOneWidget);
+      expect(find.text('Add item with this barcode'), findsOneWidget);
+
+      await tester.tap(find.text('Add item with this barcode'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add Item'), findsOneWidget);
+      expect(
+        tester
+            .widget<TextField>(
+              find.widgetWithText(TextField, 'Barcode (leave blank for AX...)'),
+            )
+            .controller
+            ?.text,
+        'SCAN8877',
+      );
+    },
+  );
 }

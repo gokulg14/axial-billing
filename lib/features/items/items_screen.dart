@@ -11,6 +11,7 @@ import '../../core/session/session_provider.dart';
 import '../../data/database.dart';
 import '../../services/item_service.dart';
 import '../../services/tax_rate_service.dart';
+import '../printing/label_print_dialog.dart';
 import 'widgets/adjust_stock_dialog.dart';
 import 'widgets/item_form_dialog.dart';
 import 'widgets/items_table.dart';
@@ -34,6 +35,7 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
   String? _errorText;
   List<ItemRow> _items = <ItemRow>[];
   Map<int, TaxRateRow> _taxRates = const <int, TaxRateRow>{};
+  final Set<int> _selectedIds = <int>{};
 
   @override
   void initState() {
@@ -87,6 +89,8 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
           for (final TaxRateRow r in rates) r.id: r,
         };
         _items = items;
+        final Set<int> visibleIds = items.map((ItemRow i) => i.id).toSet();
+        _selectedIds.removeWhere((int id) => !visibleIds.contains(id));
       });
     } on AppException catch (e) {
       if (mounted) {
@@ -134,6 +138,14 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
         SnackBar(content: Text(AppLocalizations.of(context).infoSaved)),
       );
     await _load();
+  }
+
+  Future<void> _onPrintLabels() async {
+    final List<ItemRow> selected = _items
+        .where((ItemRow i) => _selectedIds.contains(i.id))
+        .toList();
+    if (selected.isEmpty) return;
+    await LabelPrintDialog.show(context, items: selected);
   }
 
   Future<void> _onToggleActive(ItemRow item) async {
@@ -205,7 +217,13 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                         },
                 ),
                 if (canEdit) ...<Widget>[
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 12),
+                  OutlinedButton.icon(
+                    onPressed: _selectedIds.isNotEmpty ? _onPrintLabels : null,
+                    icon: const Icon(Icons.qr_code_2_outlined, size: 18),
+                    label: Text(l10n.labelsPrintBtn),
+                  ),
+                  const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: () => _onAddOrEdit(),
                     icon: const Icon(Icons.add, size: 18),
@@ -231,6 +249,27 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                       items: _items,
                       taxRates: _taxRates,
                       canEdit: canEdit,
+                      selectedIds: _selectedIds,
+                      onToggleSelectAll: (bool selected) {
+                        setState(() {
+                          if (selected) {
+                            _selectedIds.addAll(
+                              _items.map((ItemRow i) => i.id),
+                            );
+                          } else {
+                            _selectedIds.clear();
+                          }
+                        });
+                      },
+                      onToggleRow: (int itemId, bool selected) {
+                        setState(() {
+                          if (selected) {
+                            _selectedIds.add(itemId);
+                          } else {
+                            _selectedIds.remove(itemId);
+                          }
+                        });
+                      },
                       onEdit: (ItemRow item) => _onAddOrEdit(existing: item),
                       onAdjustStock: _onAdjustStock,
                       onStockHistory: (ItemRow item) =>

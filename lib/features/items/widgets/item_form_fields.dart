@@ -37,11 +37,13 @@ class ItemFormFields extends StatelessWidget {
     required this.onMrpChanged,
     required this.onOpeningChanged,
     required this.onReorderChanged,
+    this.initialBarcode,
     super.key,
   });
 
   final bool isEdit;
   final bool saving;
+  final String? initialBarcode;
   final TextEditingController nameController;
   final TextEditingController codeController;
   final TextEditingController barcodeController;

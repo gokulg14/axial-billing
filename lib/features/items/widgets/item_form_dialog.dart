@@ -18,20 +18,29 @@ Future<bool> showItemFormDialog(
   BuildContext context,
   WidgetRef ref, {
   ItemRow? existing,
+  String? initialBarcode,
 }) async {
   final bool? changed = await showDialog<bool>(
     context: context,
-    builder: (BuildContext dialogContext) =>
-        _ItemFormDialog(ref: ref, existing: existing),
+    builder: (BuildContext dialogContext) => _ItemFormDialog(
+      ref: ref,
+      existing: existing,
+      initialBarcode: initialBarcode,
+    ),
   );
   return changed ?? false;
 }
 
 class _ItemFormDialog extends StatefulWidget {
-  const _ItemFormDialog({required this.ref, this.existing});
+  const _ItemFormDialog({
+    required this.ref,
+    this.existing,
+    this.initialBarcode,
+  });
 
   final WidgetRef ref;
   final ItemRow? existing;
+  final String? initialBarcode;
 
   @override
   State<_ItemFormDialog> createState() => _ItemFormDialogState();
@@ -82,6 +91,8 @@ class _ItemFormDialogState extends State<_ItemFormDialog> {
       _sellingPrice = item.sellingPrice;
       _mrp = item.mrp;
       _reorderMilli = item.reorderLevelMilli;
+    } else if (widget.initialBarcode != null) {
+      _barcodeController.text = widget.initialBarcode!;
     }
     Future<void>.microtask(_loadTaxRates);
   }
@@ -222,6 +233,7 @@ class _ItemFormDialogState extends State<_ItemFormDialog> {
           child: ItemFormFields(
             isEdit: _isEdit,
             saving: _saving,
+            initialBarcode: widget.initialBarcode,
             nameController: _nameController,
             codeController: _codeController,
             barcodeController: _barcodeController,

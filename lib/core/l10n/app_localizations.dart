@@ -2719,6 +2719,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved {file}.'**
   String printPdfSaved(String file);
+
+  /// No description provided for @labelsPrintBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Print labels'**
+  String get labelsPrintBtn;
+
+  /// No description provided for @labelsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print barcode labels'**
+  String get labelsDialogTitle;
+
+  /// No description provided for @labelsCopiesColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies'**
+  String get labelsCopiesColumn;
+
+  /// No description provided for @labelsCopiesEqStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies = stock'**
+  String get labelsCopiesEqStock;
+
+  /// No description provided for @labelsCopiesAllStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set all copies = stock'**
+  String get labelsCopiesAllStock;
+
+  /// No description provided for @labelsPriceSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Price source'**
+  String get labelsPriceSource;
+
+  /// No description provided for @labelsSellingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling price'**
+  String get labelsSellingPrice;
+
+  /// No description provided for @labelsMrpPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'MRP'**
+  String get labelsMrpPrice;
+
+  /// No description provided for @labelsStartPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Start position'**
+  String get labelsStartPosition;
+
+  /// No description provided for @labelsNoBarcodeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped (no barcode): {items}'**
+  String labelsNoBarcodeWarning(String items);
+
+  /// No description provided for @itemsSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get itemsSelectAll;
+
+  /// No description provided for @itemsAddWithBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item with this barcode'**
+  String get itemsAddWithBarcode;
 }
 
 class _AppLocalizationsDelegate
