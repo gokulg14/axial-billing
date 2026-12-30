@@ -477,15 +477,15 @@
   "reportsColTotalQty": "ആകെ അളവ്",
   "reportsColTaxRate": "നികുതി നിരക്ക്",
   "reportsColTotalTax": "ആകെ നികുതി",
-  "reportsRangeToday": "Today",
-  "reportsRangeThisMonth": "This month",
-  "reportsRangeLastMonth": "Last month",
-  "reportsRangeThisFy": "This financial year",
-  "reportsRangeCustom": "Custom",
-  "reportsShowBtn": "Show",
-  "reportsExportPdf": "Export PDF",
-  "reportsExportCsv": "Export CSV",
-  "reportsExportSuccess": "Exported {file}.",
+  "reportsRangeToday": "ഇന്ന്",
+  "reportsRangeThisMonth": "ഈ മാസം",
+  "reportsRangeLastMonth": "കഴിഞ്ഞ മാസം",
+  "reportsRangeThisFy": "ഈ സാമ്പത്തിക വർഷം",
+  "reportsRangeCustom": "ഇഷ്ടമുള്ള തീയതി",
+  "reportsShowBtn": "കാണിക്കുക",
+  "reportsExportPdf": "PDF എക്സ്പോർട്ട്",
+  "reportsExportCsv": "CSV എക്സ്പോർട്ട്",
+  "reportsExportSuccess": "{file} എക്സ്പോർട്ട് ചെയ്തു.",
   "@reportsExportSuccess": {
     "placeholders": {
       "file": {
@@ -493,16 +493,16 @@
       }
     }
   },
-  "reportsEmptyState": "No records found for this date range.",
-  "reportsOpenBtn": "Open",
-  "dashboardTitle": "Dashboard",
-  "dashboardTodaySales": "Today sales",
-  "dashboardMonthSales": "Month sales",
-  "dashboardMonthPurchases": "Month purchases",
-  "dashboardGrossProfit": "Gross profit (month)",
-  "dashboardMargin": "Margin %",
-  "dashboardLowStockCount": "Low stock items",
-  "dashboardInvoicesCount": "{count} invoices",
+  "reportsEmptyState": "ഈ തീയതികളിൽ വിവരങ്ങളില്ല.",
+  "reportsOpenBtn": "തുറക്കുക",
+  "dashboardTitle": "ഡാഷ്ബോർഡ്",
+  "dashboardTodaySales": "ഇന്നത്തെ വിൽപ്പന",
+  "dashboardMonthSales": "ഈ മാസത്തെ വിൽപ്പന",
+  "dashboardMonthPurchases": "ഈ മാസത്തെ വാങ്ങൽ",
+  "dashboardGrossProfit": "മൊത്ത ലാഭം (മാസം)",
+  "dashboardMargin": "ലാഭ ശതമാനം %",
+  "dashboardLowStockCount": "സ്റ്റോക്ക് കുറഞ്ഞ ഇനങ്ങൾ",
+  "dashboardInvoicesCount": "{count} ഇൻവോയ്സുകൾ",
   "@dashboardInvoicesCount": {
     "placeholders": {
       "count": {
@@ -510,20 +510,20 @@
       }
     }
   },
-  "dashboardLast7Days": "Last 7 days sales",
-  "dashboardTopItems": "Top 5 items (this month)",
-  "dashboardLowStockList": "Low stock",
-  "dashboardOpenItems": "Open Items",
-  "dashboardRefresh": "Refresh",
-  "dashboardNoSalesYet": "No sales recorded this month.",
-  "dashboardAllStockOk": "All active items are above reorder level.",
-  "errTooManyRowsForPdf": "Too many rows for a PDF. Use CSV or choose a shorter date range.",
-  "errInvalidLabelSetting": "Label layout values are outside the allowed range.",
-  "errLabelLayoutTooBig": "Label grid does not fit on an A4 page.",
-  "errTooManyLabels": "Too many labels requested (maximum 5,000 per sheet print).",
-  "errNoBarcodeItems": "None of the selected items have a barcode.",
-  "printAskEveryTime": "Ask every time (print dialog)",
-  "printPrinterNotFoundOption": "{name} (not found)",
+  "dashboardLast7Days": "കഴിഞ്ഞ 7 ദിവസത്തെ വിൽപ്പന",
+  "dashboardTopItems": "മികച്ച 5 ഇനങ്ങൾ (ഈ മാസം)",
+  "dashboardLowStockList": "കുറഞ്ഞ സ്റ്റോക്ക്",
+  "dashboardOpenItems": "ഇനങ്ങൾ തുറക്കുക",
+  "dashboardRefresh": "പുതുക്കുക",
+  "dashboardNoSalesYet": "ഈ മാസം വിൽപ്പന രേഖപ്പെടുത്തിയിട്ടില്ല.",
+  "dashboardAllStockOk": "എല്ലാ സജീവ ഇനങ്ങൾക്കും ആവശ്യമായ സ്റ്റോക്ക് ഉണ്ട്.",
+  "errTooManyRowsForPdf": "PDF-ന് വരികൾ കൂടുതലാണ്. CSV ഉപയോഗിക്കുക അല്ലെങ്കിൽ കുറഞ്ഞ തീയതി തിരഞ്ഞെടുക്കുക.",
+  "errInvalidLabelSetting": "ലേബൽ അളവുകൾ അനുവദനീയമായ പരിധിക്ക് പുറത്താണ്.",
+  "errLabelLayoutTooBig": "ലേബൽ ഗ്രിഡ് A4 പേജിൽ ഒതുങ്ങുന്നില്ല.",
+  "errTooManyLabels": "ലേബലുകൾ കൂടുതലാണ് (ഒരിക്കൽ പരമാവധി 5,000).",
+  "errNoBarcodeItems": "തിരഞ്ഞെടുത്ത ഇനങ്ങളിലൊന്നിനും barcode ഇല്ല.",
+  "printAskEveryTime": "ഓരോ തവണയും ചോദിക്കുക (പ്രിന്റ് ഡയലോഗ്)",
+  "printPrinterNotFoundOption": "{name} (കണ്ടെത്തിയില്ല)",
   "@printPrinterNotFoundOption": {
     "placeholders": {
       "name": {
@@ -531,32 +531,32 @@
       }
     }
   },
-  "printRefreshPrinters": "Refresh printers",
-  "printTestPrint": "Test print",
-  "printTestSuccess": "Test print sent.",
-  "printReceiptWidth": "Receipt width",
+  "printRefreshPrinters": "പ്രിന്ററുകൾ പുതുക്കുക",
+  "printTestPrint": "ടെസ്റ്റ് പ്രിന്റ്",
+  "printTestSuccess": "ടെസ്റ്റ് പ്രിന്റ് അയച്ചു.",
+  "printReceiptWidth": "രസീത് വീതി",
   "printReceipt58": "58 mm",
   "printReceipt80": "80 mm",
-  "printAfterSaveType": "Save & Print default format",
-  "printFormatA4": "A4 invoice",
-  "printFormatReceipt": "Receipt",
-  "printLabelGridTitle": "Barcode label sheet (A4)",
-  "printLabelColumns": "Columns",
-  "printLabelRows": "Rows",
-  "printLabelWidthMm": "Label width (mm)",
-  "printLabelHeightMm": "Label height (mm)",
-  "printLabelMarginTopMm": "Top margin (mm)",
-  "printLabelMarginLeftMm": "Left margin (mm)",
-  "printLabelGapXMm": "Horizontal gap (mm)",
-  "printLabelGapYMm": "Vertical gap (mm)",
-  "printResetLabelDefaults": "Reset to defaults",
-  "printInvoiceLanguage": "Invoice & receipt language",
-  "printInvoiceLanguageDesc": "Language printed on A4 tax invoices and thermal receipts.",
-  "printPreviewBtn": "Preview",
-  "printPrintBtn": "Print",
-  "printSaveAsPdfBtn": "Save as PDF",
-  "printUseDialogInstead": "Use print dialog",
-  "printUseDialogPrompt": "Printer {name} was not found. Use the Windows print dialog instead?",
+  "printAfterSaveType": "സേവ് & പ്രിന്റ് രീതി",
+  "printFormatA4": "A4 ഇൻവോയ്സ്",
+  "printFormatReceipt": "രസീത്",
+  "printLabelGridTitle": "barcode ലേബൽ ഷീറ്റ് (A4)",
+  "printLabelColumns": "നിരകൾ",
+  "printLabelRows": "വരികൾ",
+  "printLabelWidthMm": "ലേബൽ വീതി (mm)",
+  "printLabelHeightMm": "ലേബൽ ഉയരം (mm)",
+  "printLabelMarginTopMm": "മുകൾ മാർജിൻ (mm)",
+  "printLabelMarginLeftMm": "ഇടത് മാർജിൻ (mm)",
+  "printLabelGapXMm": "തിരശ്ചീന വിടവ് (mm)",
+  "printLabelGapYMm": "ലംബ വിടവ് (mm)",
+  "printResetLabelDefaults": "ഡിഫോൾട്ടിലേക്ക് മാറ്റുക",
+  "printInvoiceLanguage": "ഇൻവോയ്സ് & രസീത് ഭാഷ",
+  "printInvoiceLanguageDesc": "A4 ഇൻവോയ്സിലും തെർമൽ രസീതിലും പ്രിന്റ് ചെയ്യുന്ന ഭാഷ.",
+  "printPreviewBtn": "പ്രിവ്യൂ",
+  "printPrintBtn": "പ്രിന്റ്",
+  "printSaveAsPdfBtn": "PDF ആയി സേവ് ചെയ്യുക",
+  "printUseDialogInstead": "പ്രിന്റ് ഡയലോഗ് ഉപയോഗിക്കുക",
+  "printUseDialogPrompt": "{name} പ്രിന്റർ കണ്ടെത്തിയില്ല. Windows പ്രിന്റ് ഡയലോഗ് ഉപയോഗിക്കണോ?",
   "@printUseDialogPrompt": {
     "placeholders": {
       "name": {
@@ -564,8 +564,8 @@
       }
     }
   },
-  "printSavedButPrintFailedTitle": "Printing failed",
-  "printSavedButPrintFailedBody": "Invoice {invoiceNo} was saved. Printing failed: {reason}",
+  "printSavedButPrintFailedTitle": "പ്രിന്റിംഗ് പരാജയപ്പെട്ടു",
+  "printSavedButPrintFailedBody": "ഇൻവോയ്സ് {invoiceNo} സേവ് ചെയ്തു. പ്രിന്റിംഗ് പരാജയപ്പെട്ടു: {reason}",
   "@printSavedButPrintFailedBody": {
     "placeholders": {
       "invoiceNo": {
@@ -576,9 +576,9 @@
       }
     }
   },
-  "printRetry": "Retry",
-  "printSent": "Sent to printer.",
-  "printPdfSaved": "Saved {file}.",
+  "printRetry": "വീണ്ടും ശ്രമിക്കുക",
+  "printSent": "പ്രിന്ററിലേക്ക് അയച്ചു.",
+  "printPdfSaved": "{file} സേവ് ചെയ്തു.",
   "@printPdfSaved": {
     "placeholders": {
       "file": {
@@ -586,16 +586,16 @@
       }
     }
   },
-  "labelsPrintBtn": "Print labels",
-  "labelsDialogTitle": "Print barcode labels",
-  "labelsCopiesColumn": "Copies",
-  "labelsCopiesEqStock": "Copies = stock",
-  "labelsCopiesAllStock": "Set all copies = stock",
-  "labelsPriceSource": "Price source",
-  "labelsSellingPrice": "Selling price",
+  "labelsPrintBtn": "ലേബലുകൾ പ്രിന്റ് ചെയ്യുക",
+  "labelsDialogTitle": "barcode ലേബലുകൾ പ്രിന്റ് ചെയ്യുക",
+  "labelsCopiesColumn": "പകർപ്പുകൾ",
+  "labelsCopiesEqStock": "പകർപ്പുകൾ = സ്റ്റോക്ക്",
+  "labelsCopiesAllStock": "എല്ലാ പകർപ്പുകളും = സ്റ്റോക്ക്",
+  "labelsPriceSource": "വില സ്രോതസ്സ്",
+  "labelsSellingPrice": "വിൽപ്പന വില",
   "labelsMrpPrice": "MRP",
-  "labelsStartPosition": "Start position",
-  "labelsNoBarcodeWarning": "Skipped (no barcode): {items}",
+  "labelsStartPosition": "ആരംഭ സ്ഥാനം",
+  "labelsNoBarcodeWarning": "ഒഴിവാക്കി (barcode ഇല്ല): {items}",
   "@labelsNoBarcodeWarning": {
     "placeholders": {
       "items": {
@@ -603,7 +603,7 @@
       }
     }
   },
-  "itemsSelectAll": "Select all",
+  "itemsSelectAll": "എല്ലാം തിരഞ്ഞെടുക്കുക",
   "itemsAddWithBarcode": "Add item with this barcode",
   "errPrinterOffline": "Printer {name} is offline or not ready.",
   "@errPrinterOffline": {

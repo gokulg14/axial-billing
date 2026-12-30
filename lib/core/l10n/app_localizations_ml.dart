@@ -1217,124 +1217,124 @@ class AppLocalizationsMl extends AppLocalizations {
   String get reportsColTotalTax => 'ആകെ നികുതി';
 
   @override
-  String get reportsRangeToday => 'Today';
+  String get reportsRangeToday => 'ഇന്ന്';
 
   @override
-  String get reportsRangeThisMonth => 'This month';
+  String get reportsRangeThisMonth => 'ഈ മാസം';
 
   @override
-  String get reportsRangeLastMonth => 'Last month';
+  String get reportsRangeLastMonth => 'കഴിഞ്ഞ മാസം';
 
   @override
-  String get reportsRangeThisFy => 'This financial year';
+  String get reportsRangeThisFy => 'ഈ സാമ്പത്തിക വർഷം';
 
   @override
-  String get reportsRangeCustom => 'Custom';
+  String get reportsRangeCustom => 'ഇഷ്ടമുള്ള തീയതി';
 
   @override
-  String get reportsShowBtn => 'Show';
+  String get reportsShowBtn => 'കാണിക്കുക';
 
   @override
-  String get reportsExportPdf => 'Export PDF';
+  String get reportsExportPdf => 'PDF എക്സ്പോർട്ട്';
 
   @override
-  String get reportsExportCsv => 'Export CSV';
+  String get reportsExportCsv => 'CSV എക്സ്പോർട്ട്';
 
   @override
   String reportsExportSuccess(String file) {
-    return 'Exported $file.';
+    return '$file എക്സ്പോർട്ട് ചെയ്തു.';
   }
 
   @override
-  String get reportsEmptyState => 'No records found for this date range.';
+  String get reportsEmptyState => 'ഈ തീയതികളിൽ വിവരങ്ങളില്ല.';
 
   @override
-  String get reportsOpenBtn => 'Open';
+  String get reportsOpenBtn => 'തുറക്കുക';
 
   @override
-  String get dashboardTitle => 'Dashboard';
+  String get dashboardTitle => 'ഡാഷ്ബോർഡ്';
 
   @override
-  String get dashboardTodaySales => 'Today sales';
+  String get dashboardTodaySales => 'ഇന്നത്തെ വിൽപ്പന';
 
   @override
-  String get dashboardMonthSales => 'Month sales';
+  String get dashboardMonthSales => 'ഈ മാസത്തെ വിൽപ്പന';
 
   @override
-  String get dashboardMonthPurchases => 'Month purchases';
+  String get dashboardMonthPurchases => 'ഈ മാസത്തെ വാങ്ങൽ';
 
   @override
-  String get dashboardGrossProfit => 'Gross profit (month)';
+  String get dashboardGrossProfit => 'മൊത്ത ലാഭം (മാസം)';
 
   @override
-  String get dashboardMargin => 'Margin %';
+  String get dashboardMargin => 'ലാഭ ശതമാനം %';
 
   @override
-  String get dashboardLowStockCount => 'Low stock items';
+  String get dashboardLowStockCount => 'സ്റ്റോക്ക് കുറഞ്ഞ ഇനങ്ങൾ';
 
   @override
   String dashboardInvoicesCount(String count) {
-    return '$count invoices';
+    return '$count ഇൻവോയ്സുകൾ';
   }
 
   @override
-  String get dashboardLast7Days => 'Last 7 days sales';
+  String get dashboardLast7Days => 'കഴിഞ്ഞ 7 ദിവസത്തെ വിൽപ്പന';
 
   @override
-  String get dashboardTopItems => 'Top 5 items (this month)';
+  String get dashboardTopItems => 'മികച്ച 5 ഇനങ്ങൾ (ഈ മാസം)';
 
   @override
-  String get dashboardLowStockList => 'Low stock';
+  String get dashboardLowStockList => 'കുറഞ്ഞ സ്റ്റോക്ക്';
 
   @override
-  String get dashboardOpenItems => 'Open Items';
+  String get dashboardOpenItems => 'ഇനങ്ങൾ തുറക്കുക';
 
   @override
-  String get dashboardRefresh => 'Refresh';
+  String get dashboardRefresh => 'പുതുക്കുക';
 
   @override
-  String get dashboardNoSalesYet => 'No sales recorded this month.';
+  String get dashboardNoSalesYet => 'ഈ മാസം വിൽപ്പന രേഖപ്പെടുത്തിയിട്ടില്ല.';
 
   @override
-  String get dashboardAllStockOk => 'All active items are above reorder level.';
+  String get dashboardAllStockOk =>
+      'എല്ലാ സജീവ ഇനങ്ങൾക്കും ആവശ്യമായ സ്റ്റോക്ക് ഉണ്ട്.';
 
   @override
   String get errTooManyRowsForPdf =>
-      'Too many rows for a PDF. Use CSV or choose a shorter date range.';
+      'PDF-ന് വരികൾ കൂടുതലാണ്. CSV ഉപയോഗിക്കുക അല്ലെങ്കിൽ കുറഞ്ഞ തീയതി തിരഞ്ഞെടുക്കുക.';
 
   @override
   String get errInvalidLabelSetting =>
-      'Label layout values are outside the allowed range.';
+      'ലേബൽ അളവുകൾ അനുവദനീയമായ പരിധിക്ക് പുറത്താണ്.';
 
   @override
-  String get errLabelLayoutTooBig => 'Label grid does not fit on an A4 page.';
+  String get errLabelLayoutTooBig => 'ലേബൽ ഗ്രിഡ് A4 പേജിൽ ഒതുങ്ങുന്നില്ല.';
 
   @override
-  String get errTooManyLabels =>
-      'Too many labels requested (maximum 5,000 per sheet print).';
+  String get errTooManyLabels => 'ലേബലുകൾ കൂടുതലാണ് (ഒരിക്കൽ പരമാവധി 5,000).';
 
   @override
-  String get errNoBarcodeItems => 'None of the selected items have a barcode.';
+  String get errNoBarcodeItems => 'തിരഞ്ഞെടുത്ത ഇനങ്ങളിലൊന്നിനും barcode ഇല്ല.';
 
   @override
-  String get printAskEveryTime => 'Ask every time (print dialog)';
+  String get printAskEveryTime => 'ഓരോ തവണയും ചോദിക്കുക (പ്രിന്റ് ഡയലോഗ്)';
 
   @override
   String printPrinterNotFoundOption(String name) {
-    return '$name (not found)';
+    return '$name (കണ്ടെത്തിയില്ല)';
   }
 
   @override
-  String get printRefreshPrinters => 'Refresh printers';
+  String get printRefreshPrinters => 'പ്രിന്ററുകൾ പുതുക്കുക';
 
   @override
-  String get printTestPrint => 'Test print';
+  String get printTestPrint => 'ടെസ്റ്റ് പ്രിന്റ്';
 
   @override
-  String get printTestSuccess => 'Test print sent.';
+  String get printTestSuccess => 'ടെസ്റ്റ് പ്രിന്റ് അയച്ചു.';
 
   @override
-  String get printReceiptWidth => 'Receipt width';
+  String get printReceiptWidth => 'രസീത് വീതി';
 
   @override
   String get printReceipt58 => '58 mm';
@@ -1343,121 +1343,121 @@ class AppLocalizationsMl extends AppLocalizations {
   String get printReceipt80 => '80 mm';
 
   @override
-  String get printAfterSaveType => 'Save & Print default format';
+  String get printAfterSaveType => 'സേവ് & പ്രിന്റ് രീതി';
 
   @override
-  String get printFormatA4 => 'A4 invoice';
+  String get printFormatA4 => 'A4 ഇൻവോയ്സ്';
 
   @override
-  String get printFormatReceipt => 'Receipt';
+  String get printFormatReceipt => 'രസീത്';
 
   @override
-  String get printLabelGridTitle => 'Barcode label sheet (A4)';
+  String get printLabelGridTitle => 'barcode ലേബൽ ഷീറ്റ് (A4)';
 
   @override
-  String get printLabelColumns => 'Columns';
+  String get printLabelColumns => 'നിരകൾ';
 
   @override
-  String get printLabelRows => 'Rows';
+  String get printLabelRows => 'വരികൾ';
 
   @override
-  String get printLabelWidthMm => 'Label width (mm)';
+  String get printLabelWidthMm => 'ലേബൽ വീതി (mm)';
 
   @override
-  String get printLabelHeightMm => 'Label height (mm)';
+  String get printLabelHeightMm => 'ലേബൽ ഉയരം (mm)';
 
   @override
-  String get printLabelMarginTopMm => 'Top margin (mm)';
+  String get printLabelMarginTopMm => 'മുകൾ മാർജിൻ (mm)';
 
   @override
-  String get printLabelMarginLeftMm => 'Left margin (mm)';
+  String get printLabelMarginLeftMm => 'ഇടത് മാർജിൻ (mm)';
 
   @override
-  String get printLabelGapXMm => 'Horizontal gap (mm)';
+  String get printLabelGapXMm => 'തിരശ്ചീന വിടവ് (mm)';
 
   @override
-  String get printLabelGapYMm => 'Vertical gap (mm)';
+  String get printLabelGapYMm => 'ലംബ വിടവ് (mm)';
 
   @override
-  String get printResetLabelDefaults => 'Reset to defaults';
+  String get printResetLabelDefaults => 'ഡിഫോൾട്ടിലേക്ക് മാറ്റുക';
 
   @override
-  String get printInvoiceLanguage => 'Invoice & receipt language';
+  String get printInvoiceLanguage => 'ഇൻവോയ്സ് & രസീത് ഭാഷ';
 
   @override
   String get printInvoiceLanguageDesc =>
-      'Language printed on A4 tax invoices and thermal receipts.';
+      'A4 ഇൻവോയ്സിലും തെർമൽ രസീതിലും പ്രിന്റ് ചെയ്യുന്ന ഭാഷ.';
 
   @override
-  String get printPreviewBtn => 'Preview';
+  String get printPreviewBtn => 'പ്രിവ്യൂ';
 
   @override
-  String get printPrintBtn => 'Print';
+  String get printPrintBtn => 'പ്രിന്റ്';
 
   @override
-  String get printSaveAsPdfBtn => 'Save as PDF';
+  String get printSaveAsPdfBtn => 'PDF ആയി സേവ് ചെയ്യുക';
 
   @override
-  String get printUseDialogInstead => 'Use print dialog';
+  String get printUseDialogInstead => 'പ്രിന്റ് ഡയലോഗ് ഉപയോഗിക്കുക';
 
   @override
   String printUseDialogPrompt(String name) {
-    return 'Printer $name was not found. Use the Windows print dialog instead?';
+    return '$name പ്രിന്റർ കണ്ടെത്തിയില്ല. Windows പ്രിന്റ് ഡയലോഗ് ഉപയോഗിക്കണോ?';
   }
 
   @override
-  String get printSavedButPrintFailedTitle => 'Printing failed';
+  String get printSavedButPrintFailedTitle => 'പ്രിന്റിംഗ് പരാജയപ്പെട്ടു';
 
   @override
   String printSavedButPrintFailedBody(String invoiceNo, String reason) {
-    return 'Invoice $invoiceNo was saved. Printing failed: $reason';
+    return 'ഇൻവോയ്സ് $invoiceNo സേവ് ചെയ്തു. പ്രിന്റിംഗ് പരാജയപ്പെട്ടു: $reason';
   }
 
   @override
-  String get printRetry => 'Retry';
+  String get printRetry => 'വീണ്ടും ശ്രമിക്കുക';
 
   @override
-  String get printSent => 'Sent to printer.';
+  String get printSent => 'പ്രിന്ററിലേക്ക് അയച്ചു.';
 
   @override
   String printPdfSaved(String file) {
-    return 'Saved $file.';
+    return '$file സേവ് ചെയ്തു.';
   }
 
   @override
-  String get labelsPrintBtn => 'Print labels';
+  String get labelsPrintBtn => 'ലേബലുകൾ പ്രിന്റ് ചെയ്യുക';
 
   @override
-  String get labelsDialogTitle => 'Print barcode labels';
+  String get labelsDialogTitle => 'barcode ലേബലുകൾ പ്രിന്റ് ചെയ്യുക';
 
   @override
-  String get labelsCopiesColumn => 'Copies';
+  String get labelsCopiesColumn => 'പകർപ്പുകൾ';
 
   @override
-  String get labelsCopiesEqStock => 'Copies = stock';
+  String get labelsCopiesEqStock => 'പകർപ്പുകൾ = സ്റ്റോക്ക്';
 
   @override
-  String get labelsCopiesAllStock => 'Set all copies = stock';
+  String get labelsCopiesAllStock => 'എല്ലാ പകർപ്പുകളും = സ്റ്റോക്ക്';
 
   @override
-  String get labelsPriceSource => 'Price source';
+  String get labelsPriceSource => 'വില സ്രോതസ്സ്';
 
   @override
-  String get labelsSellingPrice => 'Selling price';
+  String get labelsSellingPrice => 'വിൽപ്പന വില';
 
   @override
   String get labelsMrpPrice => 'MRP';
 
   @override
-  String get labelsStartPosition => 'Start position';
+  String get labelsStartPosition => 'ആരംഭ സ്ഥാനം';
 
   @override
   String labelsNoBarcodeWarning(String items) {
-    return 'Skipped (no barcode): $items';
+    return 'ഒഴിവാക്കി (barcode ഇല്ല): $items';
   }
 
   @override
-  String get itemsSelectAll => 'Select all';
+  String get itemsSelectAll => 'എല്ലാം തിരഞ്ഞെടുക്കുക';
 
   @override
   String get itemsAddWithBarcode => 'Add item with this barcode';
